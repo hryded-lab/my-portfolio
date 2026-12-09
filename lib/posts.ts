@@ -62,6 +62,7 @@ export function getAllPosts(): PostMeta[] {
 }
 
 export function getPost(slug: string): Post | null {
+  if (!/^[a-z0-9-]+$/i.test(slug)) return null
   try {
     const filePath = path.join(POSTS_DIR, `${slug}.mdx`)
     if (!fs.existsSync(filePath)) return null

@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
     if (email.trim().length > 255) {
       return NextResponse.json({ error: 'Email too long' }, { status: 400 })
     }
-    if (message.trim().length > 5000) {
+    if (message.trim().length > 4000) {
       return NextResponse.json({ error: 'Message too long' }, { status: 400 })
     }
     if (!EMAIL_RE.test(email.trim())) {
@@ -71,10 +71,10 @@ export async function POST(req: NextRequest) {
         embeds: [{
           title: '📬 New Portfolio Contact',
           color: 0x316ac5,
+          description: message.trim(),
           fields: [
-            { name: 'Name',    value: name.trim(),    inline: true },
-            { name: 'Email',   value: email.trim(),   inline: true },
-            { name: 'Message', value: message.trim() },
+            { name: 'Name',  value: name.trim(),  inline: true },
+            { name: 'Email', value: email.trim(), inline: true },
           ],
           timestamp: new Date().toISOString(),
         }],
