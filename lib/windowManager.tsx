@@ -92,9 +92,9 @@ export const WINDOWS: Record<WindowId, WindowConfig> = {
   },
   mediaplayer: {
     id: 'mediaplayer',
-    title: 'Windows Media Player',
+    title: 'Music',
     icon: '🎵',
-    defaultSize: { width: 500, height: 480 },
+    defaultSize: { width: 880, height: 560 },
     defaultPosition: { x: 240, y: 80 },
   },
   cmdprompt: {
