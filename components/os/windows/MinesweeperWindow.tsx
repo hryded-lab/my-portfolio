@@ -4,12 +4,12 @@ import { useState, useEffect, useRef, useCallback, memo } from 'react'
 
 // ── Difficulties ──────────────────────────────────────────────────────────────
 const DIFFICULTIES = [
-  { name: 'Baby',         rows:  5, cols:  5, mines:  3  },
+  { name: 'Happiness',    rows:  5, cols:  5, mines:  3  },
   { name: 'Easy',         rows:  9, cols:  9, mines: 10  },
   { name: 'Normal',       rows: 12, cols: 12, mines: 20  },
   { name: 'Intermediate', rows: 16, cols: 16, mines: 40  },
   { name: 'Hard',         rows: 16, cols: 16, mines: 51  },
-  { name: 'Nightmare',    rows: 20, cols: 20, mines: 90  },
+  { name: 'Sadness',      rows: 20, cols: 20, mines: 90  },
 ] as const
 
 type Cell = {
