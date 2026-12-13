@@ -833,3 +833,9 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   --tb-pop:     rgba(250, 251, 254, 0.92);
   --tb-pop-border: rgba(0, 0, 0, 0.10);
 }
+
+/* Slim themed scrollbars for the Journal panes */
+.journal-scroll { scrollbar-width: thin; scrollbar-color: rgba(127,127,127,0.45) transparent; }
+.journal-scroll::-webkit-scrollbar { width: 8px; }
+.journal-scroll::-webkit-scrollbar-track { background: transparent; }
+.journal-scroll::-webkit-scrollbar-thumb { background: rgba(127,127,127,0.4); border-radius: 4px; }

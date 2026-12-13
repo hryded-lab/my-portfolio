@@ -12,13 +12,15 @@ const INACTIVE_TITLE_BG = 'var(--aw-title-off)'
 const GLASS_FONT = "'DM Sans', system-ui, sans-serif"
 
 type Props = {
+  /** Title bar floats transparent over the content, so there is no line under it. */
+  seamless?: boolean
   id: WindowId
   children: React.ReactNode
 }
 
 type AnimState = 'opening' | 'idle' | 'closing' | 'minimizing' | 'maximizing'
 
-export default function Window({ id, children }: Props) {
+export default function Window({ id, children, seamless }: Props) {
   const { windows, activeWindowId, closeWindow, minimizeWindow, maximizeWindow, restoreWindow, focusWindow, setPosition, setSize } = useWindowManager()
   const { t } = useTheme()
   const win = windows[id]
@@ -248,6 +250,7 @@ export default function Window({ id, children }: Props) {
         style={{
           width: '100%',
           height: '100%',
+          position: 'relative',
           display: 'flex',
           flexDirection: 'column',
           border: `1px solid ${isActive ? 'var(--aw-edge-on)' : 'var(--aw-edge-off)'}`,
@@ -274,8 +277,12 @@ export default function Window({ id, children }: Props) {
           style={{
             height: 32,
             flexShrink: 0,
-            background: isActive ? ACTIVE_TITLE_BG : INACTIVE_TITLE_BG,
-            borderBottom: `1px solid ${isActive ? 'var(--aw-rule-on)' : 'var(--aw-rule-off)'}`,
+            ...(seamless
+              ? { position: 'absolute' as const, top: 0, left: 0, right: 0, zIndex: 5, background: 'transparent', borderBottom: 'none' }
+              : {
+                  background: isActive ? ACTIVE_TITLE_BG : INACTIVE_TITLE_BG,
+                  borderBottom: `1px solid ${isActive ? 'var(--aw-rule-on)' : 'var(--aw-rule-off)'}`,
+                }),
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',

@@ -41,7 +41,7 @@ export default function Markdown({ source }: { source: string }) {
     if (heading) {
       const level = heading[1].length
       out.push(
-        <div key={key++} role="heading" aria-level={level + 1} style={{ fontSize: level === 1 ? 26 : level === 2 ? 21 : 18, fontWeight: 700, margin: '26px 0 8px', letterSpacing: '-0.01em' }}>
+        <div key={key++} role="heading" aria-level={level + 1} style={{ fontSize: level === 1 ? 22 : level === 2 ? 18 : 16, fontWeight: 700, margin: '22px 0 6px', letterSpacing: '-0.01em' }}>
           {inline(heading[2])}
         </div>,
       )

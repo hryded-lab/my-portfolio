@@ -86,7 +86,7 @@ export default function OsShell({ logNotes }: { logNotes: LogNote[] }) {
         <div style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
           <ThemeProvider><AssistantProvider><WindowManagerProvider>
             <Desktop />
-            <Window id="about"><LogWindow notes={logNotes} /></Window>
+            <Window id="about" seamless><LogWindow notes={logNotes} /></Window>
             <Window id="projects"><ProjectsWindow /></Window>
             <Window id="skills"><SkillsWindow /></Window>
             <Window id="experience"><ExperienceWindow /></Window>
