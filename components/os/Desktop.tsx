@@ -20,7 +20,7 @@ type DesktopIcon = {
 }
 
 const icons: DesktopIcon[] = [
-  { id: 'about',      label: 'Log',         Icon: IconUser },
+  { id: 'about',      label: 'Journal',     Icon: IconUser },
   { id: 'projects',   label: 'My Projects', Icon: IconFolder },
   { id: 'skills',     label: 'Skills',      Icon: IconLaptop },
   { id: 'experience', label: 'Experience',  Icon: IconGradCap },

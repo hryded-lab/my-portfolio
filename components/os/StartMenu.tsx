@@ -16,7 +16,7 @@ type MenuEntry = {
 }
 
 const portfolioItems: MenuEntry[] = [
-  { Icon: IconUser,     label: 'Log',           windowId: 'about' },
+  { Icon: IconUser,     label: 'Journal',       windowId: 'about' },
   { Icon: IconFolder,   label: 'My Projects',   windowId: 'projects' },
   { Icon: IconLaptop,   label: 'Skills & Tech', windowId: 'skills' },
   { Icon: IconGradCap,  label: 'Experience',    windowId: 'experience' },
@@ -57,12 +57,12 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
       className="xp-start-menu"
       style={{
         position: 'fixed',
-        bottom: 40,
-        left: 0,
+        bottom: 62,
+        left: 'calc(50% - 210px)',
         width: 420,
         background: '#fff',
         border: '2px solid #0054e3',
-        borderRadius: '8px 8px 0 0',
+        borderRadius: 12,
         overflow: 'hidden',
         zIndex: 99998,
         boxShadow: '4px -4px 16px rgba(0,0,0,0.5)',

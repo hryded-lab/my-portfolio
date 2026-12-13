@@ -15,7 +15,7 @@ export type WindowConfig = {
 export const WINDOWS: Record<WindowId, WindowConfig> = {
   about: {
     id: 'about',
-    title: 'Log',
+    title: 'Journal',
     icon: '👤',
     defaultSize: { width: 1100, height: 680 },
     defaultPosition: { x: 70, y: 24 },

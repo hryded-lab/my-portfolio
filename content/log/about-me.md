@@ -3,7 +3,6 @@ title: about me
 emoji: 👋
 date: 2026-07-01 12:46
 pinned: true
-cover: /log/about.jpg
 ---
 
 hi, i'm hryday. i study manufacturing engineering at BITS Pilani and i'm an Associate at PIEDS, the campus incubator.

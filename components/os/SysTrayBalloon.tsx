@@ -25,7 +25,7 @@ export default function SysTrayBalloon() {
     <div
       style={{
         position: 'fixed',
-        bottom: 48,
+        bottom: 62,
         right: 12,
         width: 248,
         background: '#ffffcc',

@@ -98,7 +98,7 @@
   --xp-scrollbar-thumb: #9babb9;
   --xp-scrollbar-track: #ece9d8;
   --xp-menu-hover: #316ac5;
-  --xp-taskbar-height: 40px;
+  --xp-taskbar-height: 52px;
   --xp-title-height: 28px;
 }
 
@@ -803,4 +803,33 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   height: 30%;
   background: linear-gradient(to top, #5a9e32 0%, #4a8a24 30%, transparent 100%);
   pointer-events: none;
+}
+
+/* ── Taskbar glass (follows the dark/light toggle) ───────────────────────── */
+:root,
+:root[data-theme='dark'] {
+  --tb-bg:      rgba(22, 26, 34, 0.60);
+  --tb-border:  rgba(255, 255, 255, 0.10);
+  --tb-fg:      #eef2f7;
+  --tb-fg-dim:  rgba(238, 242, 247, 0.68);
+  --tb-hover:   rgba(255, 255, 255, 0.10);
+  --tb-press:   rgba(255, 255, 255, 0.16);
+  --tb-active:  rgba(255, 255, 255, 0.13);
+  --tb-dot:     rgba(255, 255, 255, 0.5);
+  --tb-accent:  #6cb2ff;
+  --tb-pop:     rgba(28, 32, 41, 0.90);
+  --tb-pop-border: rgba(255, 255, 255, 0.12);
+}
+:root[data-theme='light'] {
+  --tb-bg:      rgba(244, 247, 252, 0.66);
+  --tb-border:  rgba(0, 0, 0, 0.09);
+  --tb-fg:      #1c2126;
+  --tb-fg-dim:  rgba(28, 33, 38, 0.64);
+  --tb-hover:   rgba(0, 0, 0, 0.06);
+  --tb-press:   rgba(0, 0, 0, 0.10);
+  --tb-active:  rgba(255, 255, 255, 0.75);
+  --tb-dot:     rgba(0, 0, 0, 0.40);
+  --tb-accent:  #0067c0;
+  --tb-pop:     rgba(250, 251, 254, 0.92);
+  --tb-pop-border: rgba(0, 0, 0, 0.10);
 }

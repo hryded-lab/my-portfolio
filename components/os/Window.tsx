@@ -230,7 +230,7 @@ export default function Window({ id, children }: Props) {
   const isHiddenMinimized = win.isMinimized && !isHiding
 
   const style = win.isMaximized
-    ? { position: 'fixed' as const, top: 0, left: 0, right: 0, bottom: 40, width: '100%', height: 'calc(100% - 40px)', zIndex: win.zIndex }
+    ? { position: 'fixed' as const, top: 0, left: 0, right: 0, bottom: 52, width: '100%', height: 'calc(100% - 52px)', zIndex: win.zIndex }
     : { position: 'fixed' as const, top: win.position.y, left: win.position.x, width: win.size.width, height: win.size.height, zIndex: win.zIndex }
 
   return (
