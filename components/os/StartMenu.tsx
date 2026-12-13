@@ -6,7 +6,7 @@ import { siteConfig } from '@/content/siteConfig'
 import {
   IconUser, IconFolder, IconLaptopSkills as IconLaptop, IconGradCap,
   IconEnvelope, IconResume, IconMine, IconNotepad, IconPaint,
-  IconMusicPlayer, IconCmdPrompt, IconIE, IconMinecraft,
+  IconMusicPlayer, IconCmdPrompt, IconIE, IconMinecraft, IconMyComputer,
 } from './XPIcons'
 
 type MenuEntry = {
@@ -28,10 +28,11 @@ const desktopItems: MenuEntry[] = [
   { Icon: IconMine,        label: 'Minesweeper',    windowId: 'minesweeper' },
   { Icon: IconNotepad,     label: 'Notepad',        windowId: 'notepad' },
   { Icon: IconPaint,       label: 'Paint',          windowId: 'paint' },
-  { Icon: IconMusicPlayer, label: 'Media Player',   windowId: 'mediaplayer' },
+  { Icon: IconMusicPlayer, label: 'Spotify',   windowId: 'mediaplayer' },
   { Icon: IconCmdPrompt,   label: 'Command Prompt', windowId: 'cmdprompt' },
   { Icon: IconIE,          label: 'My Tools',       windowId: 'browser' },
   { Icon: IconMinecraft,   label: 'Minecraft',      windowId: 'minecraft' },
+  { Icon: IconMyComputer,  label: 'Settings',       windowId: 'settings' },
 ]
 
 export default function StartMenu({ onClose, onShutdown }: { onClose: () => void; onShutdown?: () => void }) {

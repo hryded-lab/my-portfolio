@@ -7,7 +7,7 @@ const COLOR = '#4674c7'
 
 export default function MediaApp() {
   return (
-    <MobileAppShell title="Music" color={COLOR} bare>
+    <MobileAppShell title="Spotify" color={COLOR} bare>
       <MusicPlayer />
     </MobileAppShell>
   )

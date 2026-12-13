@@ -85,7 +85,7 @@ export default function MobileShell() {
     >
       <AnimatePresence mode="wait">
         {phase === 'lock' && <MobileLock key="lock" onUnlock={handleUnlock} />}
-        {phase === 'home' && <MobileHome key="home" onOpenApp={openApp} onSearchTap={() => setShowAssistant(true)} />}
+        {phase === 'home' && <MobileHome key="home" onOpenApp={openApp} onSearchTap={() => setShowAssistant(true)} onOpenSettings={() => openApp('settings')} />}
       </AnimatePresence>
 
       {/* Open apps live above the home — state preserved when hidden */}

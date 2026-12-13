@@ -32,7 +32,7 @@ const SYSTRAY_BG = [
 ].join('')
 
 export default function Taskbar({ onShutdown }: { onShutdown?: () => void }) {
-  const { windows, focusWindow, restoreWindow, minimizeWindow, activeWindowId } = useWindowManager()
+  const { windows, openWindow, focusWindow, restoreWindow, minimizeWindow, activeWindowId } = useWindowManager()
   const { t, toggle: toggleTheme } = useTheme()
   const [startOpen, setStartOpen] = useState(false)
   const [soundsOn, setSoundsOn] = useState(getSoundsEnabled())
@@ -79,6 +79,13 @@ export default function Taskbar({ onShutdown }: { onShutdown?: () => void }) {
     } else {
       focusWindow(id)
     }
+  }
+
+  const openSettings = () => {
+    playClick()
+    if (!windows.settings.isOpen) openWindow('settings')
+    else if (windows.settings.isMinimized) restoreWindow('settings')
+    else focusWindow('settings')
   }
 
   const toggleSounds = () => {
@@ -287,6 +294,14 @@ export default function Taskbar({ onShutdown }: { onShutdown?: () => void }) {
                 <polyline points="13,9 13,13 9,13" stroke="#7ecef4" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             )}
+          </SysTrayIcon>
+
+          {/* Settings */}
+          <SysTrayIcon title="Settings" onClick={openSettings}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7ecef4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+            </svg>
           </SysTrayIcon>
 
           {/* Tray separator */}

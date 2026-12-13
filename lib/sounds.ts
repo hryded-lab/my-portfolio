@@ -10,8 +10,12 @@ function getCtx() {
 export function setSoundsEnabled(v: boolean) { soundsEnabled = v }
 export function getSoundsEnabled() { return soundsEnabled }
 
+let masterVolume = 1
+export function setMasterVolume(v: number) { masterVolume = Math.min(1, Math.max(0, v)) }
+export function getMasterVolume() { return masterVolume }
+
 function playTone(frequency: number, duration: number, type: OscillatorType = 'sine', volume = 0.15, startDelay = 0) {
-  if (!soundsEnabled || typeof window === 'undefined') return
+  if (!soundsEnabled || masterVolume === 0 || typeof window === 'undefined') return
   try {
     const ctx = getCtx()
     const osc = ctx.createOscillator()
@@ -20,7 +24,7 @@ function playTone(frequency: number, duration: number, type: OscillatorType = 's
     gain.connect(ctx.destination)
     osc.type = type
     osc.frequency.value = frequency
-    gain.gain.setValueAtTime(volume, ctx.currentTime + startDelay)
+    gain.gain.setValueAtTime(volume * masterVolume, ctx.currentTime + startDelay)
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + startDelay + duration)
     osc.start(ctx.currentTime + startDelay)
     osc.stop(ctx.currentTime + startDelay + duration)

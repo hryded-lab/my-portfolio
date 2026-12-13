@@ -17,6 +17,7 @@ export type AppId =
   | 'minesweeper'
   | 'solitaire'
   | 'clock'
+  | 'settings'
 
 export type GlyphName = AppId
 
@@ -44,14 +45,20 @@ export const APPS: AppMeta[] = [
   { id: 'terminal',    label: 'Phone Terminal', color: '#2a3a4f', page: 1 },
   { id: 'paint',       label: 'Paint',          color: '#ff7ec5', page: 1 },
   { id: 'browser',     label: 'My Tools',       color: '#7cd0ff', page: 1 },
-  { id: 'media',       label: 'Media Player',   color: '#4674c7', page: 1 },
+  { id: 'media',       label: 'Spotify',   color: '#4674c7', page: 1 },
   { id: 'minesweeper', label: 'Minesweeper',    color: '#ff5e4e', page: 1 },
   { id: 'solitaire',   label: 'Solitaire',      color: '#2f7d4f', page: 1 },
   { id: 'clock',       label: 'Clock',          color: '#6cd1ff', page: 1 },
 ]
 
+// Real apps that are deliberately not on the home screen; reached from elsewhere
+// (Settings: the gear in the status bar).
+export const HIDDEN_APPS: AppMeta[] = [
+  { id: 'settings', label: 'Settings', color: '#6b7a90', page: 0 },
+]
+
 export function getApp(id: AppId): AppMeta {
-  const a = APPS.find(x => x.id === id)
+  const a = [...APPS, ...HIDDEN_APPS].find(x => x.id === id)
   if (!a) throw new Error(`Unknown app id: ${id}`)
   return a
 }

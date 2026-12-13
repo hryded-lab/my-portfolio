@@ -19,6 +19,7 @@ const MediaApp       = dynamic(() => import('./apps/MediaApp'),       { ssr: fal
 const PaintApp       = dynamic(() => import('./apps/PaintApp'),       { ssr: false })
 const MinesweeperApp = dynamic(() => import('./apps/MinesweeperApp'), { ssr: false })
 const SolitaireApp   = dynamic(() => import('./apps/SolitaireApp'),   { ssr: false })
+const SettingsApp    = dynamic(() => import('./apps/SettingsApp'),    { ssr: false })
 
 function renderApp(id: AppId) {
   switch (id) {
@@ -36,6 +37,7 @@ function renderApp(id: AppId) {
     case 'paint':       return <PaintApp />
     case 'minesweeper': return <MinesweeperApp />
     case 'solitaire':   return <SolitaireApp />
+    case 'settings':    return <SettingsApp />
     case 'restart':     return null  // intercepted in MobileShell.openApp before reaching here
   }
 }

@@ -17,9 +17,10 @@ const SWIPE_VELOCITY  = 320
 type Props = {
   onOpenApp?: (id: AppId) => void
   onSearchTap?: () => void
+  onOpenSettings?: () => void
 }
 
-export default function MobileHome({ onOpenApp, onSearchTap }: Props) {
+export default function MobileHome({ onOpenApp, onSearchTap, onOpenSettings }: Props) {
   const [page, setPage] = useState<0 | 1>(0)
   // Seed with the actual viewport width on first render so the swipe grid
   // (which is sized off pageWidth) doesn't paint at width: 0 — apps were
@@ -81,7 +82,7 @@ export default function MobileHome({ onOpenApp, onSearchTap }: Props) {
         }}
       />
 
-      <MobileStatusBar tone="light" />
+      <MobileStatusBar tone="light" onOpenSettings={onOpenSettings} />
 
       {/* AI search widget */}
       <motion.button

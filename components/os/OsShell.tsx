@@ -27,6 +27,7 @@ const MediaPlayerWindow = dynamic(() => import('@/components/os/windows/MediaPla
 const CmdPromptWindow  = dynamic(() => import('@/components/os/windows/CmdPromptWindow'),  { ssr: false })
 const BrowserWindow    = dynamic(() => import('@/components/os/windows/BrowserWindow'),    { ssr: false })
 const MinecraftWindow  = dynamic(() => import('@/components/os/windows/MinecraftWindow'),  { ssr: false })
+const SettingsWindow   = dynamic(() => import('@/components/os/windows/SettingsWindow'),   { ssr: false })
 
 type Phase = 'bios' | 'boot' | 'desktop'
 
@@ -98,6 +99,7 @@ export default function OsShell() {
             <Window id="cmdprompt"><CmdPromptWindow /></Window>
             <Window id="browser"><BrowserWindow /></Window>
             <Window id="minecraft"><MinecraftWindow /></Window>
+            <Window id="settings"><SettingsWindow /></Window>
             <Taskbar onShutdown={handleRestart} />
           </WindowManagerProvider></AssistantProvider></ThemeProvider>
         </div>
