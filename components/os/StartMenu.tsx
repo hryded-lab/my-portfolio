@@ -90,9 +90,6 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
           <div style={{ color: '#fff', fontWeight: 'bold', fontSize: 13, fontFamily: "'Silkscreen', 'Courier New', monospace" }}>
             {siteConfig.shortName}
           </div>
-          <div style={{ color: '#b8d4f0', fontSize: 10, fontFamily: "'Silkscreen', 'Courier New', monospace" }}>
-            {siteConfig.title}
-          </div>
         </div>
       </div>
 
@@ -144,9 +141,7 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
         gap: 4,
       }}>
         {[
-          { label: 'Log Off',   action: () => { onClose(); onShutdown?.() } },
-          { label: 'Restart',   action: () => { onClose(); onShutdown?.() } },
-          { label: 'Shut Down', action: () => { onClose(); onShutdown?.() } },
+          { label: 'Restart', action: () => { onClose(); onShutdown?.() } },
         ].map(({ label, action }) => (
           <button
             key={label}
