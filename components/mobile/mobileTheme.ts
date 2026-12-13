@@ -31,11 +31,11 @@ export const mobileTheme = {
   border:       'rgba(255, 255, 255, 0.07)',
   borderStrong: 'rgba(255, 255, 255, 0.14)',
 
-  // Fonts — match desktop's Inter / DM Sans, with Silkscreen reserved for OS branding.
+  // Fonts — match desktop's Inter / DM Sans.
   // fontMono is the brutalist clash partner used inside apps.
   fontUi:       "'Inter', system-ui, -apple-system, sans-serif",
   fontDisplay:  "'Archivo Black', 'DM Sans', 'Inter', system-ui, sans-serif",
-  fontBrand:    "'Silkscreen', 'Courier New', monospace",
+  fontBrand:    "'DM Sans', system-ui, sans-serif",
   fontMono:     "'Space Mono', ui-monospace, 'JetBrains Mono', 'IBM Plex Mono', monospace",
   fontSerif:    "'Cormorant Garamond', Georgia, serif",
 

@@ -23,7 +23,7 @@ export default function NotepadWindow() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', fontFamily: "'Silkscreen', 'Courier New', monospace", fontSize: 11 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: 11 }}>
       {/* Custom menu bar for Notepad */}
       <div style={{
         display: 'flex', gap: 0, borderBottom: '1px solid #d4d0c8',
@@ -122,7 +122,7 @@ function NotepadMenu({ label, items }: { label: string; items: { label: string; 
                 <div
                   key={i}
                   onClick={() => { item.onClick?.(); setOpen(false) }}
-                  style={{ padding: '4px 20px', cursor: 'default', fontSize: 11, fontFamily: "'Silkscreen', 'Courier New', monospace" }}
+                  style={{ padding: '4px 20px', cursor: 'default', fontSize: 11, fontFamily: "'DM Sans', system-ui, sans-serif" }}
                   onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.background = '#316ac5'; (e.currentTarget as HTMLDivElement).style.color = '#fff' }}
                   onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.background = 'transparent'; (e.currentTarget as HTMLDivElement).style.color = '#000' }}
                 >

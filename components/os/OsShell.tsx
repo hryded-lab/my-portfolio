@@ -11,8 +11,10 @@ import Window from '@/components/os/Window'
 import BootScreen from '@/components/os/BootScreen'
 import BiosScreen from '@/components/os/BiosScreen'
 import MobileShell from '@/components/mobile/MobileShell'
+import OpenOnLoad from '@/components/os/OpenOnLoad'
+import type { LogNote } from '@/lib/log'
 
-const AboutWindow      = dynamic(() => import('@/components/os/windows/AboutWindow'),      { ssr: false })
+const LogWindow        = dynamic(() => import('@/components/os/windows/LogWindow'),        { ssr: false })
 const ProjectsWindow   = dynamic(() => import('@/components/os/windows/ProjectsWindow'),   { ssr: false })
 const SkillsWindow     = dynamic(() => import('@/components/os/windows/SkillsWindow'),     { ssr: false })
 const ExperienceWindow = dynamic(() => import('@/components/os/windows/ExperienceWindow'), { ssr: false })
@@ -48,7 +50,7 @@ function getMobileServerSnapshot() {
   return false
 }
 
-export default function OsShell() {
+export default function OsShell({ logNotes }: { logNotes: LogNote[] }) {
   // Visitors land straight on the desktop. BIOS and boot only play when the
   // Start menu's Restart (or Log Off / Shut Down) sends the machine back through them.
   const [phase, setPhase] = useState<Phase>('desktop')
@@ -84,7 +86,7 @@ export default function OsShell() {
         <div style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
           <ThemeProvider><AssistantProvider><WindowManagerProvider>
             <Desktop />
-            <Window id="about"><AboutWindow /></Window>
+            <Window id="about"><LogWindow notes={logNotes} /></Window>
             <Window id="projects"><ProjectsWindow /></Window>
             <Window id="skills"><SkillsWindow /></Window>
             <Window id="experience"><ExperienceWindow /></Window>
@@ -101,6 +103,7 @@ export default function OsShell() {
             <Window id="minecraft"><MinecraftWindow /></Window>
             <Window id="settings"><SettingsWindow /></Window>
             <Taskbar onShutdown={handleRestart} />
+            <OpenOnLoad id="about" />
           </WindowManagerProvider></AssistantProvider></ThemeProvider>
         </div>
       )}

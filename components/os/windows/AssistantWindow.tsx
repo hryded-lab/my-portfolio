@@ -262,7 +262,7 @@ export default function AssistantWindow() {
                 background: t.bgCard,
                 border: `1px solid ${t.border}`,
                 borderRadius: 3,
-                fontSize: 10, fontFamily: "'Silkscreen', 'Courier New', monospace",
+                fontSize: 10, fontFamily: "'DM Sans', system-ui, sans-serif",
                 cursor: 'pointer', color: t.accent,
               }}
               onMouseEnter={e => (e.currentTarget.style.background = t.accentBg)}
@@ -293,7 +293,7 @@ export default function AssistantWindow() {
             flex: 1,
             border: `1px solid ${t.border}`,
             background: loading ? t.bgSecondary : t.bgInput,
-            fontFamily: "'Silkscreen', 'Courier New', monospace",
+            fontFamily: "'DM Sans', system-ui, sans-serif",
             fontSize: 11,
             padding: '4px 8px',
             outline: 'none',

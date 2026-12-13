@@ -244,7 +244,7 @@ export default function Taskbar({ onShutdown }: { onShutdown?: () => void }) {
                 position: 'absolute', bottom: 36, right: -4,
                 background: '#ffffcc', border: '1px solid #808080',
                 padding: '3px 7px', fontSize: 11,
-                fontFamily: "'Silkscreen', 'Courier New', monospace", color: '#000',
+                fontFamily: "'DM Sans', system-ui, sans-serif", color: '#000',
                 whiteSpace: 'nowrap', pointerEvents: 'none',
                 boxShadow: '2px 2px 4px rgba(0,0,0,0.3)',
               }}>
@@ -492,7 +492,7 @@ function CalendarWidget() {
           boxShadow: '0 -4px 24px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.4)',
           padding: '10px 10px 8px',
           zIndex: 100000,
-          fontFamily: "'Silkscreen', 'Courier New', monospace",
+          fontFamily: "'DM Sans', system-ui, sans-serif",
           userSelect: 'none',
         }}>
           {/* Header */}
@@ -559,7 +559,7 @@ function ClockDisplay() {
       style={{
         color: '#fff',
         fontSize: 11,
-        fontFamily: "'Silkscreen', 'Courier New', monospace",
+        fontFamily: "'DM Sans', system-ui, sans-serif",
         textAlign: 'center',
         cursor: 'var(--cursor-point)',
         lineHeight: 1.25,
@@ -612,7 +612,7 @@ function TaskbarButton({ icon, label, active, onClick }: {
         cursor: 'pointer',
         color: active ? '#e0e8ff' : '#fff',
         fontSize: 11,
-        fontFamily: "'Silkscreen', 'Courier New', monospace",
+        fontFamily: "'DM Sans', system-ui, sans-serif",
         fontWeight: active ? 'bold' : 'normal',
         textAlign: 'left',
         overflow: 'hidden',

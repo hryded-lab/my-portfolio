@@ -6,7 +6,7 @@ import { siteConfig } from '@/content/siteConfig'
 import {
   IconUser, IconFolder, IconLaptopSkills as IconLaptop, IconGradCap,
   IconEnvelope, IconResume, IconMine, IconNotepad, IconPaint,
-  IconMusicPlayer, IconCmdPrompt, IconIE, IconMinecraft, IconMyComputer,
+  IconMusicPlayer, IconCmdPrompt, IconIE, IconMyComputer,
 } from './XPIcons'
 
 type MenuEntry = {
@@ -16,7 +16,7 @@ type MenuEntry = {
 }
 
 const portfolioItems: MenuEntry[] = [
-  { Icon: IconUser,     label: 'About Me',      windowId: 'about' },
+  { Icon: IconUser,     label: 'Log',           windowId: 'about' },
   { Icon: IconFolder,   label: 'My Projects',   windowId: 'projects' },
   { Icon: IconLaptop,   label: 'Skills & Tech', windowId: 'skills' },
   { Icon: IconGradCap,  label: 'Experience',    windowId: 'experience' },
@@ -31,7 +31,6 @@ const desktopItems: MenuEntry[] = [
   { Icon: IconMusicPlayer, label: 'Spotify',   windowId: 'mediaplayer' },
   { Icon: IconCmdPrompt,   label: 'Command Prompt', windowId: 'cmdprompt' },
   { Icon: IconIE,          label: 'My Tools',       windowId: 'browser' },
-  { Icon: IconMinecraft,   label: 'Minecraft',      windowId: 'minecraft' },
   { Icon: IconMyComputer,  label: 'Settings',       windowId: 'settings' },
 ]
 
@@ -85,10 +84,10 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
           overflow: 'hidden',
         }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/me.jpg" alt="Hryday" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img src="/avatar.png" alt="Hryday" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
         <div>
-          <div style={{ color: '#fff', fontWeight: 'bold', fontSize: 13, fontFamily: "'Silkscreen', 'Courier New', monospace" }}>
+          <div style={{ color: '#fff', fontWeight: 'bold', fontSize: 13, fontFamily: "'DM Sans', system-ui, sans-serif" }}>
             {siteConfig.shortName}
           </div>
         </div>
@@ -98,7 +97,7 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
       <div style={{ display: 'flex' }}>
         {/* Left column */}
         <div style={{ flex: 1, background: '#fff', borderRight: '1px solid #d4d0c8', padding: '4px 0', overflowY: 'auto', maxHeight: 480 }}>
-          <div style={{ padding: '2px 10px', fontSize: 10, fontWeight: 'bold', color: '#555', fontFamily: "'Silkscreen', 'Courier New', monospace", borderBottom: '1px solid #d4d0c8', marginBottom: 4 }}>
+          <div style={{ padding: '2px 10px', fontSize: 10, fontWeight: 'bold', color: '#555', fontFamily: "'DM Sans', system-ui, sans-serif", borderBottom: '1px solid #d4d0c8', marginBottom: 4 }}>
             Portfolio
           </div>
           {portfolioItems.map(item => (
@@ -109,7 +108,7 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
               onClick={() => handleOpen(item.windowId)}
             />
           ))}
-          <div style={{ padding: '6px 10px 2px', fontSize: 10, fontWeight: 'bold', color: '#555', fontFamily: "'Silkscreen', 'Courier New', monospace", borderBottom: '1px solid #d4d0c8', borderTop: '1px solid #d4d0c8', marginBottom: 4, marginTop: 4 }}>
+          <div style={{ padding: '6px 10px 2px', fontSize: 10, fontWeight: 'bold', color: '#555', fontFamily: "'DM Sans', system-ui, sans-serif", borderBottom: '1px solid #d4d0c8', borderTop: '1px solid #d4d0c8', marginBottom: 4, marginTop: 4 }}>
             Desktop Features
           </div>
           {desktopItems.map(item => (
@@ -124,7 +123,7 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
 
         {/* Right column */}
         <div style={{ width: 130, background: '#e8e4d8', padding: '4px 0' }}>
-          <div style={{ padding: '2px 8px', fontSize: 10, fontWeight: 'bold', color: '#555', fontFamily: "'Silkscreen', 'Courier New', monospace", borderBottom: '1px solid #c8c4bc', marginBottom: 4 }}>
+          <div style={{ padding: '2px 8px', fontSize: 10, fontWeight: 'bold', color: '#555', fontFamily: "'DM Sans', system-ui, sans-serif", borderBottom: '1px solid #c8c4bc', marginBottom: 4 }}>
             Links
           </div>
           <RightMenuItem emoji="💼" label="LinkedIn"   href={siteConfig.linkedin} />
@@ -154,7 +153,7 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
               borderRadius: 3,
               color: '#fff',
               fontSize: 10,
-              fontFamily: "'Silkscreen', 'Courier New', monospace",
+              fontFamily: "'DM Sans', system-ui, sans-serif",
               cursor: 'pointer',
             }}
           >
@@ -179,7 +178,7 @@ function StartMenuItem({ Icon, label, onClick }: {
       <div style={{ width: 28, height: 28, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <Icon size={28} />
       </div>
-      <span className="xp-start-menu-label" style={{ fontSize: 14, fontFamily: "'Silkscreen', 'Courier New', monospace" }}>
+      <span className="xp-start-menu-label" style={{ fontSize: 14, fontFamily: "'DM Sans', system-ui, sans-serif" }}>
         {label}
       </span>
     </button>
@@ -195,7 +194,7 @@ function RightMenuItem({ emoji, label, href }: { emoji: string; label: string; h
       className="xp-right-menu-link"
     >
       <span style={{ fontSize: 14 }}>{emoji}</span>
-      <span className="xp-right-menu-label" style={{ fontSize: 11, fontFamily: "'Silkscreen', 'Courier New', monospace" }}>
+      <span className="xp-right-menu-label" style={{ fontSize: 11, fontFamily: "'DM Sans', system-ui, sans-serif" }}>
         {label}
       </span>
     </a>

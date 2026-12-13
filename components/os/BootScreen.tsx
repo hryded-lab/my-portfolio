@@ -65,7 +65,7 @@ export default function BootScreen({ onDone, fading }: Props) {
             </div>
           </div>
         </div>
-        <div style={{ color: '#444', fontSize: 11, fontFamily: "'Silkscreen', 'Courier New', monospace", marginTop: 6 }}>
+        <div style={{ color: '#444', fontSize: 11, fontFamily: "'DM Sans', system-ui, sans-serif", marginTop: 6 }}>
           {siteConfig.name} · {institution}
         </div>
       </div>

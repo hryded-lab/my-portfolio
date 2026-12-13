@@ -40,21 +40,6 @@ export default function Window({ id, children }: Props) {
   const prevOpenRef = useRef(false)
   const prevMaxRef = useRef(false)
   const [animState, setAnimState] = useState<AnimState>('idle')
-  const shineRef = useRef<HTMLDivElement>(null)
-
-  const handleShineMove = useCallback((e: React.MouseEvent) => {
-    if (!outerRef.current || !shineRef.current) return
-    const rect = outerRef.current.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    shineRef.current.style.background = `radial-gradient(700px circle at ${x}px ${y}px, rgba(125,249,255,0.12) 0%, rgba(168,255,120,0.06) 40%, transparent 65%)`
-    shineRef.current.style.opacity = '1'
-  }, [])
-
-  const handleShineLeave = useCallback(() => {
-    if (shineRef.current) shineRef.current.style.opacity = '0'
-  }, [])
-
   // Play sound + trigger opening animation when window opens
   useEffect(() => {
     const nowOpen = win.isOpen && !win.isMinimized
@@ -258,8 +243,6 @@ export default function Window({ id, children }: Props) {
       style={{ ...style, display: isHiddenMinimized ? 'none' : undefined, outline: 'none' }}
       onMouseDown={() => focusWindow(id)}
       onFocus={() => { if (!isActive) focusWindow(id) }}
-      onMouseMove={handleShineMove}
-      onMouseLeave={handleShineLeave}
     >
       <div
         style={{
@@ -335,8 +318,8 @@ export default function Window({ id, children }: Props) {
           </div>
         </div>
 
-        {/* Menu bar */}
-        <div style={{
+        {/* Menu bar: only Notepad has one */}
+        {id === 'notepad' && <div style={{
           height: 22,
           flexShrink: 0,
           background: 'var(--aa-bar)',
@@ -351,42 +334,13 @@ export default function Window({ id, children }: Props) {
           {/* Decorative XP chrome — these menus have no behaviour, so they're hidden
               from assistive tech rather than announced as dead controls. */}
           {['File', 'Edit', 'View', 'Help'].map(label => <MenuBarItem key={label} label={label} />)}
-        </div>
+        </div>}
 
         {/* Content */}
         <div className="glass-window-content" style={{ flex: 1, background: t.bg, overflow: 'auto', position: 'relative', transition: 'background 0.2s' }}>
           {children}
         </div>
 
-        {/* Glass shine overlay — tracks cursor, zero re-renders */}
-        <div
-          ref={shineRef}
-          style={{
-            position: 'absolute', inset: 0,
-            pointerEvents: 'none',
-            borderRadius: 'inherit',
-            opacity: 0,
-            transition: 'opacity 0.4s ease',
-            zIndex: 9998,
-          }}
-        />
-
-        {/* Status bar */}
-        <div style={{
-          height: 22, flexShrink: 0,
-          background: 'var(--aa-bar)',
-          borderTop: `1px solid ${'var(--aa-border)'}`,
-          display: 'flex', alignItems: 'center',
-          padding: '0 10px', fontSize: 11, color: 'var(--aa-text-mute)',
-          fontFamily: GLASS_FONT,
-          letterSpacing: '0.1px',
-          gap: 8,
-          transition: 'background 0.2s',
-        }}>
-          <span>Ready</span>
-          <div style={{ flex: 1 }} />
-          <div style={{ borderLeft: `1px solid var(--aa-border)`, paddingLeft: 8, fontSize: 10 }}>{cfg.title.split('·')[0].trim()}</div>
-        </div>
       </div>
 
       {/* Resize handles — only show when not maximized */}

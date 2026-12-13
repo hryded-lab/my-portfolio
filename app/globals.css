@@ -74,7 +74,7 @@
 
 /* Windows Luna Theme Colors */
 :root {
-  --font-ui: 'Silkscreen', 'Courier New', monospace;
+  --font-ui: 'DM Sans', system-ui, sans-serif;
   --font-system: 'VT323', 'Courier New', monospace;
   --font-content: 'Inter', system-ui, -apple-system, sans-serif;
   --font-glass: 'DM Sans', system-ui, sans-serif;
@@ -114,7 +114,7 @@ html, body {
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
-  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-family: 'DM Sans', system-ui, sans-serif;
   font-size: 11px;
 }
 
@@ -435,7 +435,7 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   border: 1px solid #8e8e8e;
   border-radius: 3px;
   padding: 3px 10px;
-  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-family: 'DM Sans', system-ui, sans-serif;
   font-size: 11px;
   cursor: var(--cursor-open);
   color: #000;
@@ -456,7 +456,7 @@ input, textarea, [contenteditable='true'] { cursor: text; }
 .xp-input {
   border: 2px inset #7a96df;
   background: #fff;
-  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-family: 'DM Sans', system-ui, sans-serif;
   font-size: 11px;
   padding: 2px 4px;
   outline: none;
@@ -470,7 +470,7 @@ input, textarea, [contenteditable='true'] { cursor: text; }
 .xp-textarea {
   border: 2px inset #7a96df;
   background: #fff;
-  font-family: 'Silkscreen', 'Courier New', monospace;
+  font-family: 'DM Sans', system-ui, sans-serif;
   font-size: 11px;
   padding: 4px;
   outline: none;

@@ -24,10 +24,9 @@ export default function AboutApp() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/me.jpg" alt={siteConfig.name}
+              src="/avatar.png" alt={siteConfig.name}
               style={{
                 width: '100%', height: '100%', objectFit: 'cover',
-                filter: 'grayscale(0.15) contrast(1.05)',
                 display: 'block',
               }}
             />

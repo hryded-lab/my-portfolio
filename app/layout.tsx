@@ -64,8 +64,7 @@ export const viewport: Viewport = {
 
 const GOOGLE_FONTS_HREF =
   'https://fonts.googleapis.com/css2' +
-  '?family=Silkscreen:wght@400;700' +
-  '&family=VT323' +
+  '?family=VT323' +
   '&family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900' +
   '&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400' +
   '&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900' +

@@ -15,10 +15,10 @@ export type WindowConfig = {
 export const WINDOWS: Record<WindowId, WindowConfig> = {
   about: {
     id: 'about',
-    title: 'About Me · Hryday Lath',
+    title: 'Log',
     icon: '👤',
-    defaultSize: { width: 580, height: 440 },
-    defaultPosition: { x: 80, y: 60 },
+    defaultSize: { width: 1100, height: 680 },
+    defaultPosition: { x: 70, y: 24 },
   },
   projects: {
     id: 'projects',

@@ -10,7 +10,7 @@ const MENU_STYLE = {
   boxShadow: '3px 3px 8px rgba(0,0,0,0.4)',
   minWidth: 170,
   padding: '2px 0',
-  fontFamily: "'Silkscreen', 'Courier New', monospace",
+  fontFamily: "'DM Sans', system-ui, sans-serif",
   fontSize: 11,
 } as const
 

@@ -158,7 +158,7 @@ export default function MobileLock({ onUnlock }: Props) {
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/me.jpg" alt="Hryday" style={{ width: '100%', height: '100%', objectFit: 'cover' }} draggable={false} />
+          <img src="/avatar.png" alt="Hryday" style={{ width: '100%', height: '100%', objectFit: 'cover' }} draggable={false} />
         </div>
         <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: 0.2, fontFamily: t.fontDisplay }}>Hryday</div>
         <div

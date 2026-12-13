@@ -13,7 +13,7 @@ export default function MinecraftWindow() {
       width: '100%', height: '100%', overflow: 'hidden',
       position: 'relative',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
-      fontFamily: "'Silkscreen', 'Courier New', monospace",
+      fontFamily: "'DM Sans', system-ui, sans-serif",
       imageRendering: 'pixelated',
     }}>
 
@@ -73,7 +73,7 @@ function MCButton({ label, onClick, hovered, setHovered, disabled, flex }: {
         width: flex ? undefined : '100%',
         padding: '9px 0',
         cursor: disabled ? 'default' : 'pointer',
-        fontFamily: "'Silkscreen', 'Courier New', monospace",
+        fontFamily: "'DM Sans', system-ui, sans-serif",
         fontSize: 12,
         letterSpacing: 0.5,
         color: disabled ? '#888' : '#fff',

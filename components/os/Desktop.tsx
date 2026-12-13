@@ -20,7 +20,7 @@ type DesktopIcon = {
 }
 
 const icons: DesktopIcon[] = [
-  { id: 'about',      label: 'About Me',    Icon: IconUser },
+  { id: 'about',      label: 'Log',         Icon: IconUser },
   { id: 'projects',   label: 'My Projects', Icon: IconFolder },
   { id: 'skills',     label: 'Skills',      Icon: IconLaptop },
   { id: 'experience', label: 'Experience',  Icon: IconGradCap },
@@ -277,7 +277,7 @@ function DesktopIconItem({ label, Icon, onDoubleClick }: {
       <span style={{
         color: '#fff',
         fontSize: 13,
-        fontFamily: "'Silkscreen', 'Courier New', monospace",
+        fontFamily: "'DM Sans', system-ui, sans-serif",
         textAlign: 'center',
         textShadow: '0 1px 3px rgba(0,0,0,1), 0 0 8px rgba(0,0,0,1), 1px 1px 0 rgba(0,0,0,0.8)',
         lineHeight: 1.3,

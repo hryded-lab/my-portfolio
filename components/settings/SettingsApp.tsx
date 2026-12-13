@@ -12,7 +12,6 @@ const COMPACT_BELOW = 560
 type PageId = 'system' | 'profile' | 'personalization' | 'sound'
 
 const PROFILE_NAME = 'Hryday Lath'
-const PROFILE_SUB = 'BITS Pilani · Manufacturing Engineering'
 
 const SPECS: [string, string][] = [
   ['Device name', 'HRYDAY-PC'],
@@ -22,7 +21,7 @@ const SPECS: [string, string][] = [
   ['Edition', 'Windows XP Hryday Edition'],
   ['Version', 'Service Pack 3'],
   ['OS build', '2600'],
-  ['Registered to', `${siteConfig.name}, BITS Pilani`],
+  ['Registered to', siteConfig.name],
 ]
 
 // ── Glyphs ──────────────────────────────────────────────────────────────────
@@ -167,7 +166,7 @@ function NavItem({ id, label, active, onClick }: { id: PageId; label: string; ac
 function Avatar({ size }: { size: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/me.jpg" alt="" style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: `1px solid ${ui.border}` }} />
+    <img src="/avatar.png" alt="" style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: `1px solid ${ui.border}` }} />
   )
 }
 
@@ -228,7 +227,6 @@ function ProfilePage() {
         <Avatar size={72} />
         <div style={{ minWidth: 0 }}>
           <div style={{ fontSize: 20, fontWeight: 600 }}>{PROFILE_NAME}</div>
-          <div style={{ color: ui.textMute, fontSize: 13 }}>{PROFILE_SUB}</div>
         </div>
       </Card>
       <Card>
