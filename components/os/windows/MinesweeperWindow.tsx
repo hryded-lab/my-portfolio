@@ -5,15 +5,11 @@ import { useState, useEffect, useRef, useCallback, memo } from 'react'
 // ── Difficulties ──────────────────────────────────────────────────────────────
 const DIFFICULTIES = [
   { name: 'Baby',         rows:  5, cols:  5, mines:  3  },
-  { name: 'Easy',         rows:  7, cols:  7, mines:  7  },
-  { name: 'Beginner',     rows:  9, cols:  9, mines: 10  },
-  { name: 'Casual',       rows: 10, cols: 10, mines: 15  },
-  { name: 'Normal',       rows: 12, cols: 12, mines: 22  },
-  { name: 'Intermediate', rows: 14, cols: 14, mines: 35  },
-  { name: 'Hard',         rows: 14, cols: 16, mines: 48  },
-  { name: 'Expert',       rows: 16, cols: 16, mines: 60  },
-  { name: 'Master',       rows: 20, cols: 16, mines: 90  },
-  { name: 'Nightmare',    rows: 22, cols: 20, mines: 130 },
+  { name: 'Easy',         rows:  9, cols:  9, mines: 10  },
+  { name: 'Normal',       rows: 12, cols: 12, mines: 20  },
+  { name: 'Intermediate', rows: 16, cols: 16, mines: 40  },
+  { name: 'Hard',         rows: 16, cols: 16, mines: 51  },
+  { name: 'Nightmare',    rows: 20, cols: 20, mines: 90  },
 ] as const
 
 type Cell = {
