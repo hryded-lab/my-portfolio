@@ -98,7 +98,7 @@
   --xp-scrollbar-thumb: #9babb9;
   --xp-scrollbar-track: #ece9d8;
   --xp-menu-hover: #316ac5;
-  --xp-taskbar-height: 52px;
+  --xp-taskbar-height: 78px;
   --xp-title-height: 28px;
 }
 
@@ -808,8 +808,9 @@ input, textarea, [contenteditable='true'] { cursor: text; }
 /* ── Taskbar glass (follows the dark/light toggle) ───────────────────────── */
 :root,
 :root[data-theme='dark'] {
-  --tb-bg:      rgba(22, 26, 34, 0.60);
-  --tb-border:  rgba(255, 255, 255, 0.10);
+  --tb-bg:      linear-gradient(135deg, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0.05) 38%, rgba(255,255,255,0.03) 62%, rgba(255,255,255,0.13) 100%), rgba(18, 22, 30, 0.34);
+  --tb-border:  rgba(255, 255, 255, 0.24);
+  --tb-shadow:  inset 0 1px 0 rgba(255,255,255,0.38), inset 0 -1px 0 rgba(255,255,255,0.06), inset 0 0 18px rgba(255,255,255,0.05), 0 12px 32px rgba(0,0,0,0.38), 0 2px 6px rgba(0,0,0,0.25);
   --tb-fg:      #eef2f7;
   --tb-fg-dim:  rgba(238, 242, 247, 0.68);
   --tb-hover:   rgba(255, 255, 255, 0.10);
@@ -821,8 +822,9 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   --tb-pop-border: rgba(255, 255, 255, 0.12);
 }
 :root[data-theme='light'] {
-  --tb-bg:      rgba(244, 247, 252, 0.66);
-  --tb-border:  rgba(0, 0, 0, 0.09);
+  --tb-bg:      linear-gradient(135deg, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.30) 40%, rgba(255,255,255,0.22) 62%, rgba(255,255,255,0.60) 100%), rgba(236, 242, 250, 0.30);
+  --tb-border:  rgba(255, 255, 255, 0.85);
+  --tb-shadow:  inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(0,0,0,0.05), 0 12px 30px rgba(20,40,80,0.26), 0 2px 6px rgba(20,40,80,0.14);
   --tb-fg:      #1c2126;
   --tb-fg-dim:  rgba(28, 33, 38, 0.64);
   --tb-hover:   rgba(0, 0, 0, 0.06);

@@ -65,7 +65,7 @@ export default function Desktop() {
     <div
       onContextMenu={handleContextMenu}
       onClick={handleDesktopClick}
-      style={{ position: 'fixed', inset: '0 0 40px 0', overflow: 'hidden' }}
+      style={{ position: 'fixed', inset: 0, overflow: 'hidden' }}
     >
       {/* Original SVG landscape wallpaper */}
       <BlissWallpaper />
@@ -181,7 +181,7 @@ export default function Desktop() {
       </div>
 
       {/* Recycle bin — bottom right */}
-      <div style={{ position: 'absolute', bottom: 10, right: 10, zIndex: 1 }}>
+      <div style={{ position: 'absolute', bottom: 86, right: 10, zIndex: 1 }}>
         <DesktopIconItem
           label="Recycle Bin"
           Icon={IconRecycleBin}
@@ -192,7 +192,7 @@ export default function Desktop() {
       {/* Credits */}
       <div
         style={{
-          position: 'absolute', bottom: 6, left: 10,
+          position: 'absolute', bottom: 82, left: 10,
           maxWidth: 'min(52ch, 45vw)',
           color: 'rgba(255,255,255,0.6)', fontSize: 9, fontFamily: 'Tahoma, Arial',
           textShadow: '0 1px 3px rgba(0,0,0,0.95)', pointerEvents: 'none',

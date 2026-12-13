@@ -13,8 +13,8 @@ import { setSoundsEnabled, getSoundsEnabled, playClick } from '@/lib/sounds'
 import { useTheme } from '@/lib/themeContext'
 
 const FONT = "'DM Sans', system-ui, sans-serif"
-export const TASKBAR_HEIGHT = 52
-const ICON_SIZE = 31
+export const TASKBAR_HEIGHT = 58
+const ICON_SIZE = 35
 
 type IconComp = ComponentType<{ size?: number }>
 
@@ -119,12 +119,14 @@ export default function Taskbar({ onShutdown }: { onShutdown?: () => void }) {
         className="xp-taskbar"
         style={{
           position: 'fixed',
-          bottom: 0, left: 0, right: 0,
+          bottom: 10, left: 14, right: 14,
           height: TASKBAR_HEIGHT,
           background: 'var(--tb-bg)',
-          backdropFilter: 'blur(28px) saturate(1.7)',
-          WebkitBackdropFilter: 'blur(28px) saturate(1.7)',
-          borderTop: '1px solid var(--tb-border)',
+          backdropFilter: 'blur(26px) saturate(1.9) brightness(1.06)',
+          WebkitBackdropFilter: 'blur(26px) saturate(1.9) brightness(1.06)',
+          border: '1px solid var(--tb-border)',
+          borderRadius: 24,
+          boxShadow: 'var(--tb-shadow)',
           color: 'var(--tb-fg)',
           fontFamily: FONT,
           display: 'flex',
@@ -217,7 +219,7 @@ export default function Taskbar({ onShutdown }: { onShutdown?: () => void }) {
                 )}
               </SysTrayIcon>
               {showVolTooltip && (
-                <Popover style={{ bottom: 46, right: -6, padding: '4px 9px', fontSize: 11.5, whiteSpace: 'nowrap', pointerEvents: 'none' }}>
+                <Popover style={{ bottom: 56, right: -6, padding: '4px 9px', fontSize: 11.5, whiteSpace: 'nowrap', pointerEvents: 'none' }}>
                   {soundsOn ? 'Click to mute' : 'Click to unmute'}
                 </Popover>
               )}
@@ -306,7 +308,7 @@ function StartButton({ onClick, active }: { onClick: () => void; active: boolean
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        width: 44, height: 40,
+        width: 50, height: 46,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         background: active ? 'var(--tb-press)' : hovered ? 'var(--tb-hover)' : 'transparent',
         border: 'none', borderRadius: 8, cursor: 'pointer', padding: 0,
@@ -314,7 +316,7 @@ function StartButton({ onClick, active }: { onClick: () => void; active: boolean
         transform: active ? 'scale(0.94)' : 'none',
       }}
     >
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, width: 22, height: 22 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2, width: 25, height: 25 }}>
         <div style={{ background: 'linear-gradient(135deg, #ff6a5c, #e0322a)', borderRadius: '4px 1px 1px 1px' }} />
         <div style={{ background: 'linear-gradient(135deg, #6fe07a, #2ea83c)', borderRadius: '1px 4px 1px 1px' }} />
         <div style={{ background: 'linear-gradient(135deg, #5aa9ff, #1f6fe0)', borderRadius: '1px 1px 1px 4px' }} />
@@ -342,7 +344,7 @@ function AppButton({ id, label, running, active, onClick }: {
       onMouseLeave={() => setHovered(false)}
       style={{
         position: 'relative',
-        width: 44, height: 40,
+        width: 50, height: 46,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         background: active ? 'var(--tb-active)' : hovered ? 'var(--tb-hover)' : 'transparent',
         border: 'none', borderRadius: 8, cursor: 'pointer', padding: 0,
@@ -415,7 +417,7 @@ function ShowDesktop({ onClick }: { onClick: () => void }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        width: 8, height: '100%', marginLeft: 4, flexShrink: 0,
+        width: 10, height: '100%', marginLeft: 4, flexShrink: 0, borderRadius: '0 23px 23px 0',
         borderLeft: '1px solid var(--tb-border)',
         background: hovered ? 'var(--tb-press)' : 'transparent',
         cursor: 'pointer',
@@ -474,7 +476,7 @@ function CalendarWidget() {
       </SysTrayIcon>
 
       {open && (
-        <Popover style={{ bottom: 46, right: -40, width: 252, padding: '12px 12px 10px', userSelect: 'none' }}>
+        <Popover style={{ bottom: 56, right: -40, width: 252, padding: '12px 12px 10px', userSelect: 'none' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
             <button onClick={prevMonth} style={navBtn} aria-label="Previous month">‹</button>
             <span style={{ fontSize: 13, fontWeight: 600 }}>{MONTH_NAMES[month]} {year}</span>
@@ -534,12 +536,12 @@ function ClockDisplay() {
       title={fullDate}
       style={{
         textAlign: 'right', lineHeight: 1.3, padding: '0 10px', minWidth: 78,
-        fontSize: 12, color: 'var(--tb-fg)',
+        fontSize: 13, color: 'var(--tb-fg)',
         cursor: 'var(--cursor-point)',
       }}
     >
       <div>{time}</div>
-      <div style={{ color: 'var(--tb-fg-dim)', fontSize: 11 }}>{shortDate}</div>
+      <div style={{ color: 'var(--tb-fg-dim)', fontSize: 12 }}>{shortDate}</div>
     </div>
   )
 }

@@ -11,11 +11,12 @@ export default function OpenOnLoad({ id }: { id: WindowId }) {
   useEffect(() => {
     if (done.current) return
     done.current = true
-    const width = Math.min(1180, window.innerWidth - 120)
-    const height = Math.min(720, window.innerHeight - 110)
+    const width = Math.min(1200, window.innerWidth - 140)
+    const height = Math.min(760, window.innerHeight - 130)
     openWindow(id)
     setSize(id, { width, height })
-    setPosition(id, { x: Math.round((window.innerWidth - width) / 2), y: 24 })
+    const centred = Math.round((window.innerWidth - width) / 2)
+    setPosition(id, { x: Math.min(centred + 50, window.innerWidth - width - 16), y: 24 })
   }, [id, openWindow, setSize, setPosition])
 
   return null

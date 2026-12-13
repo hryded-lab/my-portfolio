@@ -57,7 +57,7 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
       className="xp-start-menu"
       style={{
         position: 'fixed',
-        bottom: 62,
+        bottom: 86,
         left: 'calc(50% - 210px)',
         width: 420,
         background: '#fff',

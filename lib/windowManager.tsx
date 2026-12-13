@@ -17,8 +17,8 @@ export const WINDOWS: Record<WindowId, WindowConfig> = {
     id: 'about',
     title: 'Journal',
     icon: '👤',
-    defaultSize: { width: 1100, height: 680 },
-    defaultPosition: { x: 70, y: 24 },
+    defaultSize: { width: 1180, height: 700 },
+    defaultPosition: { x: 130, y: 24 },
   },
   projects: {
     id: 'projects',
