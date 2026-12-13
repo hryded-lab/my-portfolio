@@ -8,7 +8,7 @@ import BlissWallpaper from './BlissWallpaper'
 import Ambient from './ambient/Ambient'
 import {
   IconUser, IconFolder, IconLaptopSkills as IconLaptop, IconGradCap,
-  IconEnvelope, IconNotepad, IconBlog, IconResume,
+  IconEnvelope, IconNotepad, IconResume,
   IconRecycleBin,
 } from './XPIcons'
 
@@ -24,7 +24,6 @@ const icons: DesktopIcon[] = [
   { id: 'projects',   label: 'My Projects', Icon: IconFolder },
   { id: 'skills',     label: 'Skills',      Icon: IconLaptop },
   { id: 'experience', label: 'Experience',  Icon: IconGradCap },
-  { id: 'blog',       label: 'Blog',        Icon: IconBlog },
   { id: 'contact',    label: 'Contact Me',  Icon: IconEnvelope },
   { id: 'resume',     label: 'Resume',      Icon: IconResume },
   { id: 'notepad',    label: 'Notepad',     Icon: IconNotepad },

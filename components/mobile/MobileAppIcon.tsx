@@ -159,7 +159,6 @@ function Glyph({ name, accent, base }: { name: GlyphName; accent: string; base: 
     case 'projects':    return <ProjectsGlyph accent={accent} />
     case 'skills':      return <SkillsGlyph />
     case 'resume':      return <ResumeGlyph accent={accent} />
-    case 'blog':        return <BlogGlyph />
     case 'contact':     return <ContactGlyph />
     case 'restart':     return <RestartGlyph />
     case 'notes':       return <NotesGlyph />
@@ -390,49 +389,6 @@ function ResumeGlyph({ accent }: { accent: string }) {
       {/* Ribbon */}
       <path d="M23 33l1.6 4 1.4-2 1.4 2 1.6-4z" fill="#c33" />
       <path d="M23 33l3 1 3-1" stroke="rgba(0,0,0,0.18)" strokeWidth="0.4" fill="none" />
-    </svg>
-  )
-}
-
-// 6. BLOG — Open hardcover book with pages and red bookmark
-function BlogGlyph() {
-  return (
-    <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
-      <defs>
-        <linearGradient id="b-cover" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#3a4d6e" />
-          <stop offset="100%" stopColor="#1c2438" />
-        </linearGradient>
-        <linearGradient id="b-page" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#e6ecf3" />
-        </linearGradient>
-      </defs>
-      {/* Back cover (right) */}
-      <path d="M20 8c2-1.5 7-2.5 14-1v25c-7-1.5-12-.5-14 1z" fill="url(#b-cover)" />
-      {/* Back cover (left) */}
-      <path d="M20 8c-2-1.5-7-2.5-14-1v25c7-1.5 12-.5 14 1z" fill="url(#b-cover)" />
-      {/* Pages right */}
-      <path d="M20 9.5c2-1.2 6-2.2 13-.8v23c-7-1.4-11-.4-13 .8z" fill="url(#b-page)" />
-      {/* Pages left */}
-      <path d="M20 9.5c-2-1.2-6-2.2-13-.8v23c7-1.4 11-.4 13 .8z" fill="url(#b-page)" />
-      {/* Spine */}
-      <line x1="20" y1="9.5" x2="20" y2="32.5" stroke="rgba(0,0,0,0.32)" strokeWidth="0.7" />
-      {/* Lines on right page */}
-      <rect x="22" y="14" width="9" height="0.8" rx="0.3" fill="#5a6378" opacity="0.55" />
-      <rect x="22" y="16" width="11" height="0.8" rx="0.3" fill="#5a6378" opacity="0.55" />
-      <rect x="22" y="18" width="9" height="0.8" rx="0.3" fill="#5a6378" opacity="0.55" />
-      <rect x="22" y="20" width="10" height="0.8" rx="0.3" fill="#5a6378" opacity="0.55" />
-      {/* Lines on left page */}
-      <rect x="9"  y="14" width="9" height="0.8" rx="0.3" fill="#5a6378" opacity="0.55" />
-      <rect x="9"  y="16" width="10" height="0.8" rx="0.3" fill="#5a6378" opacity="0.55" />
-      <rect x="9"  y="18" width="9" height="0.8" rx="0.3" fill="#5a6378" opacity="0.55" />
-      <rect x="9"  y="20" width="11" height="0.8" rx="0.3" fill="#5a6378" opacity="0.55" />
-      {/* Bookmark */}
-      <path d="M27 7v10l-2-1.6-2 1.6V7" fill="#e94f4f" />
-      <path d="M27 7v10l-2-1.6-2 1.6V7" fill="none" stroke="#7a1f1f" strokeWidth="0.4" />
-      {/* Top page edge highlight */}
-      <path d="M7 8.5c6-1.5 11-1 13 .5 2-1.5 7-2 13-.5" stroke="rgba(255,255,255,0.5)" strokeWidth="0.4" fill="none" />
     </svg>
   )
 }

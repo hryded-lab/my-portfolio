@@ -10,7 +10,6 @@ const ExperienceApp  = dynamic(() => import('./apps/ExperienceApp'),  { ssr: fal
 const ProjectsApp    = dynamic(() => import('./apps/ProjectsApp'),    { ssr: false })
 const SkillsApp      = dynamic(() => import('./apps/SkillsApp'),      { ssr: false })
 const ResumeApp      = dynamic(() => import('./apps/ResumeApp'),      { ssr: false })
-const BlogApp        = dynamic(() => import('./apps/BlogApp'),        { ssr: false })
 const ContactApp     = dynamic(() => import('./apps/ContactApp'),     { ssr: false })
 const ClockApp       = dynamic(() => import('./apps/ClockApp'),       { ssr: false })
 const NotesApp       = dynamic(() => import('./apps/NotesApp'),       { ssr: false })
@@ -28,7 +27,6 @@ function renderApp(id: AppId) {
     case 'projects':    return <ProjectsApp />
     case 'skills':      return <SkillsApp />
     case 'resume':      return <ResumeApp />
-    case 'blog':        return <BlogApp />
     case 'contact':     return <ContactApp />
     case 'clock':       return <ClockApp />
     case 'notes':       return <NotesApp />

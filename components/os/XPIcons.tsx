@@ -36,10 +36,6 @@ export function IconNotepad({ size = 32 }: IconProps) {
   return <PngIcon src="/icons/notes.png" size={size} />
 }
 
-export function IconBlog({ size = 32 }: IconProps) {
-  return <PngIcon src="/icons/newsstand.png" size={size} />
-}
-
 export function IconResume({ size = 32 }: IconProps) {
   return <PngIcon src="/icons/books.png" size={size} />
 }

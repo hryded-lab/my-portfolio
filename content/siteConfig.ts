@@ -19,7 +19,6 @@ export const siteConfig = {
   title: 'Builder · Manufacturing Engineering · BITS Pilani',
   // Short form for the lock screens, where the full title would not fit.
   tagline: 'Entrepreneur & Builder',
-  blogTagline: 'Notes on what I am building, and on student life at BITS Pilani.',
   keywords: [
     'Hryday Nitin Lath', 'Hryday Lath', 'BITS Pilani', 'manufacturing engineering',
     'startup', 'Kapital Grants', 'PIEDS', 'grant funding', 'student portfolio',

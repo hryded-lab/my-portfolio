@@ -5,7 +5,7 @@ import { useWindowManager, type WindowId } from '@/lib/windowManager'
 import { siteConfig } from '@/content/siteConfig'
 import {
   IconUser, IconFolder, IconLaptopSkills as IconLaptop, IconGradCap,
-  IconBlog, IconEnvelope, IconResume, IconMine, IconNotepad, IconPaint,
+  IconEnvelope, IconResume, IconMine, IconNotepad, IconPaint,
   IconMusicPlayer, IconCmdPrompt, IconIE, IconMinecraft,
 } from './XPIcons'
 
@@ -20,7 +20,6 @@ const portfolioItems: MenuEntry[] = [
   { Icon: IconFolder,   label: 'My Projects',   windowId: 'projects' },
   { Icon: IconLaptop,   label: 'Skills & Tech', windowId: 'skills' },
   { Icon: IconGradCap,  label: 'Experience',    windowId: 'experience' },
-  { Icon: IconBlog,     label: 'Blog',          windowId: 'blog' },
   { Icon: IconEnvelope, label: 'Contact Me',    windowId: 'contact' },
   { Icon: IconResume,   label: 'Resume',        windowId: 'resume' },
 ]
@@ -146,7 +145,7 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
       }}>
         {[
           { label: 'Log Off',   action: () => { onClose(); onShutdown?.() } },
-          { label: 'Restart',   action: () => { onClose(); window.location.reload() } },
+          { label: 'Restart',   action: () => { onClose(); onShutdown?.() } },
           { label: 'Shut Down', action: () => { onClose(); onShutdown?.() } },
         ].map(({ label, action }) => (
           <button

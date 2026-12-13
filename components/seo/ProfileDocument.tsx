@@ -106,20 +106,6 @@ export default function ProfileDocument() {
         ))}
       </section>
 
-      {p.posts.length > 0 && (
-        <section aria-labelledby="h-writing">
-          <h2 id="h-writing">Writing</h2>
-          <ul>
-            {p.posts.map(post => (
-              <li key={post.slug}>
-                <a href={`/blog/${post.slug}`}>{post.title}</a>
-                <span className="meta"> · {post.date} · {post.readingTime}</span>
-                <p>{post.excerpt}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </main>
   )
 }

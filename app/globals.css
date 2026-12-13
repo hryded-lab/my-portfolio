@@ -617,18 +617,6 @@ input, textarea, [contenteditable='true'] { cursor: text; }
 }
 
 /* Lock screen transitions */
-@keyframes lockScreenSlideIn {
-  from { transform: translateY(40px); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
-}
-@keyframes lockScreenSlideUp {
-  0%   { transform: translateY(0);      }
-  100% { transform: translateY(-100vh); }
-}
-@keyframes desktopReveal {
-  from { transform: scale(0.97); filter: brightness(0.5); }
-  to   { transform: scale(1);    filter: brightness(1); }
-}
 @keyframes btnPulse {
   0%, 100% { box-shadow: 0 4px 16px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2); }
   50%       { box-shadow: 0 4px 24px rgba(80,160,255,0.45), inset 0 1px 0 rgba(255,255,255,0.2); }
@@ -774,27 +762,6 @@ input, textarea, [contenteditable='true'] { cursor: text; }
     bottom: 44px !important;
     max-height: 85dvh !important;
     overflow-y: auto !important;
-  }
-
-  /* ── Lock screen ── */
-  .lock-screen-panels {
-    flex-direction: column !important;
-    padding: 20px 16px 56px !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    overflow-y: auto !important;
-    gap: 12px !important;
-  }
-  .lock-screen-left {
-    width: 100% !important;
-    max-width: 360px !important;
-  }
-  .lock-screen-right {
-    display: none !important;
-  }
-  .lock-screen-clock {
-    font-size: 52px !important;
-    letter-spacing: -2px !important;
   }
 
   /* ── Projects window — stack sidebar above detail ── */

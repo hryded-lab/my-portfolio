@@ -14,8 +14,7 @@ export default function BootScreen({ onDone, fading }: Props) {
   const finish = useCallback(() => {
     if (doneRef.current) return
     doneRef.current = true
-    sessionStorage.setItem('xp-booted', 'true')
-    onDone() // parent starts mounting lock screen; we stay alive for the crossfade
+    onDone() // parent mounts the desktop; we stay alive for the crossfade
   }, [onDone])
 
   useEffect(() => {

@@ -15,9 +15,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  outputFileTracingIncludes: {
-    '/api/posts': ['./content/blog/**/*.mdx'],
-    '/api/posts/[slug]': ['./content/blog/**/*.mdx'],
+  // The blog is removed for now; keep old links and search results from 404ing.
+  async redirects() {
+    return [
+      { source: '/blog', destination: '/', permanent: false },
+      { source: '/blog/:slug*', destination: '/', permanent: false },
+    ]
   },
 }
 

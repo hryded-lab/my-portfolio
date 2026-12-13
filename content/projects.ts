@@ -117,7 +117,7 @@ export const projects: Project[] = [
     title: 'This Portfolio',
     description: 'A Windows XP desktop that runs in the browser, with a boot sequence, draggable windows and a Clippy-style assistant.',
     longDescription:
-      'Part portfolio, part excuse to find out how far I could get building with AI instead of writing every line myself. It boots, locks, and runs draggable resizable windows, a working command prompt with easter eggs, and an assistant powered by Groq that answers questions about me from a single generated profile. Mobile gets a separate phone OS rather than a squashed desktop. Built on Next.js 15, TypeScript, Tailwind CSS v4 and Framer Motion, deployed on Vercel.',
+      'Part portfolio, part excuse to find out how far I could get building with AI instead of writing every line myself. It boots (on restart) and runs draggable resizable windows, a working command prompt with easter eggs, and an assistant powered by Groq that answers questions about me from a single generated profile. Mobile gets a separate phone OS rather than a squashed desktop. Built on Next.js 15, TypeScript, Tailwind CSS v4 and Framer Motion, deployed on Vercel.',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS v4', 'Framer Motion', 'MDX'],
     category: 'Web App',
     image: '/projects/portfolio.jpg',

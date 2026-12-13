@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback, useRef } from 'react'
 
-export type WindowId = 'about' | 'projects' | 'skills' | 'experience' | 'contact' | 'blog' | 'resume' | 'minesweeper' | 'notepad' | 'paint' | 'recyclebin' | 'assistant' | 'mediaplayer' | 'cmdprompt' | 'browser' | 'minecraft'
+export type WindowId = 'about' | 'projects' | 'skills' | 'experience' | 'contact' | 'resume' | 'minesweeper' | 'notepad' | 'paint' | 'recyclebin' | 'assistant' | 'mediaplayer' | 'cmdprompt' | 'browser' | 'minecraft'
 
 export type WindowConfig = {
   id: WindowId
@@ -47,13 +47,6 @@ export const WINDOWS: Record<WindowId, WindowConfig> = {
     icon: '📧',
     defaultSize: { width: 500, height: 420 },
     defaultPosition: { x: 250, y: 90 },
-  },
-  blog: {
-    id: 'blog',
-    title: 'Blog · Thoughts',
-    icon: '📝',
-    defaultSize: { width: 620, height: 460 },
-    defaultPosition: { x: 180, y: 80 },
   },
   resume: {
     id: 'resume',

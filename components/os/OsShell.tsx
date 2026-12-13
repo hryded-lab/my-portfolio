@@ -10,7 +10,6 @@ import Taskbar from '@/components/os/Taskbar'
 import Window from '@/components/os/Window'
 import BootScreen from '@/components/os/BootScreen'
 import BiosScreen from '@/components/os/BiosScreen'
-import LockScreen from '@/components/os/LockScreen'
 import MobileShell from '@/components/mobile/MobileShell'
 
 const AboutWindow      = dynamic(() => import('@/components/os/windows/AboutWindow'),      { ssr: false })
@@ -18,7 +17,6 @@ const ProjectsWindow   = dynamic(() => import('@/components/os/windows/ProjectsW
 const SkillsWindow     = dynamic(() => import('@/components/os/windows/SkillsWindow'),     { ssr: false })
 const ExperienceWindow = dynamic(() => import('@/components/os/windows/ExperienceWindow'), { ssr: false })
 const ContactWindow    = dynamic(() => import('@/components/os/windows/ContactWindow'),    { ssr: false })
-const BlogWindow       = dynamic(() => import('@/components/os/windows/BlogWindow'),       { ssr: false })
 const ResumeWindow     = dynamic(() => import('@/components/os/windows/ResumeWindow'),     { ssr: false })
 const MinesweeperWindow = dynamic(() => import('@/components/os/windows/MinesweeperWindow'), { ssr: false })
 const NotepadWindow    = dynamic(() => import('@/components/os/windows/NotepadWindow'),    { ssr: false })
@@ -30,7 +28,7 @@ const CmdPromptWindow  = dynamic(() => import('@/components/os/windows/CmdPrompt
 const BrowserWindow    = dynamic(() => import('@/components/os/windows/BrowserWindow'),    { ssr: false })
 const MinecraftWindow  = dynamic(() => import('@/components/os/windows/MinecraftWindow'),  { ssr: false })
 
-type Phase = 'bios' | 'boot' | 'lock' | 'unlocking' | 'desktop'
+type Phase = 'bios' | 'boot' | 'desktop'
 
 const MOBILE_QUERY = '(max-width: 767px)'
 
@@ -49,29 +47,10 @@ function getMobileServerSnapshot() {
   return false
 }
 
-// Whether this tab has already sat through the boot sequence. Read through
-// useSyncExternalStore rather than an effect: it gives React a server snapshot to
-// hydrate against, so there is no mismatch and no blank first frame.
-function subscribeBooted() {
-  return () => {}
-}
-
-function getBootedSnapshot() {
-  return sessionStorage.getItem('xp-booted') !== null
-}
-
-function getBootedServerSnapshot() {
-  return false
-}
-
 export default function OsShell() {
-  // Boot replays once per tab session; a returning visitor lands straight on the lock screen.
-  const alreadyBooted = useSyncExternalStore(subscribeBooted, getBootedSnapshot, getBootedServerSnapshot)
-  // Null until something moves the machine on; the resting phase is derived from
-  // whether this tab has booted before.
-  const [phaseOverride, setPhaseOverride] = useState<Phase | null>(null)
-  const phase: Phase = phaseOverride ?? (alreadyBooted ? 'lock' : 'bios')
-
+  // Visitors land straight on the desktop. BIOS and boot only play when the
+  // Start menu's Restart (or Log Off / Shut Down) sends the machine back through them.
+  const [phase, setPhase] = useState<Phase>('desktop')
   const [bootFading, setBootFading] = useState(false)
   const [showBoot, setShowBoot] = useState(false)
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, getMobileServerSnapshot)
@@ -79,22 +58,18 @@ export default function OsShell() {
 
   useEffect(() => () => { if (bootTimerRef.current) clearTimeout(bootTimerRef.current) }, [])
 
-  const handleBiosDone       = useCallback(() => { setShowBoot(true); setPhaseOverride('boot') }, [])
-  const handleBootDone       = useCallback(() => {
+  const handleRestart  = useCallback(() => {
+    if (bootTimerRef.current) clearTimeout(bootTimerRef.current)
+    setBootFading(false)
+    setShowBoot(false)
+    setPhase('bios')
+  }, [])
+  const handleBiosDone = useCallback(() => { setShowBoot(true); setPhase('boot') }, [])
+  const handleBootDone = useCallback(() => {
     setBootFading(true)
-    setPhaseOverride('lock')
+    setPhase('desktop')
     bootTimerRef.current = setTimeout(() => { setShowBoot(false); setBootFading(false) }, 600)
   }, [])
-  const handleUnlock         = useCallback(() => setPhaseOverride('unlocking'), [])
-  const handleUnlockComplete = useCallback(() => setPhaseOverride('desktop'), [])
-  const handleShutdown       = useCallback(() => {
-    sessionStorage.removeItem('xp-booted')
-    setPhaseOverride('lock')
-  }, [])
-
-  // Desktop mounts as soon as lock screen appears so it's warm when unlock fires
-  const mountDesktop = phase === 'lock' || phase === 'unlocking' || phase === 'desktop'
-  const showLock     = phase === 'lock' || phase === 'unlocking'
 
   if (isMobile) return <MobileShell />
 
@@ -103,15 +78,9 @@ export default function OsShell() {
       {phase === 'bios' && <BiosScreen onDone={handleBiosDone} />}
       {showBoot && <BootScreen onDone={handleBootDone} fading={bootFading} />}
 
-      {/* Desktop — pre-mounted behind lock screen so unlock is instant */}
-      {mountDesktop && (
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: 0,
-          // Invisible while lock is showing, no pointer events
-          visibility: phase === 'lock' ? 'hidden' : 'visible',
-          animation: phase === 'unlocking' ? 'desktopReveal 0.65s ease-out forwards' : 'none',
-          willChange: phase === 'unlocking' ? 'transform, filter' : 'auto',
-        }}>
+      {/* Unmounted during BIOS and boot so a restart also resets open windows */}
+      {phase === 'desktop' && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
           <ThemeProvider><AssistantProvider><WindowManagerProvider>
             <Desktop />
             <Window id="about"><AboutWindow /></Window>
@@ -119,7 +88,6 @@ export default function OsShell() {
             <Window id="skills"><SkillsWindow /></Window>
             <Window id="experience"><ExperienceWindow /></Window>
             <Window id="contact"><ContactWindow /></Window>
-            <Window id="blog"><BlogWindow /></Window>
             <Window id="resume"><ResumeWindow /></Window>
             <Window id="minesweeper"><MinesweeperWindow /></Window>
             <Window id="notepad"><NotepadWindow /></Window>
@@ -130,23 +98,8 @@ export default function OsShell() {
             <Window id="cmdprompt"><CmdPromptWindow /></Window>
             <Window id="browser"><BrowserWindow /></Window>
             <Window id="minecraft"><MinecraftWindow /></Window>
-            <Taskbar onShutdown={handleShutdown} />
+            <Taskbar onShutdown={handleRestart} />
           </WindowManagerProvider></AssistantProvider></ThemeProvider>
-        </div>
-      )}
-
-      {/* Lock screen on top — slides up on unlock */}
-      {showLock && (
-        <div style={{
-          position: 'fixed', inset: 0, zIndex: 99999,
-          willChange: phase === 'unlocking' ? 'transform' : 'auto',
-        }}>
-          <LockScreen
-            onUnlock={handleUnlock}
-            isUnlocking={phase === 'unlocking'}
-            onUnlockComplete={handleUnlockComplete}
-            onShutdown={() => window.location.reload()}
-          />
         </div>
       )}
     </>

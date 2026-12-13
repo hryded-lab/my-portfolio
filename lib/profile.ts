@@ -2,7 +2,6 @@ import { siteConfig } from '@/content/siteConfig'
 import { projects } from '@/content/projects'
 import { experiences } from '@/content/experience'
 import { skills } from '@/content/skills'
-import { getAllPosts } from '@/lib/posts'
 
 // Server-only. Single canonical projection of everything in /content, consumed by
 // the JSON-LD block, the no-JS/screen-reader markup, /llms.txt and the assistant's
@@ -39,7 +38,6 @@ export function getProfile() {
     experiences,
     projects,
     skills,
-    posts: getAllPosts(),
   }
 }
 
@@ -47,7 +45,7 @@ export function getProfile() {
 // Used by /llms.txt and by the assistant system prompt. One representation means
 // the assistant can never describe Hryday differently than a crawler reads him.
 
-// `compact` drops per-project prose and post excerpts, roughly halving the token
+// `compact` drops per-project prose, roughly halving the token
 // count. It is a strict subset of the full text, never a different set of facts, so
 // the assistant still cannot contradict what a crawler reads. Used by the chat route,
 // which pays for the whole prompt on every single message against an 8k/min budget.
@@ -105,17 +103,6 @@ export function buildProfileText({ compact = false } = {}): string {
     ...Object.entries(skillsByCategory).map(([cat, list]) => `- ${cat}: ${list.join(', ')}`),
   ]
 
-  if (p.posts.length) {
-    lines.push('', '## Writing')
-    for (const post of p.posts) {
-      lines.push(
-        compact
-          ? `- ${post.title} (${post.date}), /blog/${post.slug}`
-          : `- [${post.title}](${SITE_URL}/blog/${post.slug}), ${post.date}. ${post.excerpt}`
-      )
-    }
-  }
-
   return lines.join('\n')
 }
 
@@ -166,37 +153,6 @@ export function buildPersonJsonLd() {
   }
 }
 
-// Article structured data. Without this a post is just a page to a crawler; with
-// it, it is eligible for article treatment and carries an author and a date.
-export function buildArticleJsonLd(post: {
-  slug: string
-  title: string
-  date: string
-  excerpt: string
-  category: string
-  readingTime: string
-}) {
-  const p = getProfile()
-  const url = `${SITE_URL}/blog/${post.slug}`
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    '@id': `${url}#post`,
-    headline: post.title,
-    description: post.excerpt,
-    url,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    datePublished: post.date,
-    dateModified: post.date,
-    articleSection: post.category,
-    inLanguage: 'en',
-    author: { '@type': 'Person', name: p.name, url: SITE_URL },
-    publisher: { '@type': 'Person', name: p.name, url: SITE_URL },
-    image: `${SITE_URL}${siteConfig.ogImage}`,
-  }
-}
-
 export function buildBreadcrumbJsonLd(trail: { name: string; path: string }[]) {
   return {
     '@context': 'https://schema.org',
@@ -206,27 +162,6 @@ export function buildBreadcrumbJsonLd(trail: { name: string; path: string }[]) {
       position: i + 1,
       name: step.name,
       item: `${SITE_URL}${step.path}`,
-    })),
-  }
-}
-
-export function buildBlogJsonLd() {
-  const p = getProfile()
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Blog',
-    '@id': `${SITE_URL}/blog#blog`,
-    url: `${SITE_URL}/blog`,
-    name: `${p.name}: Writing`,
-    description: siteConfig.blogTagline,
-    inLanguage: 'en',
-    author: { '@id': `${SITE_URL}/#person` },
-    blogPost: p.posts.map(post => ({
-      '@type': 'BlogPosting',
-      headline: post.title,
-      url: `${SITE_URL}/blog/${post.slug}`,
-      datePublished: post.date,
-      description: post.excerpt,
     })),
   }
 }

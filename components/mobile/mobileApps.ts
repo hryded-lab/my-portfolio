@@ -7,7 +7,6 @@ export type AppId =
   | 'projects'
   | 'skills'
   | 'resume'
-  | 'blog'
   | 'contact'
   | 'restart'
   | 'notes'
@@ -37,7 +36,6 @@ export const APPS: AppMeta[] = [
   { id: 'projects',    label: 'Projects',       color: '#4ed670', page: 0 },
   { id: 'skills',      label: 'Skills',         color: '#ffb83a', page: 0 },
   { id: 'resume',      label: 'Resume',         color: '#5d8aff', page: 0 },
-  { id: 'blog',        label: 'Blog',           color: '#4ee8e8', page: 0 },
   { id: 'contact',     label: 'Contact',        color: '#ff8080', page: 0 },
   { id: 'restart',     label: 'Restart',        color: '#7cd0ff', page: 0 },
 
