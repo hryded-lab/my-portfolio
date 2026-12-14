@@ -23,7 +23,6 @@ type DesktopIcon = {
 const ICON_W = 72
 const ICON_H = 92
 const TASKBAR_CLEAR = 86
-const STORAGE_KEY = 'desktop-icon-positions'
 
 const icons: DesktopIcon[] = [
   { key: 'about',      window: 'about',      label: 'Journal',     Icon: IconUser },
@@ -53,9 +52,46 @@ function defaultPositions(): Record<string, Pos> {
 
 function loadPositions(): Record<string, Pos> {
   if (typeof window === 'undefined') return {}
-  let saved: Record<string, Pos> = {}
-  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') } catch { /* ignore a corrupt value */ }
-  return { ...defaultPositions(), ...saved }
+  return defaultPositions()
+}
+
+// The icon being dragged shoves any icon it runs into, and shoved icons shove the next
+// one along, so nothing ever sits on top of anything else.
+const BOX_W = 84
+const BOX_H = 98
+
+function resolvePush(all: Record<string, Pos>, movedKey: string, to: Pos): Record<string, Pos> {
+  const next: Record<string, Pos> = { ...all, [movedKey]: clamp(to) }
+  const queue = [movedKey]
+  let guard = 0
+  while (queue.length && guard++ < 60) {
+    const mKey = queue.shift() as string
+    const m = next[mKey]
+    for (const k of Object.keys(next)) {
+      if (k === mKey) continue
+      const o = next[k]
+      const dx = o.x - m.x
+      const dy = o.y - m.y
+      const penX = BOX_W - Math.abs(dx)
+      const penY = BOX_H - Math.abs(dy)
+      if (penX <= 0 || penY <= 0) continue
+      // Push along the axis that needs the least movement, away from the mover.
+      let moved: Pos
+      if (penX <= penY) moved = { x: o.x + (dx >= 0 ? penX : -penX), y: o.y }
+      else moved = { x: o.x, y: o.y + (dy >= 0 ? penY : -penY) }
+      let c = clamp(moved)
+      // Pinned against a screen edge: slide it sideways along the wall instead.
+      if (Math.abs(c.x - m.x) < BOX_W && Math.abs(c.y - m.y) < BOX_H) {
+        const alt = penX <= penY
+          ? { x: o.x, y: o.y + (dy >= 0 ? penY : -penY) }
+          : { x: o.x + (dx >= 0 ? penX : -penX), y: o.y }
+        c = clamp(alt)
+      }
+      next[k] = c
+      queue.push(k)
+    }
+  }
+  return next
 }
 
 // Server renders no icons; the client fills them in once it knows the screen size.
@@ -81,16 +117,7 @@ export default function Desktop() {
   }, [])
 
   const moveIcon = useCallback((key: string, pos: Pos) => {
-    setPositions(prev => ({ ...prev, [key]: clamp(pos) }))
-  }, [])
-
-  const saveIcon = useCallback((key: string, pos: Pos) => {
-    const final = clamp(pos)
-    setPositions(prev => {
-      const next = { ...prev, [key]: final }
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)) } catch { /* storage unavailable */ }
-      return next
-    })
+    setPositions(prev => resolvePush(prev, key, pos))
   }, [])
 
   const handleOpen = (id: WindowId) => {
@@ -126,7 +153,7 @@ export default function Desktop() {
           Icon={icon.Icon}
           pos={clamp(positions[icon.key] ?? { x: 10, y: 10 })}
           onMove={pos => moveIcon(icon.key, pos)}
-          onDrop={pos => saveIcon(icon.key, pos)}
+          onDrop={pos => moveIcon(icon.key, pos)}
           onOpen={() => handleOpen(icon.window)}
         />
       ))}
