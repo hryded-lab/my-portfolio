@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
 import { useWindowManager, type WindowId } from '@/lib/windowManager'
 import DesktopContextMenu from './DesktopContextMenu'
 import BlissWallpaper from './BlissWallpaper'
@@ -14,26 +14,86 @@ import {
 
 
 type DesktopIcon = {
-  id: WindowId | null
+  key: string
+  window: WindowId
   label: string
   Icon: React.ComponentType<{ size?: number }>
 }
 
+const ICON_W = 72
+const ICON_H = 92
+const TASKBAR_CLEAR = 86
+const STORAGE_KEY = 'desktop-icon-positions'
+
 const icons: DesktopIcon[] = [
-  { id: 'about',      label: 'Journal',     Icon: IconUser },
-  { id: 'projects',   label: 'My Projects', Icon: IconFolder },
-  { id: 'skills',     label: 'Skills',      Icon: IconLaptop },
-  { id: 'experience', label: 'Experience',  Icon: IconGradCap },
-  { id: 'contact',    label: 'Contact Me',  Icon: IconEnvelope },
-  { id: 'resume',     label: 'Resume',      Icon: IconResume },
-  { id: 'notepad',    label: 'Notepad',     Icon: IconNotepad },
+  { key: 'about',      window: 'about',      label: 'Journal',     Icon: IconUser },
+  { key: 'projects',   window: 'projects',   label: 'My Projects', Icon: IconFolder },
+  { key: 'skills',     window: 'skills',     label: 'Skills',      Icon: IconLaptop },
+  { key: 'experience', window: 'experience', label: 'Experience',  Icon: IconGradCap },
+  { key: 'contact',    window: 'contact',    label: 'Contact Me',  Icon: IconEnvelope },
+  { key: 'resume',     window: 'resume',     label: 'Resume',      Icon: IconResume },
+  { key: 'notepad',    window: 'notepad',    label: 'Notepad',     Icon: IconNotepad },
+  { key: 'readme',     window: 'readme',     label: 'read.md',     Icon: IconReadme },
+  { key: 'recyclebin', window: 'recyclebin', label: 'Recycle Bin', Icon: IconRecycleBin },
 ]
+
+type Pos = { x: number; y: number }
+
+function defaultPositions(): Record<string, Pos> {
+  const W = window.innerWidth
+  const H = window.innerHeight
+  const out: Record<string, Pos> = {}
+  icons.slice(0, 7).forEach((icon, i) => {
+    out[icon.key] = { x: 10 + (i % 2) * 88, y: 10 + Math.floor(i / 2) * 100 }
+  })
+  out.readme = { x: W - ICON_W - 24, y: 14 }
+  out.recyclebin = { x: W - ICON_W - 18, y: H - ICON_H - TASKBAR_CLEAR }
+  return out
+}
+
+function loadPositions(): Record<string, Pos> {
+  if (typeof window === 'undefined') return {}
+  let saved: Record<string, Pos> = {}
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') } catch { /* ignore a corrupt value */ }
+  return { ...defaultPositions(), ...saved }
+}
+
+// Server renders no icons; the client fills them in once it knows the screen size.
+const subscribeNever = () => () => {}
+
+function clamp(pos: Pos): Pos {
+  return {
+    x: Math.max(0, Math.min(pos.x, window.innerWidth - ICON_W)),
+    y: Math.max(0, Math.min(pos.y, window.innerHeight - ICON_H - TASKBAR_CLEAR + 20)),
+  }
+}
 
 export default function Desktop() {
   const { openWindow, windows } = useWindowManager()
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null)
+  const mounted = useSyncExternalStore(subscribeNever, () => true, () => false)
+  const [positions, setPositions] = useState<Record<string, Pos>>(loadPositions)
 
-  const handleDoubleClick = (id: WindowId) => {
+  useEffect(() => {
+    const onResize = () => setPositions(prev => Object.fromEntries(Object.entries(prev).map(([k, v]) => [k, clamp(v)])))
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const moveIcon = useCallback((key: string, pos: Pos) => {
+    setPositions(prev => ({ ...prev, [key]: clamp(pos) }))
+  }, [])
+
+  const saveIcon = useCallback((key: string, pos: Pos) => {
+    const final = clamp(pos)
+    setPositions(prev => {
+      const next = { ...prev, [key]: final }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)) } catch { /* storage unavailable */ }
+      return next
+    })
+  }, [])
+
+  const handleOpen = (id: WindowId) => {
     if (windows[id].isOpen && !windows[id].isMinimized) return
     openWindow(id)
   }
@@ -58,45 +118,18 @@ export default function Desktop() {
 
       <Ambient />
 
-      {/* Desktop icons — 2-column grid on the left */}
-      <div
-        className="desktop-icon-grid"
-        role="grid"
-        aria-label="Desktop shortcuts"
-        style={{
-          position: 'absolute',
-          top: 10,
-          left: 10,
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, 110px)',
-          gridAutoRows: 'auto',
-          gap: 4,
-          zIndex: 1,
-        }}
-      >
-        {icons.map(icon => icon.id && (
-          <DesktopIconItem
-            key={icon.id}
-            label={icon.label}
-            Icon={icon.Icon}
-            onDoubleClick={() => handleDoubleClick(icon.id as WindowId)}
-          />
-        ))}
-      </div>
-
-      {/* read.md — top right */}
-      <div style={{ position: 'absolute', top: 14, right: 16, zIndex: 1 }}>
-        <DesktopIconItem label="read.md" Icon={IconReadme} onDoubleClick={() => openWindow('readme')} />
-      </div>
-
-      {/* Recycle bin — bottom right */}
-      <div style={{ position: 'absolute', bottom: 86, right: 10, zIndex: 1 }}>
+      {/* Desktop icons — drag them anywhere; positions are remembered */}
+      {mounted && icons.map(icon => (
         <DesktopIconItem
-          label="Recycle Bin"
-          Icon={IconRecycleBin}
-          onDoubleClick={() => openWindow('recyclebin')}
+          key={icon.key}
+          label={icon.label}
+          Icon={icon.Icon}
+          pos={clamp(positions[icon.key] ?? { x: 10, y: 10 })}
+          onMove={pos => moveIcon(icon.key, pos)}
+          onDrop={pos => saveIcon(icon.key, pos)}
+          onOpen={() => handleOpen(icon.window)}
         />
-      </div>
+      ))}
 
       {/* Credits */}
       <div
@@ -129,48 +162,85 @@ export default function Desktop() {
   )
 }
 
-function DesktopIconItem({ label, Icon, onDoubleClick }: {
+function DesktopIconItem({ label, Icon, pos, onMove, onDrop, onOpen }: {
   label: string
   Icon: React.ComponentType<{ size?: number }>
-  onDoubleClick: () => void
+  pos: Pos
+  onMove: (pos: Pos) => void
+  onDrop: (pos: Pos) => void
+  onOpen: () => void
 }) {
   const [selected, setSelected] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const drag = useRef<{ startX: number; startY: number; originX: number; originY: number; moved: boolean } | null>(null)
+  const justDragged = useRef(false)
 
-  // Arrow keys walk the 2-column grid; Enter/Space stands in for the double-click a
-  // keyboard can't perform.
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = { startX: e.clientX, startY: e.clientY, originX: pos.x, originY: pos.y, moved: false }
+  }
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current
+    if (!d) return
+    const dx = e.clientX - d.startX
+    const dy = e.clientY - d.startY
+    if (!d.moved && Math.hypot(dx, dy) < 5) return
+    d.moved = true
+    setDragging(true)
+    setSelected(true)
+    onMove({ x: d.originX + dx, y: d.originY + dy })
+  }
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current
+    drag.current = null
+    if (!d) return
+    if (d.moved) {
+      justDragged.current = true
+      setDragging(false)
+      onDrop({ x: d.originX + (e.clientX - d.startX), y: d.originY + (e.clientY - d.startY) })
+    }
+  }
+
+  // Enter/Space stands in for the double-click a keyboard can't perform.
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
       setSelected(false)
-      onDoubleClick()
-      return
+      onOpen()
     }
-
-    const STEP: Record<string, number> = {
-      ArrowRight: 1, ArrowDown: 2, ArrowLeft: -1, ArrowUp: -2,
-    }
-    const step = STEP[e.key]
-    if (step === undefined) return
-
-    const grid = e.currentTarget.parentElement
-    if (!grid) return
-    const items = Array.from(grid.querySelectorAll<HTMLElement>('.desktop-icon'))
-    const next = items.indexOf(e.currentTarget) + step
-    if (next < 0 || next >= items.length) return
-    e.preventDefault()
-    items[next].focus()
   }
 
   return (
     <div
       className={`desktop-icon${selected ? ' selected' : ''}`}
-      role="gridcell"
+      role="button"
       aria-label={`${label}, press Enter to open`}
-      onClick={(e) => { e.stopPropagation(); setSelected(true) }}
-      onDoubleClick={(e) => { e.stopPropagation(); setSelected(false); onDoubleClick() }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onClick={(e) => {
+        e.stopPropagation()
+        if (justDragged.current) { justDragged.current = false; return }
+        setSelected(true)
+      }}
+      onDoubleClick={(e) => {
+        e.stopPropagation()
+        if (justDragged.current) { justDragged.current = false; return }
+        setSelected(false)
+        onOpen()
+      }}
       onKeyDown={handleKeyDown}
       onBlur={() => setSelected(false)}
       tabIndex={0}
+      style={{
+        position: 'absolute', left: pos.x, top: pos.y, zIndex: dragging ? 5 : 1,
+        touchAction: 'none',
+        transition: dragging ? 'none' : undefined,
+        opacity: dragging ? 0.85 : 1,
+      }}
     >
       {/* Icon with selection highlight */}
       <div style={{
@@ -180,6 +250,7 @@ function DesktopIconItem({ label, Icon, onDoubleClick }: {
         border: selected ? '1px dotted rgba(255,255,255,0.8)' : '1px solid transparent',
         display: 'inline-block',
         lineHeight: 0,
+        pointerEvents: 'none',
       }}>
         <Icon size={44} />
       </div>
@@ -199,6 +270,7 @@ function DesktopIconItem({ label, Icon, onDoubleClick }: {
         // "My Projects" into "My Projec / ts".
         overflowWrap: 'break-word',
         hyphens: 'none',
+        pointerEvents: 'none',
       }}>
         {label}
       </span>

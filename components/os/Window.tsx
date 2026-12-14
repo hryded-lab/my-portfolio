@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useCallback, useEffect, useState } from 'react'
-import { useWindowManager, type WindowId, WINDOWS } from '@/lib/windowManager'
+import { useWindowManager, type WindowId, WINDOWS, WINDOW_BOTTOM_RESERVE } from '@/lib/windowManager'
 import { playWindowOpen, playWindowClose, playMinimize, playClick } from '@/lib/sounds'
 import { useTheme } from '@/lib/themeContext'
 
@@ -89,7 +89,8 @@ export default function Window({ id, children, seamless, hideTitle }: Props) {
     const handleMouseMove = (mv: MouseEvent) => {
       if (!dragRef.current || !el) return
       const newX = Math.max(dragRef.current.minX, dragRef.current.winX + (mv.clientX - dragRef.current.startX))
-      const newY = Math.max(0, dragRef.current.winY + (mv.clientY - dragRef.current.startY))
+      const maxY = Math.max(0, window.innerHeight - WINDOW_BOTTOM_RESERVE - el.offsetHeight)
+      const newY = Math.min(maxY, Math.max(0, dragRef.current.winY + (mv.clientY - dragRef.current.startY)))
       dragRef.current.lastX = newX
       dragRef.current.lastY = newY
       // transform is not in React's style prop, so React will never overwrite it
@@ -147,7 +148,8 @@ export default function Window({ id, children, seamless, hideTitle }: Props) {
       if (!resizeRef.current || !el) return
       const dx = mv.clientX - resizeRef.current.startX
       const dy = mv.clientY - resizeRef.current.startY
-      const { newW, newH, newX, newY } = calc(dx, dy)
+      const { newW, newX, newY, newH: rawH } = calc(dx, dy)
+      const newH = dir.includes('s') ? Math.min(rawH, window.innerHeight - WINDOW_BOTTOM_RESERVE - newY) : rawH
       resizeRef.current.lastW = newW; resizeRef.current.lastH = newH
       resizeRef.current.lastX = newX; resizeRef.current.lastY = newY
       el.style.width = `${newW}px`
@@ -234,7 +236,7 @@ export default function Window({ id, children, seamless, hideTitle }: Props) {
   const isHiddenMinimized = win.isMinimized && !isHiding
 
   const style = win.isMaximized
-    ? { position: 'fixed' as const, top: 0, left: 0, right: 0, bottom: 78, width: '100%', height: 'calc(100% - 78px)', zIndex: win.zIndex }
+    ? { position: 'fixed' as const, top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%', zIndex: win.zIndex }
     : { position: 'fixed' as const, top: win.position.y, left: win.position.x, width: win.size.width, height: win.size.height, zIndex: win.zIndex }
 
   return (
@@ -328,7 +330,7 @@ export default function Window({ id, children, seamless, hideTitle }: Props) {
         </div>
 
         {/* Content */}
-        <div className="glass-window-content" style={{ flex: 1, background: t.bg, overflow: 'auto', position: 'relative', transition: 'background 0.2s' }}>
+        <div className="glass-window-content" style={{ flex: 1, background: t.bg, overflow: 'auto', position: 'relative', paddingBottom: win.isMaximized ? WINDOW_BOTTOM_RESERVE - 10 : 0, transition: 'background 0.2s' }}>
           {children}
         </div>
 

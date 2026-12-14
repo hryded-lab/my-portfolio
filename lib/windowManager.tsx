@@ -9,7 +9,25 @@ export type WindowConfig = {
   title: string
   icon: string
   defaultSize: { width: number; height: number }
+  /** Which side `defaultPosition.x` is measured from. Defaults to left. */
+  anchor?: 'left' | 'right' | 'center'
   defaultPosition: { x: number; y: number }
+}
+
+/** Space kept clear at the bottom of the screen for the floating taskbar. */
+export const WINDOW_BOTTOM_RESERVE = 88
+
+/** Shrinks and shifts a window's default size and position so it sits fully above the taskbar. */
+function fitToScreen(cfg: WindowConfig) {
+  if (typeof window === 'undefined') return { size: cfg.defaultSize, position: cfg.defaultPosition }
+  const width = Math.min(cfg.defaultSize.width, window.innerWidth - 16)
+  const height = Math.min(cfg.defaultSize.height, window.innerHeight - WINDOW_BOTTOM_RESERVE - 8)
+  const edge = cfg.anchor === 'right' ? window.innerWidth - width - cfg.defaultPosition.x
+    : cfg.anchor === 'center' ? Math.round((window.innerWidth - width) / 2) + cfg.defaultPosition.x
+    : cfg.defaultPosition.x
+  const x = Math.max(8, Math.min(edge, window.innerWidth - width - 8))
+  const y = Math.max(8, Math.min(cfg.defaultPosition.y, window.innerHeight - WINDOW_BOTTOM_RESERVE - height))
+  return { size: { width, height }, position: { x, y } }
 }
 
 export const WINDOWS: Record<WindowId, WindowConfig> = {
@@ -17,127 +35,145 @@ export const WINDOWS: Record<WindowId, WindowConfig> = {
     id: 'about',
     title: 'Journal',
     icon: '👤',
-    defaultSize: { width: 1180, height: 700 },
-    defaultPosition: { x: 130, y: 24 },
+    defaultSize: { width: 1100, height: 640 },
+    anchor: 'center',
+    defaultPosition: { x: 30, y: 36 },
   },
   projects: {
     id: 'projects',
     title: 'My Projects',
     icon: '📁',
     defaultSize: { width: 700, height: 500 },
-    defaultPosition: { x: 160, y: 80 },
+    anchor: 'left',
+    defaultPosition: { x: 250, y: 70 },
   },
   skills: {
     id: 'skills',
     title: 'Skills & Technologies',
     icon: '💻',
     defaultSize: { width: 740, height: 540 },
-    defaultPosition: { x: 120, y: 100 },
+    anchor: 'right',
+    defaultPosition: { x: 130, y: 90 },
   },
   experience: {
     id: 'experience',
     title: 'Experience & Education',
     icon: '🎓',
     defaultSize: { width: 580, height: 460 },
-    defaultPosition: { x: 200, y: 70 },
+    anchor: 'left',
+    defaultPosition: { x: 290, y: 110 },
   },
   contact: {
     id: 'contact',
     title: 'Contact Me',
     icon: '📧',
     defaultSize: { width: 500, height: 420 },
-    defaultPosition: { x: 250, y: 90 },
+    anchor: 'right',
+    defaultPosition: { x: 170, y: 120 },
   },
   resume: {
     id: 'resume',
     title: 'Resume · Hryday Lath.pdf',
     icon: '📄',
     defaultSize: { width: 700, height: 540 },
-    defaultPosition: { x: 140, y: 50 },
+    anchor: 'left',
+    defaultPosition: { x: 340, y: 60 },
   },
   minesweeper: {
     id: 'minesweeper',
     title: 'Minesweeper',
     icon: '💣',
     defaultSize: { width: 460, height: 520 },
-    defaultPosition: { x: 300, y: 80 },
+    anchor: 'right',
+    defaultPosition: { x: 150, y: 100 },
   },
   notepad: {
     id: 'notepad',
     title: 'Notepad',
     icon: '📋',
     defaultSize: { width: 500, height: 380 },
-    defaultPosition: { x: 220, y: 100 },
+    anchor: 'left',
+    defaultPosition: { x: 420, y: 150 },
   },
   paint: {
     id: 'paint',
     title: 'Paint',
     icon: '🎨',
     defaultSize: { width: 860, height: 600 },
-    defaultPosition: { x: 100, y: 50 },
+    anchor: 'center',
+    defaultPosition: { x: 0, y: 60 },
   },
   recyclebin: {
     id: 'recyclebin',
     title: 'Recycle Bin',
     icon: '🗑️',
     defaultSize: { width: 480, height: 320 },
-    defaultPosition: { x: 280, y: 160 },
+    anchor: 'right',
+    defaultPosition: { x: 300, y: 200 },
   },
   messages: {
     id: 'messages',
     title: 'Messages',
     icon: '💬',
-    defaultSize: { width: 980, height: 660 },
-    defaultPosition: { x: 150, y: 30 },
+    defaultSize: { width: 880, height: 580 },
+    anchor: 'right',
+    defaultPosition: { x: 190, y: 80 },
   },
   readme: {
     id: 'readme',
     title: 'read.md',
     icon: '📄',
     defaultSize: { width: 600, height: 460 },
-    defaultPosition: { x: 740, y: 90 },
+    anchor: 'right',
+    defaultPosition: { x: 160, y: 110 },
   },
   assistant: {
     id: 'assistant',
     title: 'Claude',
     icon: '✳️',
-    defaultSize: { width: 1080, height: 700 },
-    defaultPosition: { x: 110, y: 24 },
+    defaultSize: { width: 960, height: 610 },
+    anchor: 'left',
+    defaultPosition: { x: 250, y: 50 },
   },
   mediaplayer: {
     id: 'mediaplayer',
     title: 'Spotify',
     icon: '🎵',
     defaultSize: { width: 880, height: 560 },
-    defaultPosition: { x: 240, y: 80 },
+    anchor: 'center',
+    defaultPosition: { x: 40, y: 90 },
   },
   cmdprompt: {
     id: 'cmdprompt',
     title: 'Command Prompt',
     icon: '>_',
     defaultSize: { width: 640, height: 420 },
-    defaultPosition: { x: 160, y: 90 },
+    anchor: 'left',
+    defaultPosition: { x: 320, y: 230 },
   },
   browser: {
     id: 'browser',
     title: 'Internet Explorer',
     icon: '🌐',
     defaultSize: { width: 740, height: 480 },
-    defaultPosition: { x: 120, y: 60 },
+    anchor: 'right',
+    defaultPosition: { x: 110, y: 90 },
   },
   settings: {
     id: 'settings',
     title: 'Settings',
     icon: '⚙️',
-    defaultSize: { width: 820, height: 540 },
-    defaultPosition: { x: 140, y: 50 },
+    defaultSize: { width: 800, height: 520 },
+    anchor: 'right',
+    defaultPosition: { x: 210, y: 100 },
   },
   minecraft: {
     id: 'minecraft',
     title: 'Minecraft Classic',
     icon: '⛏️',
     defaultSize: { width: 900, height: 580 },
-    defaultPosition: { x: 80, y: 40 },
+    anchor: 'center',
+    defaultPosition: { x: 0, y: 60 },
   },
 }
 
@@ -198,9 +234,10 @@ export function WindowManagerProvider({ children }: { children: React.ReactNode 
 
   const openWindow = useCallback((id: WindowId) => {
     const z = bumpZ()
+    const fit = fitToScreen(WINDOWS[id])
     setWindows(prev => ({
       ...prev,
-      [id]: { ...prev[id], isOpen: true, isMinimized: false, zIndex: z, position: WINDOWS[id].defaultPosition, size: WINDOWS[id].defaultSize },
+      [id]: { ...prev[id], isOpen: true, isMinimized: false, zIndex: z, position: fit.position, size: fit.size },
     }))
     setActiveWindowId(id)
   }, [bumpZ])
