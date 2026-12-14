@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback, useRef } from 'react'
 
-export type WindowId = 'about' | 'projects' | 'skills' | 'experience' | 'contact' | 'resume' | 'minesweeper' | 'notepad' | 'paint' | 'recyclebin' | 'assistant' | 'mediaplayer' | 'cmdprompt' | 'browser' | 'minecraft' | 'settings'
+export type WindowId = 'about' | 'projects' | 'skills' | 'experience' | 'contact' | 'resume' | 'minesweeper' | 'notepad' | 'paint' | 'recyclebin' | 'assistant' | 'mediaplayer' | 'cmdprompt' | 'browser' | 'minecraft' | 'settings' | 'messages' | 'readme'
 
 export type WindowConfig = {
   id: WindowId
@@ -83,12 +83,26 @@ export const WINDOWS: Record<WindowId, WindowConfig> = {
     defaultSize: { width: 480, height: 320 },
     defaultPosition: { x: 280, y: 160 },
   },
+  messages: {
+    id: 'messages',
+    title: 'Messages',
+    icon: '💬',
+    defaultSize: { width: 980, height: 660 },
+    defaultPosition: { x: 150, y: 30 },
+  },
+  readme: {
+    id: 'readme',
+    title: 'read.md',
+    icon: '📄',
+    defaultSize: { width: 600, height: 460 },
+    defaultPosition: { x: 740, y: 90 },
+  },
   assistant: {
     id: 'assistant',
-    title: 'Portfolio Assistant',
-    icon: '🤖',
-    defaultSize: { width: 540, height: 480 },
-    defaultPosition: { x: 200, y: 80 },
+    title: 'Claude',
+    icon: '✳️',
+    defaultSize: { width: 1080, height: 700 },
+    defaultPosition: { x: 110, y: 24 },
   },
   mediaplayer: {
     id: 'mediaplayer',

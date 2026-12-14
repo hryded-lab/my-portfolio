@@ -22,7 +22,7 @@ export default function RecycleBinWindow() {
   return (
     <div style={{
       width: '100%', height: '100%',
-      background: '#fff',
+      background: 'var(--aa-pane)',
       display: 'flex', flexDirection: 'column',
       alignItems: 'center', justifyContent: 'center',
       fontFamily: "'VT323', 'Courier New', monospace",
@@ -41,10 +41,10 @@ export default function RecycleBinWindow() {
         </svg>
       </div>
 
-      <div style={{ fontSize: 18, color: '#888', fontWeight: 600, marginBottom: 4 }}>
+      <div style={{ fontSize: 18, color: 'var(--aa-text-dim)', fontWeight: 600, marginBottom: 4 }}>
         There&apos;s nothing here
       </div>
-      <div style={{ fontSize: 14, color: '#bbb' }}>
+      <div style={{ fontSize: 14, color: 'var(--aa-text-mute)' }}>
         Recycle Bin is empty
       </div>
 
@@ -57,8 +57,8 @@ export default function RecycleBinWindow() {
         {/* Ground fill */}
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0,
-          height: 24, background: '#f5f3ee',
-          borderTop: '1px solid #dedad2',
+          height: 24, background: 'var(--aa-bar)',
+          borderTop: '1px solid var(--aa-border)',
         }} />
 
         {/* Tumbleweed — outer div translates, inner div spins (physically decoupled) */}

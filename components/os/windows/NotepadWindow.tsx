@@ -23,11 +23,11 @@ export default function NotepadWindow() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: 11 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', fontFamily: "'DM Sans', system-ui, sans-serif", fontSize: 11, background: 'var(--aa-pane)', color: 'var(--aa-text)' }}>
       {/* Custom menu bar for Notepad */}
       <div style={{
-        display: 'flex', gap: 0, borderBottom: '1px solid #d4d0c8',
-        background: 'linear-gradient(to bottom, #ece9d8, #d4d0c8)',
+        display: 'flex', gap: 0, borderBottom: '1px solid var(--aa-border)',
+        background: 'var(--aa-bar)',
         padding: '2px 4px',
         flexShrink: 0,
       }}>
@@ -68,17 +68,17 @@ export default function NotepadWindow() {
           fontFamily: font,
           fontSize: fontSize,
           resize: 'none',
-          background: '#fff',
-          color: '#000',
+          background: 'var(--aa-pane)',
+          color: 'var(--aa-text)',
           lineHeight: 1.5,
         }}
       />
 
       {/* Status */}
       <div style={{
-        height: 18, background: '#d4d0c8', borderTop: '1px solid #a0a0a0',
+        height: 18, background: 'var(--aa-bar)', borderTop: '1px solid var(--aa-border)',
         display: 'flex', alignItems: 'center', padding: '0 6px',
-        fontSize: 10, color: '#333', gap: 12, flexShrink: 0,
+        fontSize: 10, color: 'var(--aa-text-dim)', gap: 12, flexShrink: 0,
       }}>
         <span>Ln 1, Col 1</span>
         <span>{text.length} chars</span>
@@ -96,8 +96,8 @@ function NotepadMenu({ label, items }: { label: string; items: { label: string; 
         onClick={() => setOpen(!open)}
         style={{
           padding: '2px 8px', cursor: 'default', fontSize: 11,
-          background: open ? '#316ac5' : 'transparent',
-          color: open ? '#fff' : '#000',
+          background: open ? 'var(--aa-sel-bg)' : 'transparent',
+          color: open ? 'var(--aa-text)' : 'var(--aa-text)',
           borderRadius: 2,
           userSelect: 'none',
         }}
@@ -112,19 +112,19 @@ function NotepadMenu({ label, items }: { label: string; items: { label: string; 
           />
           <div style={{
             position: 'absolute', top: '100%', left: 0, zIndex: 100,
-            background: '#ece9d8', border: '1px solid #8e8e8e',
+            background: 'var(--aa-pane)', border: '1px solid #8e8e8e',
             boxShadow: '2px 2px 4px rgba(0,0,0,0.3)',
             minWidth: 140,
           }}>
             {items.map((item, i) => item.label === '---'
-              ? <div key={i} style={{ height: 1, background: '#a0a0a0', margin: '2px 0' }} />
+              ? <div key={i} style={{ height: 1, background: 'var(--aa-bar)', margin: '2px 0' }} />
               : (
                 <div
                   key={i}
                   onClick={() => { item.onClick?.(); setOpen(false) }}
                   style={{ padding: '4px 20px', cursor: 'default', fontSize: 11, fontFamily: "'DM Sans', system-ui, sans-serif" }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.background = '#316ac5'; (e.currentTarget as HTMLDivElement).style.color = '#fff' }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.background = 'transparent'; (e.currentTarget as HTMLDivElement).style.color = '#000' }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.background = 'var(--aa-sel-bg)'; (e.currentTarget as HTMLDivElement).style.color = 'var(--aa-text)' }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.background = 'transparent'; (e.currentTarget as HTMLDivElement).style.color = 'var(--aa-text)' }}
                 >
                   {item.label}
                 </div>

@@ -166,7 +166,7 @@ function NavItem({ id, label, active, onClick }: { id: PageId; label: string; ac
 function Avatar({ size }: { size: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/avatar.png" alt="" style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: `1px solid ${ui.border}` }} />
+    <img src="/me.jpg" alt="" style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: `1px solid ${ui.border}` }} />
   )
 }
 

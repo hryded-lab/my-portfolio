@@ -4,6 +4,8 @@ import { useState, useEffect, useRef, type ComponentType } from 'react'
 import { useWindowManager, type WindowId, WINDOWS } from '@/lib/windowManager'
 import StartMenu from './StartMenu'
 import SysTrayBalloon from './SysTrayBalloon'
+import { ClaudeAppIcon } from '@/components/claude/ClaudeIcon'
+import { MessagesAppIcon } from '@/components/messages/MessagesIcon'
 import {
   IconUser, IconFolder, IconLaptop, IconGradCap, IconEnvelope, IconResume, IconNotepad,
   IconPaint, IconMine, IconMusicPlayer, IconCmdPrompt, IconIE, IconMyComputer,
@@ -35,10 +37,12 @@ const APP_ICONS: Partial<Record<WindowId, IconComp>> = {
   settings: IconMyComputer,
   recyclebin: IconRecycleBin,
   minecraft: IconMinecraft,
+  assistant: ClaudeAppIcon,
+  messages: MessagesAppIcon,
 }
 
 const PINNED: WindowId[] = [
-  'about', 'projects', 'skills', 'experience', 'contact', 'resume', 'mediaplayer', 'notepad', 'minesweeper',
+  'about', 'projects', 'skills', 'experience', 'contact', 'resume', 'mediaplayer', 'assistant', 'messages', 'notepad', 'minesweeper',
 ]
 
 const MENU_LABELS: Partial<Record<WindowId, string>> = { browser: 'My Tools' }

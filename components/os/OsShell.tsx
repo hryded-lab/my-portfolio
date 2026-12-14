@@ -29,6 +29,8 @@ const MediaPlayerWindow = dynamic(() => import('@/components/os/windows/MediaPla
 const CmdPromptWindow  = dynamic(() => import('@/components/os/windows/CmdPromptWindow'),  { ssr: false })
 const BrowserWindow    = dynamic(() => import('@/components/os/windows/BrowserWindow'),    { ssr: false })
 const MinecraftWindow  = dynamic(() => import('@/components/os/windows/MinecraftWindow'),  { ssr: false })
+const MessagesWindow   = dynamic(() => import('@/components/os/windows/MessagesWindow'),   { ssr: false })
+const ReadmeWindow     = dynamic(() => import('@/components/os/windows/ReadmeWindow'),     { ssr: false })
 const SettingsWindow   = dynamic(() => import('@/components/os/windows/SettingsWindow'),   { ssr: false })
 
 type Phase = 'bios' | 'boot' | 'desktop'
@@ -96,11 +98,13 @@ export default function OsShell({ logNotes }: { logNotes: LogNote[] }) {
             <Window id="notepad"><NotepadWindow /></Window>
             <Window id="paint"><PaintWindow /></Window>
             <Window id="recyclebin"><RecycleBinWindow /></Window>
-            <Window id="assistant"><AssistantWindow /></Window>
+            <Window id="assistant" seamless hideTitle><AssistantWindow /></Window>
             <Window id="mediaplayer"><MediaPlayerWindow /></Window>
             <Window id="cmdprompt"><CmdPromptWindow /></Window>
             <Window id="browser"><BrowserWindow /></Window>
             <Window id="minecraft"><MinecraftWindow /></Window>
+            <Window id="messages" seamless hideTitle><MessagesWindow /></Window>
+            <Window id="readme"><ReadmeWindow /></Window>
             <Window id="settings"><SettingsWindow /></Window>
             <Taskbar onShutdown={handleRestart} />
             <OpenOnLoad id="about" />

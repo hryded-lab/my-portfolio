@@ -14,13 +14,15 @@ const GLASS_FONT = "'DM Sans', system-ui, sans-serif"
 type Props = {
   /** Title bar floats transparent over the content, so there is no line under it. */
   seamless?: boolean
+  /** Hides the icon and title text in the title bar (controls stay). */
+  hideTitle?: boolean
   id: WindowId
   children: React.ReactNode
 }
 
 type AnimState = 'opening' | 'idle' | 'closing' | 'minimizing' | 'maximizing'
 
-export default function Window({ id, children, seamless }: Props) {
+export default function Window({ id, children, seamless, hideTitle }: Props) {
   const { windows, activeWindowId, closeWindow, minimizeWindow, maximizeWindow, restoreWindow, focusWindow, setPosition, setSize } = useWindowManager()
   const { t } = useTheme()
   const win = windows[id]
@@ -292,8 +294,8 @@ export default function Window({ id, children, seamless }: Props) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 4, overflow: 'hidden', flex: 1 }}>
-            <span style={{ fontSize: 14, flexShrink: 0 }}>{cfg.icon}</span>
-            <span style={{
+            {!hideTitle && <span style={{ fontSize: 14, flexShrink: 0 }}>{cfg.icon}</span>}
+            {!hideTitle && <span style={{
               color: isActive ? 'var(--aw-title-txt-on)' : 'var(--aw-title-txt-off)',
               fontSize: 12,
               fontFamily: GLASS_FONT,
@@ -305,7 +307,7 @@ export default function Window({ id, children, seamless }: Props) {
               whiteSpace: 'nowrap',
             }}>
               {cfg.title}
-            </span>
+            </span>}
           </div>
           <div style={{ display: 'flex', gap: 4, flexShrink: 0, marginLeft: 8 }}>
             <TitleBarButton
@@ -324,24 +326,6 @@ export default function Window({ id, children, seamless }: Props) {
             />
           </div>
         </div>
-
-        {/* Menu bar: only Notepad has one */}
-        {id === 'notepad' && <div style={{
-          height: 22,
-          flexShrink: 0,
-          background: 'var(--aa-bar)',
-          borderBottom: `1px solid ${'var(--aa-border)'}`,
-          display: 'flex',
-          alignItems: 'center',
-          padding: '0 4px',
-          transition: 'background 0.2s, border-color 0.2s',
-        }}
-        aria-hidden="true"
-        >
-          {/* Decorative XP chrome — these menus have no behaviour, so they're hidden
-              from assistive tech rather than announced as dead controls. */}
-          {['File', 'Edit', 'View', 'Help'].map(label => <MenuBarItem key={label} label={label} />)}
-        </div>}
 
         {/* Content */}
         <div className="glass-window-content" style={{ flex: 1, background: t.bg, overflow: 'auto', position: 'relative', transition: 'background 0.2s' }}>
@@ -419,14 +403,3 @@ function TitleBarButton({ onClick, label, labelSize = 11, isActive = true, isClo
   )
 }
 
-// CSS hover via .xp-menu-bar-item in globals.css — no useState needed
-function MenuBarItem({ label }: { label: string }) {
-  return (
-    <span
-      className="xp-menu-bar-item"
-      style={{ color: 'var(--aa-text-dim)', fontFamily: GLASS_FONT }}
-    >
-      {label}
-    </span>
-  )
-}

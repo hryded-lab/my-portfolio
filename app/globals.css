@@ -219,9 +219,9 @@ input, textarea, [contenteditable='true'] { cursor: text; }
    Dark is the default because ThemeProvider starts on darkTheme. */
 :root,
 :root[data-theme='dark'] {
-  --aa-body:      linear-gradient(180deg, #232830 0%, #1b1f26 100%);
+  --aa-body:      #1e232a;
   --aa-pane:      #1e232a;
-  --aa-bar:       linear-gradient(180deg, #3a4149 0%, #2e343b 52%, #272c33 100%);
+  --aa-bar:       #232930;
   --aa-row-alt:   rgba(255, 255, 255, 0.03);
   --aa-border:    #3b434c;
   --aa-border-soft: rgba(255, 255, 255, 0.08);
@@ -230,8 +230,8 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   --aa-text-mute: rgba(232, 237, 242, 0.42);
   --aa-heading:   rgba(232, 237, 242, 0.42);
   --aa-nav:       #eef3f8;
-  --aa-sel-bg:    linear-gradient(180deg, #3f6d99 0%, #33587d 100%);
-  --aa-sel-bdr:   #5a8cba;
+  --aa-sel-bg:    rgba(255, 200, 40, 0.20);
+  --aa-sel-bdr:   rgba(255, 200, 40, 0.34);
   --aa-hover-bg:  rgba(255, 255, 255, 0.07);
   --aa-hover-bdr: rgba(255, 255, 255, 0.13);
   --aa-field:     #171b21;
@@ -247,7 +247,7 @@ input, textarea, [contenteditable='true'] { cursor: text; }
 :root[data-theme='light'] {
   --aa-body:      #ffffff;
   --aa-pane:      #ffffff;
-  --aa-bar:       linear-gradient(180deg, #fdfefe 0%, #eef0f2 52%, #e4e7ea 100%);
+  --aa-bar:       #f5f6f8;
   --aa-row-alt:   rgba(240, 244, 248, 0.7);
   --aa-border:    #c4c9ce;
   --aa-border-soft: #e6e9ec;
@@ -256,10 +256,10 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   --aa-text-mute: #9aa0a6;
   --aa-heading:   #9aa0a6;
   --aa-nav:       #22262a;
-  --aa-sel-bg:    linear-gradient(180deg, #dcecfb 0%, #c3ddf5 100%);
-  --aa-sel-bdr:   #9cc4e8;
-  --aa-hover-bg:  #f0f5fa;
-  --aa-hover-bdr: #d8e6f3;
+  --aa-sel-bg:    rgba(255, 200, 40, 0.30);
+  --aa-sel-bdr:   rgba(224, 168, 20, 0.55);
+  --aa-hover-bg:  #f2f3f5;
+  --aa-hover-bdr: #e3e6e9;
   --aa-field:     #ffffff;
   --aa-inset:     inset 0 1px 2px rgba(120, 132, 145, 0.22);
   --aa-ridge:     #ffffff;
@@ -275,39 +275,39 @@ input, textarea, [contenteditable='true'] { cursor: text; }
    generous radius, and a soft ambient shadow rather than a glow. */
 :root,
 :root[data-theme='dark'] {
-  --aw-frame:        linear-gradient(180deg, #2f353c 0%, #23282e 100%);
-  --aw-title-on:     linear-gradient(180deg, #454d56 0%, #363c44 52%, #2f353c 100%);
-  --aw-title-off:    linear-gradient(180deg, #363c43 0%, #2d3238 100%);
-  --aw-edge-on:      #4a535c;
-  --aw-edge-off:     #3a4149;
-  --aw-rule-on:      rgba(255, 255, 255, 0.10);
-  --aw-rule-off:     rgba(255, 255, 255, 0.05);
+  --aw-frame:        #1e232a;
+  --aw-title-on:     #232930;
+  --aw-title-off:    #20252b;
+  --aw-edge-on:      #3d454e;
+  --aw-edge-off:     #333a42;
+  --aw-rule-on:      rgba(255, 255, 255, 0.07);
+  --aw-rule-off:     rgba(255, 255, 255, 0.04);
   --aw-title-txt-on: #eef3f8;
   --aw-title-txt-off:#8d959d;
   --aw-shadow-on:    0 18px 46px rgba(0, 0, 0, 0.62), 0 2px 6px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.09);
   --aw-shadow-off:   0 8px 24px rgba(0, 0, 0, 0.45);
   --aw-radius:       11px;
-  --aw-btn:          linear-gradient(180deg, #4d555e 0%, #3c434b 52%, #353b42 100%);
-  --aw-btn-hot:      linear-gradient(180deg, #5a636d 0%, #474f58 52%, #3f464e 100%);
-  --aw-btn-edge:     #565f69;
+  --aw-btn:          linear-gradient(180deg, #3b424a 0%, #333a41 100%);
+  --aw-btn-hot:      linear-gradient(180deg, #48505a 0%, #3e464e 100%);
+  --aw-btn-edge:     #4a525b;
   --aw-btn-txt:      #dfe5eb;
 }
 
 :root[data-theme='light'] {
-  --aw-frame:        linear-gradient(180deg, #fbfcfd 0%, #eceef0 100%);
-  --aw-title-on:     linear-gradient(180deg, #fdfdfe 0%, #eceef1 52%, #e2e5e9 100%);
-  --aw-title-off:    linear-gradient(180deg, #f7f8f9 0%, #ebedef 100%);
-  --aw-edge-on:      #b3b9be;
-  --aw-edge-off:     #c9cdd2;
-  --aw-rule-on:      #d2d7dc;
-  --aw-rule-off:     #e0e4e8;
+  --aw-frame:        #ffffff;
+  --aw-title-on:     #f5f6f8;
+  --aw-title-off:    #f8f9fa;
+  --aw-edge-on:      #c4c9ce;
+  --aw-edge-off:     #d4d8dc;
+  --aw-rule-on:      #e6e9ec;
+  --aw-rule-off:     #eef0f2;
   --aw-title-txt-on: #24292e;
   --aw-title-txt-off:#8d959d;
   --aw-shadow-on:    0 20px 48px rgba(60, 78, 96, 0.30), 0 2px 8px rgba(60, 78, 96, 0.16), inset 0 1px 0 rgba(255,255,255,0.95);
   --aw-shadow-off:   0 10px 28px rgba(60, 78, 96, 0.20);
   --aw-radius:       11px;
-  --aw-btn:          linear-gradient(180deg, #fdfdfe 0%, #eceef1 52%, #dfe3e7 100%);
-  --aw-btn-hot:      linear-gradient(180deg, #ffffff 0%, #f4f6f8 52%, #e8ebef 100%);
+  --aw-btn:          linear-gradient(180deg, #f7f8fa 0%, #eceef1 100%);
+  --aw-btn-hot:      linear-gradient(180deg, #ffffff 0%, #e6e9ed 100%);
   --aw-btn-edge:     #b7bdc3;
   --aw-btn-txt:      #33393f;
 }
@@ -691,9 +691,9 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   cursor: var(--cursor-open);
   text-align: left;
 }
-.xp-start-menu-btn:hover { background: #316ac5; }
-.xp-start-menu-label { color: #000; }
-.xp-start-menu-btn:hover .xp-start-menu-label { color: #fff; }
+.xp-start-menu-btn:hover { background: var(--aa-sel-bg); }
+.xp-start-menu-label { color: var(--aa-text); }
+.xp-start-menu-btn:hover .xp-start-menu-label { color: var(--aa-text); }
 
 /* Start menu right-column links */
 .xp-right-menu-link {
@@ -704,9 +704,9 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   background: transparent;
   text-decoration: none;
 }
-.xp-right-menu-link:hover { background: #316ac5; }
-.xp-right-menu-label { color: #000; }
-.xp-right-menu-link:hover .xp-right-menu-label { color: #fff; }
+.xp-right-menu-link:hover { background: var(--aa-sel-bg); }
+.xp-right-menu-label { color: var(--aa-text); }
+.xp-right-menu-link:hover .xp-right-menu-label { color: var(--aa-text); }
 
 /* ── Mobile responsiveness (additive only — desktop styles unchanged) ──────── */
 @media (max-width: 768px) {
@@ -841,3 +841,14 @@ input, textarea, [contenteditable='true'] { cursor: text; }
 .journal-scroll::-webkit-scrollbar { width: 8px; }
 .journal-scroll::-webkit-scrollbar-track { background: transparent; }
 .journal-scroll::-webkit-scrollbar-thumb { background: rgba(127,127,127,0.4); border-radius: 4px; }
+
+/* ── Claude app: own fonts inside the window ─────────────────────────────── */
+.glass-window-content .claude-app,
+.glass-window-content .claude-app * {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif !important;
+}
+.glass-window-content .claude-app .claude-serif,
+.glass-window-content .claude-app .claude-serif * {
+  font-family: 'Tiempos Headline', Georgia, 'Times New Roman', serif !important;
+}
+.claude-app textarea::placeholder, .claude-app input::placeholder { color: var(--claude-placeholder, #8a8a8a); }

@@ -1,11 +1,11 @@
 'use client'
 
-import { useState, useCallback, useRef } from 'react'
+import { useState, useCallback } from 'react'
 import { useWindowManager, type WindowId } from '@/lib/windowManager'
-import { useAssistant } from '@/lib/assistantContext'
 import DesktopContextMenu from './DesktopContextMenu'
 import BlissWallpaper from './BlissWallpaper'
 import Ambient from './ambient/Ambient'
+import { IconReadme } from './ReadmeIcon'
 import {
   IconUser, IconFolder, IconLaptopSkills as IconLaptop, IconGradCap,
   IconEnvelope, IconNotepad, IconResume,
@@ -31,26 +31,12 @@ const icons: DesktopIcon[] = [
 
 export default function Desktop() {
   const { openWindow, windows } = useWindowManager()
-  const { setPendingQuestion } = useAssistant()
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null)
-  const [searchValue, setSearchValue] = useState('')
-  const [searchFocused, setSearchFocused] = useState(false)
-  const searchRef = useRef<HTMLInputElement>(null)
 
   const handleDoubleClick = (id: WindowId) => {
     if (windows[id].isOpen && !windows[id].isMinimized) return
     openWindow(id)
   }
-
-  const handleSearchSubmit = useCallback((e?: React.FormEvent) => {
-    e?.preventDefault()
-    const q = searchValue.trim()
-    if (!q) return
-    setPendingQuestion(q)
-    openWindow('assistant')
-    setSearchValue('')
-    searchRef.current?.blur()
-  }, [searchValue, setPendingQuestion, openWindow])
 
   const handleContextMenu = useCallback((e: React.MouseEvent) => {
     e.preventDefault()
@@ -98,86 +84,9 @@ export default function Desktop() {
         ))}
       </div>
 
-      {/* ── AI Search bar — top right, Google-style ── */}
-      <div
-        className="desktop-search"
-        onClick={e => e.stopPropagation()}
-        style={{ position: 'absolute', top: 14, right: 16, zIndex: 10, width: 320, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}
-      >
-      <form
-        onSubmit={handleSearchSubmit}
-        style={{
-          width: '100%',
-          background: 'rgba(255,255,255,0.95)',
-          border: `1px solid ${searchFocused ? '#4285f4' : 'rgba(200,210,240,0.7)'}`,
-          borderRadius: 24,
-          padding: '0 12px 0 16px',
-          display: 'flex', alignItems: 'center', gap: 8,
-          boxShadow: searchFocused
-            ? '0 4px 20px rgba(66,133,244,0.25), 0 2px 8px rgba(0,0,0,0.15)'
-            : '0 2px 10px rgba(0,0,0,0.18)',
-          transition: 'box-shadow 0.2s, border-color 0.2s',
-          height: 38,
-        }}
-      >
-        {/* Search icon */}
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0, opacity: 0.5 }}>
-          <circle cx="11" cy="11" r="7" stroke="#444" strokeWidth="2"/>
-          <line x1="16.5" y1="16.5" x2="22" y2="22" stroke="#444" strokeWidth="2" strokeLinecap="round"/>
-        </svg>
-
-        <input
-          ref={searchRef}
-          value={searchValue}
-          onChange={e => setSearchValue(e.target.value)}
-          onFocus={() => setSearchFocused(true)}
-          onBlur={() => setSearchFocused(false)}
-          placeholder="Ask about Hryday…"
-          style={{
-            flex: 1,
-            border: 'none', outline: 'none', background: 'transparent',
-            color: '#202124', fontSize: 13,
-            fontFamily: 'Arial, sans-serif',
-            padding: '0',
-            minWidth: 0,
-          }}
-        />
-
-        {/* Send button — only visible when there's text */}
-        {searchValue && (
-          <button
-            type="submit"
-            style={{
-              background: '#4285f4', border: 'none', borderRadius: '50%',
-              width: 26, height: 26, flexShrink: 0,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              cursor: 'pointer', padding: 0,
-            }}
-          >
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M2 6h8M6 2l4 4-4 4" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-        )}
-      </form>
-
-      <div style={{
-        background: 'rgba(255,255,255,0.15)',
-        border: '1px solid rgba(255,255,255,0.35)',
-        borderRadius: 6,
-        padding: '3px 14px',
-        fontSize: 11,
-        color: 'rgba(255,255,255,0.9)',
-        fontFamily: 'Arial, sans-serif',
-        letterSpacing: '0.3px',
-        whiteSpace: 'nowrap',
-        textAlign: 'center',
-        backdropFilter: 'blur(6px)',
-        WebkitBackdropFilter: 'blur(6px)',
-        textShadow: '0 1px 3px rgba(0,0,0,0.85)',
-      }}>
-        AI Assistant
-      </div>
+      {/* read.md — top right */}
+      <div style={{ position: 'absolute', top: 14, right: 16, zIndex: 1 }}>
+        <DesktopIconItem label="read.md" Icon={IconReadme} onDoubleClick={() => openWindow('readme')} />
       </div>
 
       {/* Recycle bin — bottom right */}

@@ -39,12 +39,12 @@ export default function BrowserWindow() {
   const [selected, setSelected] = useState<Tool>(TOOLS[0])
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', fontFamily: 'Tahoma, Arial, sans-serif', fontSize: 12, background: '#fff' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100%', fontFamily: 'Tahoma, Arial, sans-serif', fontSize: 12, background: 'var(--aa-pane)' }}>
 
       {/* IE toolbar */}
       <div style={{
-        background: 'linear-gradient(to bottom, #ece8d8, #d4d0c8)',
-        borderBottom: '1px solid #aca899',
+        background: 'var(--aa-bar)',
+        borderBottom: '1px solid var(--aa-border)',
         padding: '4px 8px',
         display: 'flex', alignItems: 'center', gap: 4,
         flexShrink: 0,
@@ -52,18 +52,18 @@ export default function BrowserWindow() {
         {(['◄', '►', '↻'] as const).map(btn => (
           <div key={btn} style={{
             width: 24, height: 22,
-            background: 'linear-gradient(to bottom, #f4f0e4, #d4d0c8)',
-            border: '1px solid #aca899', borderRadius: 2,
+            background: 'var(--aa-bar)',
+            border: '1px solid var(--aa-border)', borderRadius: 2,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 9, color: '#888', userSelect: 'none',
+            fontSize: 9, color: 'var(--aa-text-mute)', userSelect: 'none',
           }}>{btn}</div>
         ))}
-        <div style={{ width: 1, height: 18, background: '#aca899', margin: '0 3px' }} />
-        <span style={{ fontSize: 10, color: '#555', whiteSpace: 'nowrap' }}>Address</span>
+        <div style={{ width: 1, height: 18, background: 'var(--aa-bar)', margin: '0 3px' }} />
+        <span style={{ fontSize: 10, color: 'var(--aa-text-dim)', whiteSpace: 'nowrap' }}>Address</span>
         <div style={{
-          flex: 1, height: 20, background: '#fff',
-          border: '2px inset #999', padding: '0 6px',
-          display: 'flex', alignItems: 'center', fontSize: 11, color: '#1a4caa',
+          flex: 1, height: 20, background: 'var(--aa-pane)',
+          border: '1px solid var(--aa-border)', padding: '0 6px',
+          display: 'flex', alignItems: 'center', fontSize: 11, color: 'var(--tb-accent)',
           overflow: 'hidden', whiteSpace: 'nowrap',
         }}>
           {selected.url}
@@ -72,9 +72,9 @@ export default function BrowserWindow() {
           onClick={() => window.open(selected.url, '_blank')}
           style={{
             padding: '2px 12px', height: 22,
-            background: 'linear-gradient(to bottom, #f4f0e4, #d4d0c8)',
-            border: '1px solid #aca899', borderRadius: 2,
-            fontSize: 11, cursor: 'pointer', color: '#222', fontFamily: 'Tahoma, Arial, sans-serif',
+            background: 'var(--aa-bar)',
+            border: '1px solid var(--aa-border)', borderRadius: 2,
+            fontSize: 11, cursor: 'pointer', color: 'var(--aa-text)', fontFamily: 'Tahoma, Arial, sans-serif',
           }}
         >Go</button>
       </div>
@@ -85,12 +85,12 @@ export default function BrowserWindow() {
         {/* Favorites sidebar */}
         <div style={{
           width: 178, flexShrink: 0,
-          background: '#f0ece0',
-          borderRight: '1px solid #d0ccc0',
+          background: 'var(--aa-bar)',
+          borderRight: '1px solid var(--aa-border)',
           overflowY: 'auto',
           paddingTop: 4,
         }}>
-          <div style={{ padding: '4px 10px 6px', fontSize: 10, fontWeight: 'bold', color: '#555', letterSpacing: 0.3, borderBottom: '1px solid #d0ccc0', marginBottom: 4 }}>
+          <div style={{ padding: '4px 10px 6px', fontSize: 10, fontWeight: 'bold', color: 'var(--aa-text-dim)', letterSpacing: 0.3, borderBottom: '1px solid var(--aa-border)', marginBottom: 4 }}>
             FAVORITES
           </div>
           {CATEGORIES.map(cat => (
@@ -108,13 +108,13 @@ export default function BrowserWindow() {
                   style={{
                     width: '100%', textAlign: 'left',
                     padding: '4px 10px 4px 16px',
-                    background: selected.name === tool.name ? '#316ac5' : 'transparent',
-                    color: selected.name === tool.name ? '#fff' : '#222',
+                    background: selected.name === tool.name ? 'var(--aa-sel-bg)' : 'transparent',
+                    color: selected.name === tool.name ? 'var(--aa-text)' : 'var(--aa-text-dim)',
                     border: 'none', cursor: 'pointer',
                     display: 'flex', alignItems: 'center', gap: 7,
                     fontSize: 11, fontFamily: 'Tahoma, Arial, sans-serif',
                   }}
-                  onMouseEnter={e => { if (selected.name !== tool.name) e.currentTarget.style.background = '#dde8f8' }}
+                  onMouseEnter={e => { if (selected.name !== tool.name) e.currentTarget.style.background = 'var(--aa-hover-bg)' }}
                   onMouseLeave={e => { if (selected.name !== tool.name) e.currentTarget.style.background = 'transparent' }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -130,7 +130,7 @@ export default function BrowserWindow() {
         {/* Main panel */}
         <div style={{
           flex: 1, overflow: 'auto',
-          background: '#fff',
+          background: 'var(--aa-pane)',
           display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center',
           padding: '32px 24px', gap: 16,
@@ -141,12 +141,12 @@ export default function BrowserWindow() {
             src={faviconUrl(selected.url)}
             alt={selected.name}
             width={52} height={52}
-            style={{ borderRadius: 12, border: '1px solid #e8e8e8', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}
+            style={{ borderRadius: 12, border: '1px solid var(--aa-border)', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }}
           />
 
           {/* Name */}
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 24, fontWeight: 'bold', color: '#111', marginBottom: 8, fontFamily: 'Tahoma, Arial' }}>
+            <div style={{ fontSize: 24, fontWeight: 'bold', color: 'var(--aa-text)', marginBottom: 8, fontFamily: 'Tahoma, Arial' }}>
               {selected.name}
             </div>
             <span style={{
@@ -159,15 +159,15 @@ export default function BrowserWindow() {
           </div>
 
           {/* Description */}
-          <p style={{ fontSize: 13, color: '#555', textAlign: 'center', maxWidth: 340, margin: 0, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: 'var(--aa-text-dim)', textAlign: 'center', maxWidth: 340, margin: 0, lineHeight: 1.6 }}>
             {selected.desc}
           </p>
 
           {/* URL pill */}
           <div style={{
-            fontSize: 11, color: '#1a4caa', background: '#f0f4ff',
+            fontSize: 11, color: 'var(--tb-accent)', background: 'var(--aa-bar)',
             padding: '5px 14px', borderRadius: 4,
-            border: '1px solid #c8d8f8', maxWidth: '100%',
+            border: '1px solid var(--aa-border)', maxWidth: '100%',
             overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
           }}>
             {selected.url}
@@ -190,16 +190,16 @@ export default function BrowserWindow() {
             Open {selected.name} ↗
           </button>
 
-          <span style={{ fontSize: 10, color: '#bbb' }}>Opens in your default browser</span>
+          <span style={{ fontSize: 10, color: 'var(--aa-text-mute)' }}>Opens in your default browser</span>
         </div>
       </div>
 
       {/* IE status bar */}
       <div style={{
-        background: 'linear-gradient(to bottom, #ece8d8, #d4d0c8)',
-        borderTop: '1px solid #aca899',
+        background: 'var(--aa-bar)',
+        borderTop: '1px solid var(--aa-border)',
         padding: '2px 8px',
-        fontSize: 10, color: '#555',
+        fontSize: 10, color: 'var(--aa-text-dim)',
         display: 'flex', justifyContent: 'space-between',
         flexShrink: 0,
       }}>

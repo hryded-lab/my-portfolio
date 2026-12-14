@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react'
 import { useWindowManager, type WindowId } from '@/lib/windowManager'
 import { siteConfig } from '@/content/siteConfig'
+import { ClaudeAppIcon } from '@/components/claude/ClaudeIcon'
+import { MessagesAppIcon } from '@/components/messages/MessagesIcon'
 import {
   IconUser, IconFolder, IconLaptopSkills as IconLaptop, IconGradCap,
   IconEnvelope, IconResume, IconMine, IconNotepad, IconPaint,
@@ -29,6 +31,8 @@ const desktopItems: MenuEntry[] = [
   { Icon: IconNotepad,     label: 'Notepad',        windowId: 'notepad' },
   { Icon: IconPaint,       label: 'Paint',          windowId: 'paint' },
   { Icon: IconMusicPlayer, label: 'Spotify',   windowId: 'mediaplayer' },
+  { Icon: ClaudeAppIcon,   label: 'Claude',    windowId: 'assistant' },
+  { Icon: MessagesAppIcon, label: 'Messages',  windowId: 'messages' },
   { Icon: IconCmdPrompt,   label: 'Command Prompt', windowId: 'cmdprompt' },
   { Icon: IconIE,          label: 'My Tools',       windowId: 'browser' },
   { Icon: IconMyComputer,  label: 'Settings',       windowId: 'settings' },
@@ -60,18 +64,18 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
         bottom: 86,
         left: 'calc(50% - 210px)',
         width: 420,
-        background: '#fff',
-        border: '2px solid #0054e3',
+        background: 'var(--aa-pane)',
+        border: '1px solid var(--aa-border)',
         borderRadius: 12,
         overflow: 'hidden',
         zIndex: 99998,
-        boxShadow: '4px -4px 16px rgba(0,0,0,0.5)',
+        boxShadow: '0 16px 44px rgba(0,0,0,0.38), 0 2px 8px rgba(0,0,0,0.2)',
         animation: 'startMenuSlide 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
       }}
     >
       {/* Header */}
       <div style={{
-        background: 'linear-gradient(to bottom, #0f6fd8, #0847ac)',
+        background: 'var(--aa-blue-panel)',
         padding: '12px 10px',
         display: 'flex',
         alignItems: 'center',
@@ -84,7 +88,7 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
           overflow: 'hidden',
         }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/avatar.png" alt="Hryday" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img src="/me.jpg" alt="Hryday" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
         <div>
           <div style={{ color: '#fff', fontWeight: 'bold', fontSize: 13, fontFamily: "'DM Sans', system-ui, sans-serif" }}>
@@ -96,8 +100,8 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
       {/* Body */}
       <div style={{ display: 'flex' }}>
         {/* Left column */}
-        <div style={{ flex: 1, background: '#fff', borderRight: '1px solid #d4d0c8', padding: '4px 0', overflowY: 'auto', maxHeight: 480 }}>
-          <div style={{ padding: '2px 10px', fontSize: 10, fontWeight: 'bold', color: '#555', fontFamily: "'DM Sans', system-ui, sans-serif", borderBottom: '1px solid #d4d0c8', marginBottom: 4 }}>
+        <div style={{ flex: 1, background: 'var(--aa-pane)', borderRight: '1px solid var(--aa-border)', padding: '4px 0', overflowY: 'auto', maxHeight: 480 }}>
+          <div style={{ padding: '2px 10px', fontSize: 10, fontWeight: 'bold', color: 'var(--aa-text-dim)', fontFamily: "'DM Sans', system-ui, sans-serif", borderBottom: '1px solid var(--aa-border-soft)', marginBottom: 4 }}>
             Portfolio
           </div>
           {portfolioItems.map(item => (
@@ -108,7 +112,7 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
               onClick={() => handleOpen(item.windowId)}
             />
           ))}
-          <div style={{ padding: '6px 10px 2px', fontSize: 10, fontWeight: 'bold', color: '#555', fontFamily: "'DM Sans', system-ui, sans-serif", borderBottom: '1px solid #d4d0c8', borderTop: '1px solid #d4d0c8', marginBottom: 4, marginTop: 4 }}>
+          <div style={{ padding: '6px 10px 2px', fontSize: 10, fontWeight: 'bold', color: 'var(--aa-text-dim)', fontFamily: "'DM Sans', system-ui, sans-serif", borderBottom: '1px solid var(--aa-border-soft)', borderTop: '1px solid #d4d0c8', marginBottom: 4, marginTop: 4 }}>
             Desktop Features
           </div>
           {desktopItems.map(item => (
@@ -122,8 +126,8 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
         </div>
 
         {/* Right column */}
-        <div style={{ width: 130, background: '#e8e4d8', padding: '4px 0' }}>
-          <div style={{ padding: '2px 8px', fontSize: 10, fontWeight: 'bold', color: '#555', fontFamily: "'DM Sans', system-ui, sans-serif", borderBottom: '1px solid #c8c4bc', marginBottom: 4 }}>
+        <div style={{ width: 130, background: 'var(--aa-bar)', padding: '4px 0' }}>
+          <div style={{ padding: '2px 8px', fontSize: 10, fontWeight: 'bold', color: 'var(--aa-text-dim)', fontFamily: "'DM Sans', system-ui, sans-serif", borderBottom: '1px solid var(--aa-border-soft)', marginBottom: 4 }}>
             Links
           </div>
           <RightMenuItem emoji="💼" label="LinkedIn"   href={siteConfig.linkedin} />
@@ -134,7 +138,7 @@ export default function StartMenu({ onClose, onShutdown }: { onClose: () => void
 
       {/* Footer */}
       <div style={{
-        background: 'linear-gradient(to bottom, #0f6fd8, #0847ac)',
+        background: 'var(--aa-blue-panel)',
         padding: '5px 8px',
         display: 'flex',
         justifyContent: 'flex-end',
