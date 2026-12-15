@@ -2,7 +2,7 @@
 export function MessagesAppIcon({ size = 32 }: { size?: number }) {
   return (
     <img
-      src="/icons/messages.png"
+      src="/icons/os-messages.png"
       alt=""
       width={size}
       height={size}

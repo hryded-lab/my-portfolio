@@ -17,18 +17,21 @@ function img(name: string) {
   }
 }
 
-export const IconUser = img('journal')
-export const IconFolder = img('folder')
-export const IconLaptop = img('toolbox')
-export const IconGradCap = img('briefcase')
-export const IconEnvelope = img('envelope')
-export const IconResume = img('os-resume')
-export const IconNotepad = img('notepad')
-export const IconReadme = img('readme')
-export const IconRecycleBin = img('recyclebin')
+// Apps that already had curved-square icons keep them.
+export const IconUser = img('contacts')
+export const IconFolder = img('photos')
+export const IconEnvelope = img('mail')
+export const IconResume = img('books')
+export const IconNotepad = img('notes')
+export const IconMusicPlayer = img('spotify')
+
+// Apps that had flat icons get the new glossy set.
+export const IconLaptop = img('os-toolbox')
+export const IconGradCap = img('os-briefcase')
+export const IconReadme = img('os-readme')
+export const IconRecycleBin = img('os-recyclebin')
 export const IconPaint = img('os-paint')
 export const IconMine = img('os-minesweeper')
 export const IconCmdPrompt = img('os-terminal')
-export const IconIE = img('tools')
-export const IconMyComputer = img('settings')
-export const IconMusicPlayer = img('spotify')
+export const IconIE = img('os-tools')
+export const IconMyComputer = img('os-settings')

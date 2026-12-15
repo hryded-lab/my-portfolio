@@ -691,9 +691,9 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   cursor: var(--cursor-open);
   text-align: left;
 }
-.xp-start-menu-btn:hover { background: var(--aa-sel-bg); }
-.xp-start-menu-label { color: var(--aa-text); }
-.xp-start-menu-btn:hover .xp-start-menu-label { color: var(--aa-text); }
+.xp-start-menu-btn:hover { background: #316ac5; }
+.xp-start-menu-label { color: #000; }
+.xp-start-menu-btn:hover .xp-start-menu-label { color: #fff; }
 
 /* Start menu right-column links */
 .xp-right-menu-link {
@@ -704,9 +704,9 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   background: transparent;
   text-decoration: none;
 }
-.xp-right-menu-link:hover { background: var(--aa-sel-bg); }
-.xp-right-menu-label { color: var(--aa-text); }
-.xp-right-menu-link:hover .xp-right-menu-label { color: var(--aa-text); }
+.xp-right-menu-link:hover { background: #316ac5; }
+.xp-right-menu-label { color: #000; }
+.xp-right-menu-link:hover .xp-right-menu-label { color: #fff; }
 
 /* ── Mobile responsiveness (additive only — desktop styles unchanged) ──────── */
 @media (max-width: 768px) {
