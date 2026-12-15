@@ -5,12 +5,11 @@ import { useWindowManager, type WindowId } from '@/lib/windowManager'
 import DesktopContextMenu from './DesktopContextMenu'
 import BlissWallpaper from './BlissWallpaper'
 import Ambient from './ambient/Ambient'
-import { IconReadme } from './ReadmeIcon'
 import {
-  IconUser, IconFolder, IconLaptopSkills as IconLaptop, IconGradCap,
+  IconUser, IconFolder, IconLaptop, IconGradCap,
   IconEnvelope, IconNotepad, IconResume,
-  IconRecycleBin,
-} from './XPIcons'
+  IconRecycleBin, IconReadme,
+} from './AppIcons'
 
 
 type DesktopIcon = {

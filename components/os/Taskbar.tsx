@@ -9,8 +9,9 @@ import { MessagesAppIcon } from '@/components/messages/MessagesIcon'
 import {
   IconUser, IconFolder, IconLaptop, IconGradCap, IconEnvelope, IconResume, IconNotepad,
   IconPaint, IconMine, IconMusicPlayer, IconCmdPrompt, IconIE, IconMyComputer,
-  IconRecycleBin, IconMinecraft,
-} from './XPIcons'
+  IconRecycleBin,
+} from './AppIcons'
+import { IconMinecraft } from './XPIcons'
 import { setSoundsEnabled, getSoundsEnabled, playClick } from '@/lib/sounds'
 import { useTheme } from '@/lib/themeContext'
 

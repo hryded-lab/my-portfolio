@@ -6,10 +6,10 @@ import { siteConfig } from '@/content/siteConfig'
 import { ClaudeAppIcon } from '@/components/claude/ClaudeIcon'
 import { MessagesAppIcon } from '@/components/messages/MessagesIcon'
 import {
-  IconUser, IconFolder, IconLaptopSkills as IconLaptop, IconGradCap,
+  IconUser, IconFolder, IconLaptop, IconGradCap,
   IconEnvelope, IconResume, IconMine, IconNotepad, IconPaint,
   IconMusicPlayer, IconCmdPrompt, IconIE, IconMyComputer,
-} from './XPIcons'
+} from './AppIcons'
 
 type MenuEntry = {
   Icon: React.ComponentType<{ size?: number }>
