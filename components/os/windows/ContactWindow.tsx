@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { siteConfig } from '@/content/siteConfig'
 import { sendContactEmail } from '@/lib/emailjs'
 import {
-  AppFrame, CommandBar, GroupHeading, Panel, PropRow, BluePanel, BlueHeading, BlueSub, ui, FONT,
+  AppFrame, CommandBar, GroupHeading, Panel, PropRow, BluePanel, BlueHeading, ui, FONT,
 } from '@/components/aeroApp'
 
 export default function ContactWindow() {
@@ -48,10 +48,6 @@ export default function ContactWindow() {
       <div style={{ flex: 1, overflowY: 'auto', padding: '14px 18px 22px' }}>
         <BluePanel style={{ padding: '14px 18px' }}>
           <BlueHeading>Get in touch</BlueHeading>
-          <BlueSub>
-            Open to PM, finance and startup internships, remote, Mumbai or abroad.
-            The fastest reply lands by email or LinkedIn.
-          </BlueSub>
         </BluePanel>
 
         <GroupHeading label="Channels" />

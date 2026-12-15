@@ -43,7 +43,7 @@ const APP_ICONS: Partial<Record<WindowId, IconComp>> = {
 }
 
 const PINNED: WindowId[] = [
-  'about', 'projects', 'skills', 'experience', 'contact', 'resume', 'mediaplayer', 'assistant', 'messages', 'notepad', 'minesweeper',
+  'about', 'projects', 'skills', 'experience', 'contact', 'resume', 'mediaplayer', 'assistant', 'messages',
 ]
 
 const MENU_LABELS: Partial<Record<WindowId, string>> = { browser: 'My Tools' }
@@ -58,6 +58,35 @@ export default function Taskbar({ onShutdown }: { onShutdown?: () => void }) {
   const [startOpen, setStartOpen] = useState(false)
   const [soundsOn, setSoundsOn] = useState(getSoundsEnabled())
   const [showVolTooltip, setShowVolTooltip] = useState(false)
+  const [battery, setBattery] = useState<{ level: number; charging: boolean } | null>(null)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(!!document.fullscreenElement)
+    document.addEventListener('fullscreenchange', onChange)
+    return () => document.removeEventListener('fullscreenchange', onChange)
+  }, [])
+
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {})
+    } else {
+      document.exitFullscreen().catch(() => {})
+    }
+  }
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined') return
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const nav = navigator as any
+    if (!nav.getBattery) return
+    nav.getBattery().then((b: { level: number; charging: boolean; addEventListener(t: string, fn: () => void): void }) => {
+      const update = () => setBattery({ level: Math.round(b.level * 100), charging: b.charging })
+      update()
+      b.addEventListener('levelchange', update)
+      b.addEventListener('chargingchange', update)
+    })
+  }, [])
 
   const openWindows = (Object.values(windows) as Array<typeof windows[WindowId]>).filter(w => w.isOpen)
   const extraOpen = openWindows.map(w => w.id).filter(id => !PINNED.includes(id))
@@ -139,6 +168,30 @@ export default function Taskbar({ onShutdown }: { onShutdown?: () => void }) {
         {/* ── System tray ── */}
         <div style={{ flex: 1, minWidth: 0, display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 2, padding: '0 6px 0 0' }}>
+            {battery !== null && (
+              <SysTrayIcon title={`Battery: ${battery.level}%${battery.charging ? ' (charging)' : ''}`} wide>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <div style={{
+                    width: 16, height: 9, border: '1.2px solid currentColor', borderRadius: 2.5,
+                    position: 'relative', display: 'flex', alignItems: 'center', padding: 1,
+                  }}>
+                    <div style={{
+                      position: 'absolute', right: -3.5, top: '50%', transform: 'translateY(-50%)',
+                      width: 2, height: 4, background: 'currentColor', borderRadius: '0 1px 1px 0',
+                    }} />
+                    <div style={{
+                      height: '100%',
+                      width: `${battery.level}%`,
+                      background: battery.level > 20 ? (battery.charging ? '#22c55e' : 'currentColor') : '#ef4444',
+                      borderRadius: 1,
+                      transition: 'width 0.3s',
+                    }} />
+                  </div>
+                  <span style={{ fontSize: 10.5, lineHeight: 1 }}>{battery.level}%</span>
+                </div>
+              </SysTrayIcon>
+            )}
+
             <div style={{ position: 'relative' }}>
               <SysTrayIcon
                 title={soundsOn ? 'Volume, click to mute' : 'Volume muted, click to unmute'}
@@ -178,6 +231,22 @@ export default function Taskbar({ onShutdown }: { onShutdown?: () => void }) {
                   <path d="M11.5 8.5A5 5 0 0 1 5.5 2.5a5 5 0 1 0 6 6z" />
                 </svg>
               )}
+            </SysTrayIcon>
+
+            <SysTrayIcon title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'} onClick={toggleFullscreen}>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                {isFullscreen ? (
+                  <>
+                    <polyline points="5,1 5,5 1,5" /><polyline points="9,1 9,5 13,5" />
+                    <polyline points="5,13 5,9 1,9" /><polyline points="9,13 9,9 13,9" />
+                  </>
+                ) : (
+                  <>
+                    <polyline points="1,5 1,1 5,1" /><polyline points="13,5 13,1 9,1" />
+                    <polyline points="1,9 1,13 5,13" /><polyline points="13,9 13,13 9,13" />
+                  </>
+                )}
+              </svg>
             </SysTrayIcon>
 
             <SysTrayIcon title="Settings" onClick={openSettings}>
