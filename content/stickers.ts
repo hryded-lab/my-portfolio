@@ -63,7 +63,7 @@ export const pageStickers: Record<string, Sticker[]> = {
     { src: '/stickers/nokia-hands.png', w: 160, a: 0.7, rot: -4, anchor: 'cover', cx: 835, cy: 700 },
   ],
   'writing': [
-    { src: '/stickers/lock-in.png', w: 93, a: 0.99, rot: 6, anchor: 'cover', cx: -30, cy: 27 },
+    { src: '/stickers/lock-in.png', w: 93, a: 0.99, rot: 6, anchor: 'cover', cx: -30, cy: 52 },
     { src: '/stickers/justshipit.png', w: 187, a: 0.41, rot: -6, anchor: 'cover', cx: 364, cy: 11 },
     { src: '/stickers/start.png', w: 169, a: 0.46, rot: 3, anchor: 'cover', cx: 715, cy: 44 },
     { src: '/stickers/robot.png', w: 191, a: 0.34, rot: 4, anchor: 'cover', cx: -4, cy: 320 },

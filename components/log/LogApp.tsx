@@ -104,13 +104,13 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
 
   // Turns a sticker's hand-placed spot into a position on this page. Inside its picture it
   // scales with the picture; beyond the picture's edges it keeps its distance from them.
-  // Anything that would fall off the window or past the end of the page is left out. On a
-  // phone only the stickers on the cover picture are kept, tucked inside its edges.
+  // Nothing is dropped on a desktop window: a sticker that would run off the window's edge
+  // shrinks a little and moves in, and one past the end of the page moves up. On a phone
+  // only the stickers on the cover picture are kept, tucked inside its edges.
   const position = (s: Sticker) => {
     const anchor = s.anchor === 'cover' ? page.cover : s.anchor === 'img' ? page.img : page.title
     if (!anchor || page.h === 0) return null
-    const w = s.w * scale
-    const h = s.text ? stickerFont(s) * 1.25 : w * s.a
+    let w = s.w * scale
     const onPicture = s.anchor === 'cover' && s.cy >= 0 && s.cy <= REF_H
     if (compact && !onPicture) return null
     let x = s.cx < 0 ? anchor.x + s.cx * scale
@@ -120,12 +120,23 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
       ? s.cy <= REF_H ? anchor.y + (s.cy * anchor.h) / REF_H : anchor.y + anchor.h + (s.cy - REF_H)
       : anchor.y + s.cy
     if (compact) x = Math.min(Math.max(x, anchor.x + w * 0.3), anchor.x + anchor.w - w * 0.3)
-    const box = { left: x - w / 2, top: y - h / 2, w }
-    if (box.left < 2 || box.left + w > width - 2 || box.top + h > page.h - 8) return null
-    return box
+    let left = x - w / 2
+    const edge = 4
+    if (left < edge) {
+      // Keep the side nearest the page where it was, and give up width at the window edge.
+      const keep = left + w
+      w = Math.max(w * 0.6, keep - edge)
+      left = Math.max(edge, keep - w)
+    } else if (left + w > width - edge) {
+      w = Math.max(w * 0.6, width - edge - left)
+      left = Math.min(left, width - edge - w)
+    }
+    const h = s.text ? (stickerFont(s) * 1.25 * w) / (s.w * scale) : w * s.a
+    const top = Math.min(y - h / 2, page.h - 8 - h)
+    return { left, top, w }
   }
 
-  const stickerFont = (s: Sticker) => Math.round(((s.w * scale) / Math.max(5, [...(s.text ?? '')].length)) * 1.6)
+  const stickerFont = (s: Sticker, w = s.w * scale) => Math.round((w / Math.max(5, [...(s.text ?? '')].length)) * 1.6)
 
   const renderStickers = () => {
     if (!current) return null
@@ -156,7 +167,7 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
             {...common}
             style={{
               ...style, whiteSpace: 'nowrap', color: ui.textDim,
-              fontSize: stickerFont(s), fontWeight: 600, letterSpacing: '0.02em',
+              fontSize: stickerFont(s, p.w), fontWeight: 600, letterSpacing: '0.02em',
             }}
           >
             {s.text}
