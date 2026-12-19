@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { LogNote } from '@/lib/log'
 import { ui } from '@/components/aeroApp'
 import Markdown from '@/components/log/Markdown'
-import { placeStickers, type PlacedSticker } from '@/content/stickers'
+import { pageStickers, type Sticker } from '@/content/stickers'
 
 const NOTES_FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Inter', system-ui, sans-serif"
 const COMPACT_BELOW = 620
@@ -12,11 +12,18 @@ const TITLE_BAR = 32
 const HIGHLIGHT = 'rgba(255, 200, 40, 0.22)'
 
 type Offset = { dx: number; dy: number }
+type Box = { x: number; y: number; w: number; h: number }
+
+// Sticker positions are written for a wide window, where the cover picture is this size.
+const REF_W = 698
+const REF_H = 349
 
 export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote[]; titleBar?: number }) {
   const rootRef = useRef<HTMLDivElement>(null)
   const articleRef = useRef<HTMLElement>(null)
   const coverRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLDivElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const drag = useRef<{ key: string; startX: number; startY: number; origin: Offset } | null>(null)
   const [width, setWidth] = useState(1000)
@@ -25,8 +32,8 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [offsets, setOffsets] = useState<Record<string, Offset>>({})
   const [lifted, setLifted] = useState<string | null>(null)
-  // Measured from the page itself, so margin stickers only go where there is text.
-  const [page, setPage] = useState({ h: 0, coverBottom: 0 })
+  // Where the things stickers are placed against actually are on the page.
+  const [page, setPage] = useState<{ h: number; cover: Box | null; title: Box | null; img: Box | null }>({ h: 0, cover: null, title: null, img: null })
   const compact = width < COMPACT_BELOW
 
   useEffect(() => {
@@ -43,25 +50,28 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
     return [...list].sort((a, b) => Number(b.pinned) - Number(a.pinned))
   }, [notes, query])
 
-  const placed = useMemo(() => placeStickers(notes.map(n => n.id)), [notes])
   const fallback = notes.find(n => n.pinned) ?? notes[0]
   const current = notes.find(n => n.id === selectedId) ?? fallback
-  const pageStickers = current ? placed[current.id] ?? [] : []
-  // Pages without a cover picture have no border to sit on, so those go to the margins.
-  const onCover = current?.cover ? pageStickers.filter(s => s.spot.kind === 'cover') : []
-  const inMargin = pageStickers.filter(s => !onCover.includes(s))
+  const stickers = current ? pageStickers[current.id] ?? [] : []
   const currentId = current?.id
 
   useEffect(() => {
     const art = articleRef.current
     if (!art) return
+    const box = (el: HTMLElement | null | undefined): Box | null =>
+      el ? { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight } : null
     const ro = new ResizeObserver(() => {
-      const c = coverRef.current
-      setPage({ h: art.offsetHeight, coverBottom: c ? c.offsetTop + c.offsetHeight : 0 })
+      setPage({
+        h: art.offsetHeight,
+        cover: box(coverRef.current),
+        title: box(titleRef.current),
+        img: box(bodyRef.current?.querySelector('img')),
+      })
     })
     ro.observe(art)
     return () => ro.disconnect()
-  }, [currentId])
+    // The window width moves the picture without resizing it, so measure again then too.
+  }, [currentId, width])
 
   const openSearch = () => {
     setSearching(true)
@@ -90,79 +100,84 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
     setLifted(null)
   }
 
-  const scale = width < 480 ? 0.58 : width < 900 ? 0.8 : 1
-  const pad = compact ? 22 : 46
-  const contentW = Math.min(790, width) - 2 * pad
-  const gutter = (width - contentW) / 2
-  const useMargins = gutter >= 150
+  const scale = compact ? 0.58 : width < 900 ? 0.8 : 1
 
-  const stickerImg = (s: PlacedSticker, key: string, w: number, place: React.CSSProperties) => {
-    const o = offsets[key] ?? { dx: 0, dy: 0 }
-    const held = lifted === key
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        key={key}
-        src={s.src}
-        alt=""
-        draggable={false}
-        onPointerDown={e => startDrag(e, key)}
-        onPointerMove={moveDrag}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-        className="journal-sticker"
-        style={{
-          ...place,
-          width: w, height: 'auto',
-          transform: `translate(${o.dx}px, ${o.dy}px) rotate(${s.rot}deg) scale(${held ? 1.08 : 1})`,
-          zIndex: held ? 30 : 5,
-          cursor: held ? 'grabbing' : 'grab', touchAction: 'none', userSelect: 'none',
-          filter: `drop-shadow(0 ${held ? 8 : 3}px ${held ? 10 : 5}px rgba(0,0,0,0.35))`,
-          transition: held ? 'none' : 'transform 0.15s, filter 0.15s',
-        }}
-      />
-    )
-  }
-
-  // Cover stickers sit on the picture's edges. They hang a little over the border, never
-  // down onto the text: with room beside the page they sit mostly outside the picture,
-  // without it they sit on the picture itself.
-  const coverSticker = (s: PlacedSticker, key: string) => {
-    if (s.spot.kind !== 'cover') return null
-    const { edge, at } = s.spot
+  // Turns a sticker's hand-placed spot into a position on this page. Inside its picture it
+  // scales with the picture; beyond the picture's edges it keeps its distance from them.
+  // Anything that would fall off the window or past the end of the page is left out. On a
+  // phone only the stickers on the cover picture are kept, tucked inside its edges.
+  const position = (s: Sticker) => {
+    const anchor = s.anchor === 'cover' ? page.cover : s.anchor === 'img' ? page.img : page.title
+    if (!anchor || page.h === 0) return null
     const w = s.w * scale
-    const h = w * s.a
-    const roomy = gutter >= w * 0.7 + 24
-    const out = roomy ? -w * 0.6 : -w * 0.12
-    const along = (size: number) => `calc(${at * 100}% - ${size / 2}px)`
-    const pos: React.CSSProperties =
-      edge === 'top' ? { top: -Math.min(h * 0.45, 30), left: along(w) }
-      : edge === 'bottom' ? { bottom: -6, left: along(w) }
-      : edge === 'left' ? { left: out, top: along(h) }
-      : { right: out, top: along(h) }
-    return stickerImg(s, key, w, { position: 'absolute', ...pos })
+    const h = s.text ? stickerFont(s) * 1.25 : w * s.a
+    const onPicture = s.anchor === 'cover' && s.cy >= 0 && s.cy <= REF_H
+    if (compact && !onPicture) return null
+    let x = s.cx < 0 ? anchor.x + s.cx * scale
+      : s.cx > REF_W ? anchor.x + anchor.w + (s.cx - REF_W) * scale
+      : anchor.x + (s.cx * anchor.w) / REF_W
+    const y = s.anchor === 'cover'
+      ? s.cy <= REF_H ? anchor.y + (s.cy * anchor.h) / REF_H : anchor.y + anchor.h + (s.cy - REF_H)
+      : anchor.y + s.cy
+    if (compact) x = Math.min(Math.max(x, anchor.x + w * 0.3), anchor.x + anchor.w - w * 0.3)
+    const box = { left: x - w / 2, top: y - h / 2, w }
+    if (box.left < 2 || box.left + w > width - 2 || box.top + h > page.h - 8) return null
+    return box
   }
 
-  // Margin stickers go down each side in turn, each with its own gap, and only where the
-  // text actually reaches: whatever would hang past the end of the page is left out.
-  const marginStickers = () => {
-    if (!useMargins || page.h === 0) return []
-    const start = (page.coverBottom || 110) + 24
-    const cursor = { l: start, r: start + 48 }
-    const out: React.ReactNode[] = []
-    inMargin.forEach((s, i) => {
-      const side = s.spot.kind === 'margin' ? s.spot.side : i % 2 === 0 ? 'l' : 'r'
-      const gap = s.spot.kind === 'margin' ? s.spot.gap : 60
-      const clear = s.spot.kind === 'margin' ? s.spot.clear : 24
-      const w = Math.min(s.w * scale, gutter - clear - 10)
-      const h = w * s.a
-      const top = cursor[side]
-      if (w < 40 || top + h + 40 > page.h) return
-      cursor[side] = top + h + gap
-      const left = side === 'l' ? width / 2 - contentW / 2 - w - clear : width / 2 + contentW / 2 + clear
-      out.push(stickerImg(s, `${current?.id}:${s.src}`, w, { position: 'absolute', top, left }))
+  const stickerFont = (s: Sticker) => Math.round(((s.w * scale) / Math.max(5, [...(s.text ?? '')].length)) * 1.6)
+
+  const renderStickers = () => {
+    if (!current) return null
+    return stickers.map((s, i) => {
+      const p = position(s)
+      if (!p) return null
+      const key = `${current.id}:${i}`
+      const o = offsets[key] ?? { dx: 0, dy: 0 }
+      const held = lifted === key
+      const common = {
+        onPointerDown: (e: React.PointerEvent) => startDrag(e, key),
+        onPointerMove: moveDrag,
+        onPointerUp: endDrag,
+        onPointerCancel: endDrag,
+        className: 'journal-sticker',
+      }
+      const style: React.CSSProperties = {
+        position: 'absolute', left: p.left, top: p.top,
+        transform: `translate(${o.dx}px, ${o.dy}px) rotate(${s.rot}deg) scale(${held ? 1.08 : 1})`,
+        zIndex: held ? 30 : 5,
+        cursor: held ? 'grabbing' : 'grab', touchAction: 'none', userSelect: 'none',
+        transition: held ? 'none' : 'transform 0.15s, filter 0.15s',
+      }
+      if (s.text) {
+        return (
+          <span
+            key={key}
+            {...common}
+            style={{
+              ...style, whiteSpace: 'nowrap', color: ui.textDim,
+              fontSize: stickerFont(s), fontWeight: 600, letterSpacing: '0.02em',
+            }}
+          >
+            {s.text}
+          </span>
+        )
+      }
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={key}
+          {...common}
+          src={s.src}
+          alt=""
+          draggable={false}
+          style={{
+            ...style, width: p.w, height: 'auto',
+            filter: `drop-shadow(0 ${held ? 8 : 3}px ${held ? 10 : 5}px rgba(0,0,0,0.35))`,
+          }}
+        />
+      )
     })
-    return out
   }
 
   return (
@@ -252,7 +267,7 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
         {current ? (
           <div key={current.id} style={{ position: 'relative', minHeight: '100%' }}>
             <article ref={articleRef} style={{ maxWidth: 790, margin: '0 auto', padding: compact ? '22px 22px 44px' : '34px 46px 64px' }}>
-              <div style={{ position: 'relative', marginBottom: 20 }}>
+              <div ref={titleRef} style={{ position: 'relative', marginBottom: 20 }}>
                 <div
                   role="heading" aria-level={1}
                   style={{ fontSize: compact ? 27 : 34, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.15 }}
@@ -267,14 +282,13 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
                     src={current.cover} alt=""
                     style={{ display: 'block', width: '100%', aspectRatio: '2 / 1', maxHeight: 350, objectFit: 'cover', borderRadius: 14, boxShadow: '0 3px 14px rgba(0,0,0,0.22)' }}
                   />
-                  {onCover.map(s => coverSticker(s, `${current.id}:${s.src}`))}
                 </div>
               )}
-              <div style={{ fontSize: 17, lineHeight: 1.7, color: ui.text }}>
+              <div ref={bodyRef} style={{ fontSize: 17, lineHeight: 1.7, color: ui.text }}>
                 <Markdown source={current.body} />
               </div>
             </article>
-            {marginStickers()}
+            {renderStickers()}
           </div>
         ) : (
           <div style={{ padding: 40, color: ui.textMute, textAlign: 'center' }}>No notes yet.</div>
