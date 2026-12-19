@@ -28,9 +28,12 @@ export const tracks: Track[] = [
   { id: 't6', title: 'Old Favourite', artist: 'Another Artist', src: '/music/sample-c.wav', cover: '/music/covers/throwbacks.jpg' },
 ]
 
+// Hryday's six playlists, day to night. The tracks are still placeholders until the real songs arrive.
 export const playlists: Playlist[] = [
-  { id: 'late-night', name: 'Late Night', description: 'placeholder playlist', cover: '/music/covers/late-night.jpg', trackIds: ['t1', 't2', 't6'] },
-  { id: 'focus', name: 'Focus', description: 'placeholder playlist', cover: '/music/covers/focus.jpg', trackIds: ['t3', 't2'] },
-  { id: 'gym', name: 'Gym', description: 'placeholder playlist', cover: '/music/covers/gym.jpg', trackIds: ['t4', 't5', 't1'] },
-  { id: 'road-trip', name: 'Road Trip', description: 'placeholder playlist', cover: '/music/covers/road.jpg', trackIds: ['t5', 't6', 't4'] },
+  { id: 'touch-grass', name: 'touch grass', description: 'offline, outside, slowing down', cover: '/music/covers/touch-grass.webp', trackIds: ['t2', 't5'] },
+  { id: 'chrome-sky', name: 'chrome sky', description: 'bright, shiny, main character', cover: '/music/covers/chrome-sky.webp', trackIds: ['t5', 't4'] },
+  { id: 'golden-hour', name: 'golden hour', description: 'warm, nostalgic, sunset songs', cover: '/music/covers/golden-hour.webp', trackIds: ['t6', 't2'] },
+  { id: 'aero-dreams', name: 'aero dreams', description: 'early-2000s, frutiger aero era', cover: '/music/covers/aero-dreams.webp', trackIds: ['t1', 't6'] },
+  { id: 'lost-signal', name: 'lost signal', description: 'headphones on, rainy day', cover: '/music/covers/lost-signal.webp', trackIds: ['t3', 't1'] },
+  { id: '3am-orbit', name: '3am orbit', description: 'deep focus for late-night builds', cover: '/music/covers/3am-orbit.webp', trackIds: ['t3', 't4'] },
 ]

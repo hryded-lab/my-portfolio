@@ -156,25 +156,6 @@ export default function Desktop() {
         />
       ))}
 
-      {/* Credits */}
-      <div
-        style={{
-          position: 'absolute', bottom: 82, left: 10,
-          maxWidth: 'min(52ch, 45vw)',
-          color: 'rgba(255,255,255,0.6)', fontSize: 9, fontFamily: 'Tahoma, Arial',
-          textShadow: '0 1px 3px rgba(0,0,0,0.95)', pointerEvents: 'none',
-          zIndex: 1, textAlign: 'left', lineHeight: 1.6,
-        }}
-      >
-        Wallpaper © <a href="https://grafismasakini.com/article/frutiger-aero-and-the-nostalgia-for-early-2000s-digital-aesthetics/en" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', pointerEvents: 'auto' }}>grafismasakini.com</a>
-        &nbsp;·&nbsp;
-        Icons © <a href="https://www.pinterest.com/pin/897342294504788059/" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', pointerEvents: 'auto' }}>Pinterest / XP icon set</a>
-        &nbsp;·&nbsp;
-        Paint powered by <a href="https://jspaint.app" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none', pointerEvents: 'auto' }}>jspaint.app</a>
-        &nbsp;·&nbsp;
-        Minesweeper inspired by © 1990 Microsoft Corporation
-      </div>
-
       {/* Context menu */}
       {contextMenu && (
         <DesktopContextMenu
