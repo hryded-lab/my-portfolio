@@ -59,15 +59,15 @@ export default function MobileHome({ onOpenApp, onSearchTap, onOpenSettings }: P
         fontFamily: t.fontUi,
       }}
     >
-      {/* Wallpaper — right portion of the desktop wallpaper */}
+      {/* Wallpaper: a portrait version made for phones, star kept whole */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/wallpaper.jpg" alt=""
+        src="/wallpaper-phone.webp" alt=""
         draggable={false}
         style={{
           position: 'absolute', inset: 0, width: '100%', height: '100%',
           objectFit: 'cover',
-          objectPosition: '78% center',
+          objectPosition: 'center bottom',
           pointerEvents: 'none', userSelect: 'none',
         }}
       />

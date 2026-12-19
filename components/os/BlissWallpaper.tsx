@@ -2,7 +2,7 @@ export default function BlissWallpaper() {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/wallpaper.jpg"
+      src="/wallpaper.webp"
       alt=""
       style={{
         position: 'absolute',

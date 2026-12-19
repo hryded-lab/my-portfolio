@@ -77,14 +77,14 @@ export default function MobileLock({ onUnlock }: Props) {
         }}
       >
         <motion.img
-          src="/wallpaper.jpg" alt=""
+          src="/wallpaper-phone.webp" alt=""
           draggable={false}
           initial={{ opacity: 0, scale: 1.06 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.9, ease: 'easeOut' }}
           style={{
             position: 'absolute', inset: 0, width: '100%', height: '100%',
-            objectFit: 'cover', objectPosition: '78% center',
+            objectFit: 'cover', objectPosition: 'center bottom',
             pointerEvents: 'none', userSelect: 'none',
           }}
         />

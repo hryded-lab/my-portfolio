@@ -8,12 +8,13 @@ import { ThemeProvider } from '@/lib/themeContext'
 import Desktop from '@/components/os/Desktop'
 import Taskbar from '@/components/os/Taskbar'
 import Window from '@/components/os/Window'
-import BootScreen from '@/components/os/BootScreen'
-import BiosScreen from '@/components/os/BiosScreen'
-import MobileShell from '@/components/mobile/MobileShell'
 import OpenOnLoad from '@/components/os/OpenOnLoad'
 import type { LogNote } from '@/lib/log'
 
+// Only needed on a phone, or after Restart, so they stay out of the first download.
+const MobileShell      = dynamic(() => import('@/components/mobile/MobileShell'),        { ssr: false })
+const BiosScreen       = dynamic(() => import('@/components/os/BiosScreen'),             { ssr: false })
+const BootScreen       = dynamic(() => import('@/components/os/BootScreen'),             { ssr: false })
 const LogWindow        = dynamic(() => import('@/components/os/windows/LogWindow'),        { ssr: false })
 const ProjectsWindow   = dynamic(() => import('@/components/os/windows/ProjectsWindow'),   { ssr: false })
 const SkillsWindow     = dynamic(() => import('@/components/os/windows/SkillsWindow'),     { ssr: false })
