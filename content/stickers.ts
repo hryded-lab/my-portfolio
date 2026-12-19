@@ -26,7 +26,7 @@ export const pageStickers: Record<string, Sticker[]> = {
   'about-me': [
     { src: '/stickers/pikachu.png', w: 150, a: 0.63, rot: -8, anchor: 'cover', cx: -79, cy: 68 },
     { src: '/stickers/moai.png', w: 54, a: 1.28, rot: 8, anchor: 'cover', cx: 709, cy: 32 },
-    { src: '/stickers/folder.png', w: 100, a: 0.81, rot: -3, anchor: 'cover', cx: -191, cy: 310 },
+    { src: '/stickers/folder.png', w: 100, a: 0.81, rot: -3, anchor: 'cover', cx: -138, cy: 310 },
     { src: '/stickers/suit-cat.png', w: 143, a: 0.85, rot: 8, anchor: 'cover', cx: 843, cy: 261 },
     { src: '/stickers/noregrets.png', w: 167, a: 0.79, rot: 6, anchor: 'cover', cx: 854, cy: 496 },
     { src: '/stickers/icon-05.png', w: 74, a: 1.01, rot: -5, anchor: 'cover', cx: -76, cy: 533 },
@@ -35,7 +35,7 @@ export const pageStickers: Record<string, Sticker[]> = {
   'experience': [
     { src: '/stickers/icon-06.png', w: 73, a: 0.9, rot: -5, anchor: 'cover', cx: -8, cy: 23 },
     { src: '/stickers/job-cat.png', w: 100, a: 1.13, rot: 5, anchor: 'cover', cx: 708, cy: 83 },
-    { src: '/stickers/cj.png', w: 100, a: 0.96, rot: -10, anchor: 'cover', cx: -149, cy: 333 },
+    { src: '/stickers/cj.png', w: 100, a: 0.96, rot: -10, anchor: 'cover', cx: -112, cy: 268 },
     { src: '/stickers/icon-09.png', w: 57, a: 0.93, rot: 3, anchor: 'cover', cx: 676, cy: 334 },
     { src: '/stickers/icon-12.png', w: 70, a: 1.0, rot: 6, anchor: 'cover', cx: -120, cy: 470 },
     { src: '/stickers/wallet-cat.png', w: 160, a: 1.0, rot: 8, anchor: 'img', cx: 729, cy: 5 },

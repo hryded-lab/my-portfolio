@@ -17,6 +17,8 @@ type Box = { x: number; y: number; w: number; h: number }
 // Sticker positions are written for a wide window, where the cover picture is this size.
 const REF_W = 698
 const REF_H = 349
+// ...and the space beside it, on the window Hryday placed them on.
+const REF_GUTTER = 276
 
 export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote[]; titleBar?: number }) {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -113,8 +115,13 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
     let w = s.w * scale
     const onPicture = s.anchor === 'cover' && s.cy >= 0 && s.cy <= REF_H
     if (compact && !onPicture) return null
-    let x = s.cx < 0 ? anchor.x + s.cx * scale
-      : s.cx > REF_W ? anchor.x + anchor.w + (s.cx - REF_W) * scale
+    // Beside the picture, the gap to it shrinks with the margin, so a narrower window keeps
+    // the same look instead of pushing stickers against its edge. Small gaps stay as they are,
+    // so nothing creeps onto the text.
+    const side = Math.min(1, anchor.x / REF_GUTTER)
+    const gap = (g: number) => (g <= 30 ? g : Math.max(30, g * side))
+    let x = s.cx < 0 ? anchor.x - gap(-s.cx - w / 2) - w / 2
+      : s.cx > REF_W ? anchor.x + anchor.w + gap(s.cx - REF_W - w / 2) + w / 2
       : anchor.x + (s.cx * anchor.w) / REF_W
     const y = s.anchor === 'cover'
       ? s.cy <= REF_H ? anchor.y + (s.cy * anchor.h) / REF_H : anchor.y + anchor.h + (s.cy - REF_H)
