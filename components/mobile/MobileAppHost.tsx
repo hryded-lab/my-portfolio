@@ -3,9 +3,10 @@
 import { motion } from 'framer-motion'
 import dynamic from 'next/dynamic'
 import type { AppId } from './mobileApps'
+import type { LogNote } from '@/lib/log'
 import { mobileTheme as t } from './mobileTheme'
 
-const AboutApp       = dynamic(() => import('./apps/AboutApp'),       { ssr: false })
+const JournalApp     = dynamic(() => import('./apps/JournalApp'),     { ssr: false })
 const ExperienceApp  = dynamic(() => import('./apps/ExperienceApp'),  { ssr: false })
 const ProjectsApp    = dynamic(() => import('./apps/ProjectsApp'),    { ssr: false })
 const SkillsApp      = dynamic(() => import('./apps/SkillsApp'),      { ssr: false })
@@ -21,9 +22,9 @@ const MinesweeperApp = dynamic(() => import('./apps/MinesweeperApp'), { ssr: fal
 const SolitaireApp   = dynamic(() => import('./apps/SolitaireApp'),   { ssr: false })
 const SettingsApp    = dynamic(() => import('./apps/SettingsApp'),    { ssr: false })
 
-function renderApp(id: AppId) {
+function renderApp(id: AppId, notes: LogNote[]) {
   switch (id) {
-    case 'about':       return <AboutApp />
+    case 'about':       return <JournalApp notes={notes} />
     case 'experience':  return <ExperienceApp />
     case 'projects':    return <ProjectsApp />
     case 'skills':      return <SkillsApp />
@@ -45,9 +46,10 @@ function renderApp(id: AppId) {
 type Props = {
   openApps: AppId[]
   activeApp: AppId | null
+  notes: LogNote[]
 }
 
-export default function MobileAppHost({ openApps, activeApp }: Props) {
+export default function MobileAppHost({ openApps, activeApp, notes }: Props) {
   if (openApps.length === 0) return null
 
   return (
@@ -80,7 +82,7 @@ export default function MobileAppHost({ openApps, activeApp }: Props) {
               willChange: 'transform, opacity, filter',
             }}
           >
-            {renderApp(id)}
+            {renderApp(id, notes)}
           </motion.div>
         )
       })}

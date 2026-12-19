@@ -9,12 +9,13 @@ import MobileAppHost from './MobileAppHost'
 import MobileRecents from './MobileRecents'
 import MobileAssistantSheet from './MobileAssistantSheet'
 import type { AppId } from './mobileApps'
+import type { LogNote } from '@/lib/log'
 import { mobileTheme as t } from './mobileTheme'
 import { playAppOpen } from '@/lib/sounds'
 
 type Phase = 'lock' | 'home'
 
-export default function MobileShell() {
+export default function MobileShell({ notes }: { notes: LogNote[] }) {
   const [phase, setPhase]                 = useState<Phase>('lock')
   const [openApps, setOpenApps]           = useState<AppId[]>([])
   const [activeApp, setActiveApp]         = useState<AppId | null>(null)
@@ -90,7 +91,7 @@ export default function MobileShell() {
 
       {/* Open apps live above the home — state preserved when hidden */}
       {phase === 'home' && (
-        <MobileAppHost openApps={openApps} activeApp={activeApp} />
+        <MobileAppHost openApps={openApps} activeApp={activeApp} notes={notes} />
       )}
 
       {/* Recents card stack */}

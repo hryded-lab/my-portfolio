@@ -8,24 +8,20 @@ import { placeStickers, type PlacedSticker } from '@/content/stickers'
 
 const NOTES_FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'Inter', system-ui, sans-serif"
 const COMPACT_BELOW = 620
-const STICKERS_FROM = 700
 const TITLE_BAR = 32
 const HIGHLIGHT = 'rgba(255, 200, 40, 0.22)'
 
 type Offset = { dx: number; dy: number }
-type Anchor = { block: number; side: 'l' | 'r' }
 
-export default function LogApp({ notes }: { notes: LogNote[] }) {
+export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote[]; titleBar?: number }) {
   const rootRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
-  const bodyRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ key: string; startX: number; startY: number; origin: Offset } | null>(null)
   const [width, setWidth] = useState(1000)
   const [query, setQuery] = useState('')
   const [searching, setSearching] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [offsets, setOffsets] = useState<Record<string, Offset>>({})
-  const [anchors, setAnchors] = useState<Record<string, Anchor>>({})
   const [lifted, setLifted] = useState<string | null>(null)
   const compact = width < COMPACT_BELOW
 
@@ -43,10 +39,13 @@ export default function LogApp({ notes }: { notes: LogNote[] }) {
     return [...list].sort((a, b) => Number(b.pinned) - Number(a.pinned))
   }, [notes, query])
 
-  const placed = useMemo(() => placeStickers(notes), [notes])
+  const placed = useMemo(() => placeStickers(notes.map(n => n.id)), [notes])
   const fallback = notes.find(n => n.pinned) ?? notes[0]
   const current = notes.find(n => n.id === selectedId) ?? fallback
   const pageStickers = current ? placed[current.id] ?? [] : []
+  // Pages without a cover picture have no border to sit on, so those go to the margins.
+  const onCover = current?.cover ? pageStickers.filter(s => s.zone !== 'margin') : []
+  const inMargin = pageStickers.filter(s => !onCover.includes(s))
 
   const openSearch = () => {
     setSearching(true)
@@ -70,37 +69,24 @@ export default function LogApp({ notes }: { notes: LogNote[] }) {
       [d.key]: { dx: d.origin.dx + e.clientX - d.startX, dy: d.origin.dy + e.clientY - d.startY },
     }))
   }
-  const endDrag = (e: React.PointerEvent) => {
-    const d = drag.current
+  const endDrag = () => {
     drag.current = null
     setLifted(null)
-    const body = bodyRef.current
-    if (!d || !body) return
-    // Drop it beside the nearest paragraph, on whichever side of the page it landed.
-    const blocks = Array.from(body.children).filter(c => !c.hasAttribute('data-sticker'))
-    const at = blocks.findIndex(c => {
-      const r = c.getBoundingClientRect()
-      return e.clientY < r.top + r.height / 2
-    })
-    const rect = body.getBoundingClientRect()
-    setAnchors(prev => ({
-      ...prev,
-      [d.key]: { block: at === -1 ? blocks.length : at, side: e.clientX < rect.left + rect.width / 2 ? 'l' : 'r' },
-    }))
-    setOffsets(prev => ({ ...prev, [d.key]: { dx: 0, dy: 0 } }))
   }
 
-  const stickerNode = (s: PlacedSticker, key: string) => {
+  const scale = width < 480 ? 0.58 : width < 900 ? 0.8 : 1
+  const pad = compact ? 22 : 46
+  const contentW = Math.min(790, width) - 2 * pad
+  const gutter = (width - contentW) / 2
+  const useMargins = gutter >= 150
+
+  const stickerImg = (s: PlacedSticker, key: string, w: number, place: React.CSSProperties) => {
     const o = offsets[key] ?? { dx: 0, dy: 0 }
     const held = lifted === key
-    const w = s.w * (width < 900 ? 0.8 : 1)
-    const side = (anchors[key] ?? s).side
-    const hang = Math.round(w * 0.42)
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         key={key}
-        data-sticker=""
         src={s.src}
         alt=""
         draggable={false}
@@ -110,13 +96,10 @@ export default function LogApp({ notes }: { notes: LogNote[] }) {
         onPointerCancel={endDrag}
         className="journal-sticker"
         style={{
-          float: side === 'l' ? 'left' : 'right',
-          position: 'relative',
+          ...place,
           width: w, height: 'auto',
-          margin: side === 'l' ? `6px 18px 10px -${hang}px` : `6px -${hang}px 10px 18px`,
-          shapeOutside: `url(${s.src})`, shapeImageThreshold: 0.25, shapeMargin: '10px',
           transform: `translate(${o.dx}px, ${o.dy}px) rotate(${s.rot}deg) scale(${held ? 1.08 : 1})`,
-          zIndex: held ? 20 : 5,
+          zIndex: held ? 30 : 5,
           cursor: held ? 'grabbing' : 'grab', touchAction: 'none', userSelect: 'none',
           filter: `drop-shadow(0 ${held ? 8 : 3}px ${held ? 10 : 5}px rgba(0,0,0,0.35))`,
           transition: held ? 'none' : 'transform 0.15s, filter 0.15s',
@@ -125,15 +108,31 @@ export default function LogApp({ notes }: { notes: LogNote[] }) {
     )
   }
 
-  const between = (index: number, atEnd: boolean) => {
-    if (width < STICKERS_FROM || !current) return null
-    return pageStickers.map((s, i) => {
-      const key = `${current.id}:${i}`
-      const block = (anchors[key] ?? s).block
-      const here = atEnd ? block >= index : block === index
-      return here ? stickerNode(s, key) : null
-    })
+  // Corner stickers sit on the picture's border and never reach the text: with room
+  // beside the page they sit mostly outside the picture, without it they sit on its corner.
+  const coverSticker = (s: PlacedSticker, key: string) => {
+    const w = s.w * scale
+    const roomy = gutter >= w * 0.7 + 24
+    const x = roomy ? -w * 0.62 : -w * 0.1
+    const pos: Record<string, React.CSSProperties> = {
+      'cover-tr': { top: roomy ? -Math.min(w * 0.25, 26) : -8, right: x },
+      'cover-bl': { bottom: -4, left: x },
+      'cover-tl': { top: roomy ? w * 0.1 : 6, left: x },
+      'cover-br': { bottom: roomy ? w * 0.18 : -4, right: x },
+    }
+    return stickerImg(s, key, w, { position: 'absolute', ...pos[s.zone] })
   }
+
+  // Margin stickers keep clear of the text, with room for their tilt.
+  const marginSticker = (s: PlacedSticker, key: string, i: number) => {
+    const clear = 24
+    const w = Math.min(s.w * scale, gutter - clear - 8)
+    const left = i % 2 === 0 ? width / 2 - contentW / 2 - w - clear : width / 2 + contentW / 2 + clear
+    return stickerImg(s, key, w, { position: 'absolute', top: (current?.cover ? 500 : 150) + i * 170, left })
+  }
+
+  const stripSticker = (s: PlacedSticker, key: string) =>
+    stickerImg(s, key, s.w * scale, { position: 'relative', margin: '6px 8px' })
 
   return (
     <div
@@ -142,7 +141,7 @@ export default function LogApp({ notes }: { notes: LogNote[] }) {
       style={{
         height: '100%', display: 'flex', flexDirection: 'column',
         background: ui.pane, color: ui.text, fontFamily: NOTES_FONT,
-        fontSize: 15.5, paddingTop: TITLE_BAR,
+        fontSize: 15.5, paddingTop: titleBar,
       }}
     >
       <nav
@@ -203,15 +202,14 @@ export default function LogApp({ notes }: { notes: LogNote[] }) {
                 onClick={() => setSelectedId(n.id)}
                 aria-current={active ? 'page' : undefined}
                 style={{
-                  flexShrink: 0, display: 'flex', alignItems: 'center', gap: 8,
-                  padding: '6px 14px', borderRadius: 999, cursor: 'pointer',
+                  flexShrink: 0, display: 'flex', alignItems: 'center',
+                  padding: '6px 16px', borderRadius: 999, cursor: 'pointer',
                   border: `1px solid ${active ? 'rgba(255,200,40,0.5)' : 'transparent'}`,
                   background: active ? HIGHLIGHT : 'transparent',
                   color: ui.text, fontFamily: NOTES_FONT, fontSize: 15, fontWeight: active ? 700 : 600,
                   whiteSpace: 'nowrap',
                 }}
               >
-                <span aria-hidden style={{ fontSize: 15 }}>{n.emoji}</span>
                 <span>{n.title}</span>
               </button>
             )
@@ -223,25 +221,34 @@ export default function LogApp({ notes }: { notes: LogNote[] }) {
         {current ? (
           <div key={current.id} style={{ position: 'relative', minHeight: '100%' }}>
             <article style={{ maxWidth: 790, margin: '0 auto', padding: compact ? '22px 22px 44px' : '34px 46px 64px' }}>
-              <div
-                role="heading" aria-level={1}
-                style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: compact ? 27 : 34, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.15, marginBottom: 20 }}
-              >
-                <span aria-hidden>{current.emoji}</span>
-                <span>{current.title}</span>
+              <div style={{ position: 'relative', marginBottom: 20 }}>
+                <div
+                  role="heading" aria-level={1}
+                  style={{ fontSize: compact ? 27 : 34, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1.15 }}
+                >
+                  {current.title}
+                </div>
               </div>
               {current.cover && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={current.cover} alt=""
-                  style={{ display: 'block', width: '100%', aspectRatio: '2 / 1', maxHeight: 350, objectFit: 'cover', borderRadius: 14, marginBottom: 20, boxShadow: '0 3px 14px rgba(0,0,0,0.22)' }}
-                />
+                <div style={{ position: 'relative', marginBottom: 22 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={current.cover} alt=""
+                    style={{ display: 'block', width: '100%', aspectRatio: '2 / 1', maxHeight: 350, objectFit: 'cover', borderRadius: 14, boxShadow: '0 3px 14px rgba(0,0,0,0.22)' }}
+                  />
+                  {onCover.map(s => coverSticker(s, `${current.id}:${s.src}`))}
+                </div>
               )}
-              <div ref={bodyRef} style={{ fontSize: 17, lineHeight: 1.7, color: ui.text, display: 'flow-root' }}>
-                <Markdown source={current.body} between={between} />
+              <div style={{ fontSize: 17, lineHeight: 1.7, color: ui.text }}>
+                <Markdown source={current.body} />
               </div>
+              {!useMargins && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', marginTop: 28 }}>
+                  {inMargin.map(s => stripSticker(s, `${current.id}:${s.src}`))}
+                </div>
+              )}
             </article>
-
+            {useMargins && inMargin.map((s, i) => marginSticker(s, `${current.id}:${s.src}`, i))}
           </div>
         ) : (
           <div style={{ padding: 40, color: ui.textMute, textAlign: 'center' }}>No notes yet.</div>

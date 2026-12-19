@@ -27,21 +27,9 @@ function inline(text: string): ReactNode[] {
 
 const imgStyle = { display: 'block', width: '100%', borderRadius: 14, margin: '4px 0' } as const
 
-export default function Markdown({ source, between }: {
-  source: string
-  /** Rendered just before block `index`, and once more after the last block with `atEnd` set. */
-  between?: (index: number, atEnd: boolean) => ReactNode
-}) {
+export default function Markdown({ source }: { source: string }) {
   const lines = source.replace(/\r\n/g, '\n').split('\n')
-  const list: ReactNode[] = []
-  let blocks = 0
-  const out = {
-    push(node: ReactNode) {
-      if (between) list.push(<Fragment key={`b${blocks}`}>{between(blocks, false)}</Fragment>)
-      list.push(node)
-      blocks++
-    },
-  }
+  const out: ReactNode[] = []
   let i = 0
   let key = 0
 
@@ -103,8 +91,7 @@ export default function Markdown({ source, between }: {
     out.push(<p key={key++} style={{ margin: '0 0 14px' }}>{inline(para.join(' '))}</p>)
   }
 
-  if (between) list.push(<Fragment key="end">{between(blocks, true)}</Fragment>)
-  return <>{list}</>
+  return <>{out}</>
 }
 
 export function plainPreview(markdown: string): string {

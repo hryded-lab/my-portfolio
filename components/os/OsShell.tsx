@@ -76,7 +76,7 @@ export default function OsShell({ logNotes }: { logNotes: LogNote[] }) {
     bootTimerRef.current = setTimeout(() => { setShowBoot(false); setBootFading(false) }, 600)
   }, [])
 
-  if (isMobile) return <MobileShell />
+  if (isMobile) return <MobileShell notes={logNotes} />
 
   return (
     <>

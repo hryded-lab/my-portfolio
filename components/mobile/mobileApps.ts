@@ -32,7 +32,7 @@ export type AppMeta = {
 // candy magenta) — looks alive under the glossy bubble shading.
 export const APPS: AppMeta[] = [
   // Page 0 — essentials
-  { id: 'about',       label: 'About',          color: '#4ab8ff', page: 0 },
+  { id: 'about',       label: 'Journal',          color: '#4ab8ff', page: 0 },
   { id: 'experience',  label: 'Experience',     color: '#b783ff', page: 0 },
   { id: 'projects',    label: 'Projects',       color: '#4ed670', page: 0 },
   { id: 'skills',      label: 'Skills',         color: '#ffb83a', page: 0 },
