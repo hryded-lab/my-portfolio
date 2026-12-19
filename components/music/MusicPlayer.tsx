@@ -110,7 +110,7 @@ function Cover({ src, name, size, radius = 4 }: {
   }
   if (src && !failed) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt="" style={box} onError={() => setFailed(true)} />
+    return <img src={src} alt="" loading="lazy" decoding="async" style={box} onError={() => setFailed(true)} />
   }
   const h = hueOf(name)
   return (
@@ -392,9 +392,9 @@ function Home({ compact, track, playing, onOpen, onPlay }: {
       </div>
 
       <div role="heading" aria-level={2} style={{ fontFamily: FONT, fontSize: 20, fontWeight: 800, margin: '28px 0 12px' }}>All songs</div>
-      <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${compact ? 120 : 150}px, 1fr))`, gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${compact ? 160 : 220}px, 1fr))`, gap: 8 }}>
         {allTracks.map((t, i) => (
-          <SongCard key={t.id} t={t} active={track?.id === t.id} playing={playing && track?.id === t.id} onClick={() => onPlay(allTracks, i)} />
+          <SongCard key={t.id} t={t} compact={compact} active={track?.id === t.id} playing={playing && track?.id === t.id} onClick={() => onPlay(allTracks, i)} />
         ))}
       </div>
     </>
@@ -423,8 +423,9 @@ function Tile({ playlist, compact, onClick }: { playlist: Playlist; compact: boo
   )
 }
 
-function SongCard({ t, active, playing, onClick }: { t: Track; active: boolean; playing: boolean; onClick: () => void }) {
+function SongCard({ t, compact, active, playing, onClick }: { t: Track; compact: boolean; active: boolean; playing: boolean; onClick: () => void }) {
   const [hover, setHover] = useState(false)
+  const h = compact ? 48 : 56
   return (
     <button
       type="button"
@@ -432,16 +433,24 @@ function SongCard({ t, active, playing, onClick }: { t: Track; active: boolean; 
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
-        background: hover ? CARD_HOVER : CARD, border: 'none', borderRadius: 8, padding: 12,
+        display: 'flex', alignItems: 'center', gap: 10, height: h, padding: 0, overflow: 'hidden',
+        background: hover ? CARD_HOVER : CARD, border: 'none', borderRadius: 4,
         textAlign: 'left', cursor: 'pointer', color: '#fff', fontFamily: FONT, minWidth: 0,
         transition: 'background 0.15s',
       }}
     >
-      <Cover src={t.cover} name={t.title} size="100%" radius={6} />
-      <div style={{ marginTop: 10, fontWeight: 700, fontSize: 14, color: active ? GREEN : '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-        {t.title}{playing ? ' · playing' : ''}
+      <Cover src={t.cover} name={t.title} size={h} radius={0} />
+      <div style={{ minWidth: 0, flex: 1, paddingRight: 8 }}>
+        <div style={{ fontWeight: 700, fontSize: 14, color: active ? GREEN : '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {t.title}
+        </div>
+        <div style={{ color: MUTED, fontSize: 12, marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.artist}</div>
       </div>
-      <div style={{ color: MUTED, fontSize: 13, marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t.artist}</div>
+      {(hover || playing) && (
+        <span style={{ color: active ? GREEN : '#fff', paddingRight: 10, display: 'flex' }}>
+          <Icon name={playing ? 'pause' : 'play'} size={18} />
+        </span>
+      )}
     </button>
   )
 }
