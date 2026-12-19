@@ -852,3 +852,7 @@ input, textarea, [contenteditable='true'] { cursor: text; }
   font-family: 'Tiempos Headline', Georgia, 'Times New Roman', serif !important;
 }
 .claude-app textarea::placeholder, .claude-app input::placeholder { color: var(--claude-placeholder, #8a8a8a); }
+
+.journal-tabs { scrollbar-width: none; }
+.journal-tabs::-webkit-scrollbar { display: none; }
+.journal-sticker:hover { filter: drop-shadow(0 6px 8px rgba(0,0,0,0.38)) !important; }

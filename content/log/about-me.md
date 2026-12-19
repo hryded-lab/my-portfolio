@@ -1,7 +1,7 @@
 ---
 title: about me
 emoji: 👋
-date: 2026-07-01 12:46
+order: 1
 pinned: true
 cover: /log/about.jpg
 ---
