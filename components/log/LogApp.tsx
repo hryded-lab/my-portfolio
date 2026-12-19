@@ -15,6 +15,8 @@ type Offset = { dx: number; dy: number }
 
 export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote[]; titleBar?: number }) {
   const rootRef = useRef<HTMLDivElement>(null)
+  const articleRef = useRef<HTMLElement>(null)
+  const coverRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const drag = useRef<{ key: string; startX: number; startY: number; origin: Offset } | null>(null)
   const [width, setWidth] = useState(1000)
@@ -23,6 +25,8 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [offsets, setOffsets] = useState<Record<string, Offset>>({})
   const [lifted, setLifted] = useState<string | null>(null)
+  // Measured from the page itself, so margin stickers only go where there is text.
+  const [page, setPage] = useState({ h: 0, coverBottom: 0 })
   const compact = width < COMPACT_BELOW
 
   useEffect(() => {
@@ -44,8 +48,20 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
   const current = notes.find(n => n.id === selectedId) ?? fallback
   const pageStickers = current ? placed[current.id] ?? [] : []
   // Pages without a cover picture have no border to sit on, so those go to the margins.
-  const onCover = current?.cover ? pageStickers.filter(s => s.zone !== 'margin') : []
+  const onCover = current?.cover ? pageStickers.filter(s => s.spot.kind === 'cover') : []
   const inMargin = pageStickers.filter(s => !onCover.includes(s))
+  const currentId = current?.id
+
+  useEffect(() => {
+    const art = articleRef.current
+    if (!art) return
+    const ro = new ResizeObserver(() => {
+      const c = coverRef.current
+      setPage({ h: art.offsetHeight, coverBottom: c ? c.offsetTop + c.offsetHeight : 0 })
+    })
+    ro.observe(art)
+    return () => ro.disconnect()
+  }, [currentId])
 
   const openSearch = () => {
     setSearching(true)
@@ -108,31 +124,46 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
     )
   }
 
-  // Corner stickers sit on the picture's border and never reach the text: with room
-  // beside the page they sit mostly outside the picture, without it they sit on its corner.
+  // Cover stickers sit on the picture's edges. They hang a little over the border, never
+  // down onto the text: with room beside the page they sit mostly outside the picture,
+  // without it they sit on the picture itself.
   const coverSticker = (s: PlacedSticker, key: string) => {
+    if (s.spot.kind !== 'cover') return null
+    const { edge, at } = s.spot
     const w = s.w * scale
+    const h = w * s.a
     const roomy = gutter >= w * 0.7 + 24
-    const x = roomy ? -w * 0.62 : -w * 0.1
-    const pos: Record<string, React.CSSProperties> = {
-      'cover-tr': { top: roomy ? -Math.min(w * 0.25, 26) : -8, right: x },
-      'cover-bl': { bottom: -4, left: x },
-      'cover-tl': { top: roomy ? w * 0.1 : 6, left: x },
-      'cover-br': { bottom: roomy ? w * 0.18 : -4, right: x },
-    }
-    return stickerImg(s, key, w, { position: 'absolute', ...pos[s.zone] })
+    const out = roomy ? -w * 0.6 : -w * 0.12
+    const along = (size: number) => `calc(${at * 100}% - ${size / 2}px)`
+    const pos: React.CSSProperties =
+      edge === 'top' ? { top: -Math.min(h * 0.45, 30), left: along(w) }
+      : edge === 'bottom' ? { bottom: -6, left: along(w) }
+      : edge === 'left' ? { left: out, top: along(h) }
+      : { right: out, top: along(h) }
+    return stickerImg(s, key, w, { position: 'absolute', ...pos })
   }
 
-  // Margin stickers keep clear of the text, with room for their tilt.
-  const marginSticker = (s: PlacedSticker, key: string, i: number) => {
-    const clear = 24
-    const w = Math.min(s.w * scale, gutter - clear - 8)
-    const left = i % 2 === 0 ? width / 2 - contentW / 2 - w - clear : width / 2 + contentW / 2 + clear
-    return stickerImg(s, key, w, { position: 'absolute', top: (current?.cover ? 500 : 150) + i * 170, left })
+  // Margin stickers go down each side in turn, each with its own gap, and only where the
+  // text actually reaches: whatever would hang past the end of the page is left out.
+  const marginStickers = () => {
+    if (!useMargins || page.h === 0) return []
+    const start = (page.coverBottom || 110) + 24
+    const cursor = { l: start, r: start + 48 }
+    const out: React.ReactNode[] = []
+    inMargin.forEach((s, i) => {
+      const side = s.spot.kind === 'margin' ? s.spot.side : i % 2 === 0 ? 'l' : 'r'
+      const gap = s.spot.kind === 'margin' ? s.spot.gap : 60
+      const clear = s.spot.kind === 'margin' ? s.spot.clear : 24
+      const w = Math.min(s.w * scale, gutter - clear - 10)
+      const h = w * s.a
+      const top = cursor[side]
+      if (w < 40 || top + h + 40 > page.h) return
+      cursor[side] = top + h + gap
+      const left = side === 'l' ? width / 2 - contentW / 2 - w - clear : width / 2 + contentW / 2 + clear
+      out.push(stickerImg(s, `${current?.id}:${s.src}`, w, { position: 'absolute', top, left }))
+    })
+    return out
   }
-
-  const stripSticker = (s: PlacedSticker, key: string) =>
-    stickerImg(s, key, s.w * scale, { position: 'relative', margin: '6px 8px' })
 
   return (
     <div
@@ -220,7 +251,7 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
       <main className="journal-scroll" style={{ flex: 1, minHeight: 0, overflowY: 'auto', overflowX: 'hidden' }}>
         {current ? (
           <div key={current.id} style={{ position: 'relative', minHeight: '100%' }}>
-            <article style={{ maxWidth: 790, margin: '0 auto', padding: compact ? '22px 22px 44px' : '34px 46px 64px' }}>
+            <article ref={articleRef} style={{ maxWidth: 790, margin: '0 auto', padding: compact ? '22px 22px 44px' : '34px 46px 64px' }}>
               <div style={{ position: 'relative', marginBottom: 20 }}>
                 <div
                   role="heading" aria-level={1}
@@ -230,7 +261,7 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
                 </div>
               </div>
               {current.cover && (
-                <div style={{ position: 'relative', marginBottom: 22 }}>
+                <div ref={coverRef} style={{ position: 'relative', marginBottom: 22 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={current.cover} alt=""
@@ -242,13 +273,8 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
               <div style={{ fontSize: 17, lineHeight: 1.7, color: ui.text }}>
                 <Markdown source={current.body} />
               </div>
-              {!useMargins && (
-                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', marginTop: 28 }}>
-                  {inMargin.map(s => stripSticker(s, `${current.id}:${s.src}`))}
-                </div>
-              )}
             </article>
-            {useMargins && inMargin.map((s, i) => marginSticker(s, `${current.id}:${s.src}`, i))}
+            {marginStickers()}
           </div>
         ) : (
           <div style={{ padding: 40, color: ui.textMute, textAlign: 'center' }}>No notes yet.</div>
