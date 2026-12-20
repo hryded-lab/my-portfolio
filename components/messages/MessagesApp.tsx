@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { useTheme } from '@/lib/themeContext'
-import { playSend, playReceive } from '@/lib/sounds'
+import { playSend } from '@/lib/sounds'
 import { conversations as seed, type ChatMessage } from '@/content/messages'
 
 const TITLE_BAR = 32
@@ -20,7 +20,7 @@ const PALETTE = {
   },
 } as const
 
-type Thread = { id: string; messages: ChatMessage[]; unread: boolean; typing: boolean; replyIdx: number }
+type Thread = { id: string; messages: ChatMessage[]; unread: boolean }
 
 function initials(name: string) {
   const parts = name.trim().split(/\s+/)
@@ -49,7 +49,7 @@ export default function MessagesApp() {
   const [query, setQuery] = useState('')
   const [draft, setDraft] = useState('')
   const [threads, setThreads] = useState<Thread[]>(() =>
-    seed.map(c => ({ id: c.id, messages: c.messages, unread: !!c.unread, typing: false, replyIdx: 0 })),
+    seed.map(c => ({ id: c.id, messages: c.messages, unread: !!c.unread })),
   )
 
   useEffect(() => {
@@ -67,7 +67,7 @@ export default function MessagesApp() {
   useEffect(() => {
     const el = scrollRef.current
     if (el) el.scrollTop = el.scrollHeight
-  }, [thread?.messages.length, thread?.typing, current])
+  }, [thread?.messages.length, current])
 
   const open = (id: string) => {
     setActiveId(id)
@@ -80,24 +80,9 @@ export default function MessagesApp() {
     playSend()
     setDraft('')
     const id = conv.id
-    // No replies means they have blocked you: the message sits on one tick forever.
-    if (!conv.replies.length) {
-      setThreads(prev => prev.map(th => th.id === id
-        ? { ...th, messages: [...th.messages, { from: 'me', text, time: nowLabel(), status: 'sent' }] }
-        : th))
-      return
-    }
     setThreads(prev => prev.map(th => th.id === id
-      ? { ...th, messages: [...th.messages, { from: 'me', text, time: nowLabel() }], typing: true }
+      ? { ...th, messages: [...th.messages, { from: 'me', text, time: nowLabel() }] }
       : th))
-    setTimeout(() => {
-      setThreads(prev => prev.map(th => {
-        if (th.id !== id) return th
-        const reply = conv.replies[th.replyIdx % conv.replies.length]
-        return { ...th, typing: false, replyIdx: th.replyIdx + 1, messages: [...th.messages, { from: 'them', text: reply, time: nowLabel() }] }
-      }))
-      playReceive()
-    }, 900 + Math.random() * 900)
   }
 
   const visible = useMemo(() => {
@@ -209,7 +194,7 @@ export default function MessagesApp() {
                       <span style={{ fontSize: 14, color: p.mute, flexShrink: 0 }}>{last?.time}</span>
                     </span>
                     <span style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', fontSize: 15, color: p.mute, lineHeight: 1.3, marginTop: 2 }}>
-                      {th.typing ? 'typing…' : last?.text}
+                      {last?.text}
                     </span>
                   </span>
                 </button>
@@ -235,7 +220,6 @@ export default function MessagesApp() {
                   <button aria-label="Back" onClick={() => setActiveId(null)} style={{ position: 'absolute', left: 12, border: 'none', background: 'transparent', color: BLUE, fontSize: 24, cursor: 'pointer' }}>‹</button>
                 )}
                 <span style={{ fontWeight: 600 }}>{conv.name}</span>
-                {thread.typing && <span style={{ color: p.mute, fontSize: 13 }}>typing…</span>}
               </header>
 
               <div ref={scrollRef} className="journal-scroll" style={{ flex: 1, overflowY: 'auto', padding: '22px 22px 12px', display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -246,9 +230,6 @@ export default function MessagesApp() {
                     : null
                   return <Fragment key={i}>{stamp}{renderMessage(m, i)}</Fragment>
                 })}
-                {thread.typing && (
-                  <div style={{ alignSelf: 'flex-start', background: p.incoming, borderRadius: 22, padding: '11px 18px', color: p.mute, fontSize: 17 }}>…</div>
-                )}
               </div>
 
               <footer style={{ padding: '10px 16px 14px' }}>
