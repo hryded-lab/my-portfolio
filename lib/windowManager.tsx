@@ -123,7 +123,7 @@ export const WINDOWS: Record<WindowId, WindowConfig> = {
     id: 'readme',
     title: 'read.md',
     icon: '📄',
-    defaultSize: { width: 600, height: 460 },
+    defaultSize: { width: 600, height: 240 },
     anchor: 'right',
     defaultPosition: { x: 160, y: 110 },
   },
