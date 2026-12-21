@@ -72,6 +72,19 @@ export const projects: Project[] = [
     year: 2026,
   },
   {
+    id: 'mailroom',
+    title: 'Mailroom',
+    description: 'Gmail and WhatsApp bulk outreach tools: personalised emails with automatic follow-ups, and overnight WhatsApp broadcasts.',
+    longDescription:
+      'Outreach for a startup means sending the same message to hundreds of people without it reading like a mass email. Mailroom has two parts. The Gmail mass-mailer sends personalised emails, follows up automatically, and syncs every email it sends to the CRM. The WhatsApp broadcaster works through a whole contact list overnight without hitting WhatsApp\'s own sending limits.',
+    tech: ['Gmail', 'WhatsApp', 'CRM sync', 'Automation'],
+    category: 'Tool',
+    image: '/projects/mailroom.jpg',
+    gradient: 'from-sky-600/20 via-blue-500/10 to-transparent',
+    featured: false,
+    year: 2026,
+  },
+  {
     id: 'lawsaathi',
     title: 'LawSaathi',
     description: 'An Indian legal rights assistant built as a Claude Skill, covering eight areas of law in plain language.',

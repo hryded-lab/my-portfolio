@@ -42,9 +42,9 @@ export const siteConfig = {
     { label: 'Open to', value: 'PM, finance and startup internships. Remote, Mumbai or abroad.' },
   ],
   stats: [
-    { label: 'CGPA', value: '7.90' },
+    { label: 'CGPA', value: '7.20' },
     { label: 'Year of Study', value: getStudyYear() },
-    { label: 'Projects Built', value: '8' },
+    { label: 'Projects Built', value: '9' },
     { label: 'Startups Founded', value: '1' },
   ],
   metaDescription:
