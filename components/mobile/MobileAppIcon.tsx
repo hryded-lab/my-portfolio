@@ -24,6 +24,26 @@ function shade(hex: string, amt: number): string {
   return `rgb(${Math.round(r0 * k)}, ${Math.round(g0 * k)}, ${Math.round(b0 * k)})`
 }
 
+// Same pictures as the desktop (components/os/AppIcons.tsx). Restart and clock have no
+// desktop app, so they use icons cut from the same glossy set; solitaire keeps its SVG.
+const DESKTOP_ICON: Record<string, string> = {
+  about: 'contacts',
+  experience: 'os-briefcase',
+  projects: 'photos',
+  skills: 'os-toolbox',
+  resume: 'books',
+  contact: 'mail',
+  notes: 'notes',
+  terminal: 'os-terminal',
+  paint: 'os-paint',
+  browser: 'os-tools',
+  media: 'spotify',
+  minesweeper: 'os-minesweeper',
+  settings: 'os-settings',
+  restart: 'os-restart',
+  clock: 'os-clock',
+}
+
 export default function MobileAppIcon({ app, onTap }: Props) {
   const top    = shade(app.color, 0.32)
   const mid    = app.color
@@ -59,7 +79,7 @@ export default function MobileAppIcon({ app, onTap }: Props) {
         // Real image path — sliced from /mobile_icons.png by scripts/slice-mobile-icons.mjs
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={`/icons/${app.id}.png`}
+          src={`/icons/${DESKTOP_ICON[app.id] ?? app.id}.png`}
           alt={app.label}
           onError={() => setImageOk(false)}
           draggable={false}

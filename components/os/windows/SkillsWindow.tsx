@@ -95,15 +95,26 @@ export default function SkillsWindow() {
 }
 
 function SkillRow({ skill, alt }: { skill: Skill; alt: boolean }) {
+  // Simple Icons drops some brands (MATLAB, OpenAI); show a letter badge instead of a gap.
+  const [failed, setFailed] = useState(false)
   return (
     <ListRow alt={alt}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`https://cdn.simpleicons.org/${skill.icon}/${skill.color.replace('#', '')}`}
-        alt=""
-        style={{ width: 16, height: 16, objectFit: 'contain', flexShrink: 0 }}
-        onError={e => { (e.target as HTMLImageElement).style.visibility = 'hidden' }}
-      />
+      {failed ? (
+        <span
+          aria-hidden
+          style={{ width: 16, height: 16, flexShrink: 0, borderRadius: 4, background: skill.color, color: '#fff', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT }}
+        >
+          {skill.name.charAt(0)}
+        </span>
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`https://cdn.simpleicons.org/${skill.icon}/${skill.color.replace('#', '')}`}
+          alt=""
+          style={{ width: 16, height: 16, objectFit: 'contain', flexShrink: 0 }}
+          onError={() => setFailed(true)}
+        />
+      )}
       <span style={{ flex: 1, minWidth: 0, fontFamily: FONT, fontSize: 12.5 }}>
         {skill.name}
       </span>

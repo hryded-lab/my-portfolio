@@ -25,7 +25,7 @@ export const skills: Skill[] = [
   { name: 'Figma',                       icon: 'figma',       category: 'Design',      proficiency: 2, color: '#F24E1E' },
   { name: 'Tailwind CSS',                icon: 'tailwindcss', category: 'Design',      proficiency: 3, color: '#06B6D4' },
   // AI
-  { name: 'RAG / LLMs',                  icon: 'openai',      category: 'AI',          proficiency: 3, color: '#10A37F' },
+  { name: 'RAG / LLMs',                  icon: 'langchain',      category: 'AI',          proficiency: 3, color: '#10A37F' },
   { name: 'Prompt Engineering',          icon: 'anthropic',   category: 'AI',          proficiency: 3, color: '#D97757' },
   { name: 'Computer Vision',             icon: 'mediapipe',   category: 'AI',          proficiency: 2, color: '#0097A7' },
   { name: 'Workflow Automation (n8n)',   icon: 'n8n',         category: 'AI',          proficiency: 2, color: '#EA4B71' },

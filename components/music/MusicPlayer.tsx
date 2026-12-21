@@ -184,18 +184,19 @@ export default function MusicPlayer() {
 
   useEffect(() => { if (audioRef.current) audioRef.current.volume = vol }, [vol])
 
-  // Load the track whenever the selection changes; start it if the user wants playback.
-  useEffect(() => {
+  // Phones (iOS Safari above all) only allow play() inside the tap that asked for it,
+  // so every track change loads and starts the audio right here, never in an effect.
+  const start = useCallback((t: Track) => {
     const a = audioRef.current
-    if (!a || !track) return
-    setError('')
-    setCur(0)
-    setDur(0)
-    a.src = track.src
-    if (playing) a.play().catch(() => setPlaying(false))
-    // Only the selected track should reload the source, not play/pause toggles.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [track?.id, qi, queue])
+    if (!a) return
+    if (!a.src.endsWith(t.src)) {
+      a.src = t.src
+      setError('')
+      setCur(0)
+      setDur(0)
+    }
+    a.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
+  }, [])
 
   const restart = useCallback(() => {
     const a = audioRef.current
@@ -204,17 +205,10 @@ export default function MusicPlayer() {
 
   const playQueue = useCallback((list: Track[], index: number) => {
     if (!list.length) return
-    if (list[index].id === track?.id) {
-      const a = audioRef.current
-      if (a) a.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
-      setQueue(list)
-      setQi(index)
-      return
-    }
+    start(list[index])
     setQueue(list)
     setQi(index)
-    setPlaying(true)
-  }, [track?.id])
+  }, [start])
 
   const toggle = useCallback(() => {
     const a = audioRef.current
@@ -238,16 +232,19 @@ export default function MusicPlayer() {
       setPlaying(false)
       return
     }
-    if (n === qi) restart()
-    else setQi(n)
-  }, [queue, qi, repeat, shuffle, restart])
+    if (n === qi) { restart(); return }
+    start(queue[n])
+    setQi(n)
+  }, [queue, qi, repeat, shuffle, restart, start])
 
   const prev = useCallback(() => {
     const a = audioRef.current
     if (a && a.currentTime > 3) { a.currentTime = 0; return }
     if (!queue.length) return
-    setQi(qi > 0 ? qi - 1 : queue.length - 1)
-  }, [queue, qi])
+    const n = qi > 0 ? qi - 1 : queue.length - 1
+    start(queue[n])
+    setQi(n)
+  }, [queue, qi, start])
 
   const seek = useCallback((v: number) => {
     const a = audioRef.current
