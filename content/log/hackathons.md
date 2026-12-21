@@ -1,5 +1,5 @@
 ---
-title: hackathons & wins
+title: hackathons
 emoji: 🏆
 order: 4
 cover: /log/hackathons.jpg

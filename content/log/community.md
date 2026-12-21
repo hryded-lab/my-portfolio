@@ -1,7 +1,7 @@
 ---
-title: community
+title: college and clubs
 emoji: 🤝
-order: 3
+order: 5
 cover: /log/community.jpg
 ---
 

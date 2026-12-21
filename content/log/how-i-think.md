@@ -1,7 +1,7 @@
 ---
 title: how i think
 emoji: 🧠
-order: 6
+order: 2
 cover: /log/how-i-think.jpg
 ---
 

@@ -1,7 +1,7 @@
 ---
-title: writing
-emoji: ✍️
-order: 5
+title: side quests
+emoji: 🗺️
+order: 6
 cover: /log/writing.jpg
 ---
 
