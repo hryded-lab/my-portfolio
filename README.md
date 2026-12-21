@@ -1,86 +1,67 @@
 # hrydaylath.vercel.app
 
-My portfolio, built as a desktop operating system that boots in the browser.
+My portfolio. It isn't a scrolling page, it's a desktop: a Windows XP / Frutiger Aero
+operating system that boots in the browser, with a BIOS screen, a startup chime,
+draggable windows and a taskbar.
 
-I study manufacturing engineering at BITS Pilani and spend most of my time on
-startups, finance, and anything that lets me build something end to end. A single
-scrolling page felt like the wrong container for that, so this one has a BIOS post,
-a boot sequence, a lock screen, draggable windows, and an assistant that will talk
-about my work but not much else.
+I'm Hryday, a second-year manufacturing engineering student at BITS Pilani. Most of
+my time goes into startups (I co-founded Kapital Grants), finance, and small tools I
+actually ship. A normal portfolio page felt like the wrong container for that, so I
+built an OS instead.
 
-It is a portfolio pretending to be an OS, which meant the interesting problems were
-never the ones I expected.
+**Live:** [hrydaylath.vercel.app](https://hrydaylath.vercel.app)
 
-## Things worth reading the source for
+## What's on the desktop
 
-### One source of truth, four consumers
+| App | What it is |
+| --- | --- |
+| Journal | Who I am, how I think, and a few things I've written |
+| My Projects | Everything I've built, with links to the code and live versions |
+| Skills | Engineering, programming, design, AI and finance, with how well I know each |
+| Experience | My startup, internship, campus roles and education |
+| Resume | My one-page resume, readable in the window or as a PDF |
+| Contact Me | A form that sends me a message directly |
+| Claude | A Claude-style chat app. Ask it anything about me, or read my questionable chat history |
+| Spotify | A working music player with six playlists of songs I actually listen to |
+| Messages | My DMs with tech founders and billionaires (not real, obviously) |
+| read.md | The one-line version of all of this |
 
-Everything about me lives in `/content` as typed TypeScript. `lib/profile.ts`
-projects it once on the server, and that single projection feeds the UI, the
-assistant's system prompt, the JSON-LD graph, `/llms.txt`, and the plain-text
-profile at `/profile`.
+There's also Paint, Minesweeper, a command prompt with easter eggs, Notepad, and
+Settings with light and dark mode.
 
-Editing `content/projects.ts` updates what a recruiter reads, what Google indexes,
-and what the assistant knows, in one commit. Nothing drifts, because nothing is
-written twice.
+On a phone you get a separate phone OS rather than a squashed desktop: a lock screen,
+home pages of app icons, and the same content rebuilt for touch.
 
-### An OS is invisible to crawlers
+## How it's built
 
-The desktop is entirely client rendered, so for a long time a crawler fetching `/`
-got a `<title>` and one block cursor. No bio, no projects, nothing.
+**One source of truth.** Everything about me lives in `/content` as typed TypeScript.
+`lib/profile.ts` turns it into one profile on the server, and that same profile feeds
+the windows, the AI assistant, the structured data Google reads, `/llms.txt`, and the
+plain-text version at `/profile`. Changing a project updates all of them in one commit.
 
-The fix was not to abandon the OS. It was to render a real semantic profile on the
-server underneath it, plus a `<noscript>` fallback and structured data. The desktop
-is the presentation layer now, not the only layer.
+**Crawlers can still read it.** The desktop renders in the browser, so on its own a
+search engine would see an empty page. Underneath it there's a real server-rendered
+profile, a `<noscript>` fallback and JSON-LD, so the desktop is the presentation layer
+rather than the only layer.
 
-### No audio files
+**The assistant is hard to break.** It runs on Groq and only talks about me. The
+system prompt refuses attempts to rename me, rewrite my background or reveal its own
+instructions. Prompt rules alone weren't enough (it once spelled its prompt out as an
+acrostic), so a guard also checks the response stream before anything reaches the
+screen.
 
-Every sound, including window open, minimise, error, and the startup chime, is
-synthesised at runtime through the Web Audio API in `lib/sounds.ts`. Oscillators
-and gain envelopes. A few hundred bytes of code, zero network cost.
+**Sound effects are generated, not downloaded.** Window open, minimise, errors and the
+startup chime are synthesised at runtime with the Web Audio API in `lib/sounds.ts`.
+The music in Spotify is real MP3s, compressed to keep the site light.
 
-### Dragging without re-rendering
-
-Windows move by writing `transform` straight to the DOM node during the drag and
-committing a single `setPosition` on mouseup. React's style reconciler never sees
-the in-flight frames, so a drag costs no renders at all. Resize works the same way.
-
-### The lock screen is doing real work
-
-The desktop mounts behind it the moment the lock screen appears, so by the time you
-click through, everything is warm and the unlock is instant.
-
-The lock screen also carries the actual content, including bio, CGPA, and current
-roles, because a visitor who never clicks further should still leave knowing who I
-am.
-
-### The assistant is adversarially tested
-
-It runs on Groq behind a system prompt that refuses identity overrides, fabricated
-credentials, and requests to disclose its own instructions.
-
-Prompt rules alone were not enough. Probing found it would spell the prompt out as
-an acrostic and confirm its contents with a yes or no, so there is now a
-deterministic guard over the response stream that checks what is actually being
-emitted rather than trusting the model to refuse.
+**Dragging doesn't re-render.** Windows move by writing `transform` straight to the
+DOM during a drag and saving the position once on release, so React never re-renders
+mid-drag. Resizing works the same way.
 
 ## Stack
 
-Next.js with the App Router, TypeScript, Tailwind v4, Framer Motion, Groq, Vercel.
-
-Tailwind v4 means there is no `tailwind.config.ts`. Theme tokens live in
-`app/globals.css` under `@theme`.
-
-## Running it
-
-```bash
-npm install
-cp .env.example .env.local   # add GROQ_API_KEY for the assistant
-npm run dev
-```
-
-The site runs without a Groq key. The assistant just reports itself as
-unconfigured.
+Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Groq,
+deployed on Vercel.
 
 ## Credits
 
@@ -91,3 +72,6 @@ unconfigured.
 | Paint | [jspaint.app](https://jspaint.app) |
 | Minesweeper | After the 1990 Microsoft original |
 | Cursor | [Wii cursor set by Stefano Tinaglia](https://www.rw-designer.com/cursor-set/wii-cursor-by-stefano-tinaglia) |
+
+Song rights belong to their artists. They're here as a personal playlist, not for
+redistribution.

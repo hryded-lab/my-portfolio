@@ -116,7 +116,6 @@ export const claudePages: Record<string, ClaudePage> = {
     title: 'Design',
     subtitle: 'Visual work and taste.',
     cards: [
-      { title: 'This portfolio', body: 'A whole desktop OS, built from scratch.', prompt: 'How was this portfolio built?' },
       { title: 'Skills', body: 'Design tools and stack.', openWindow: 'skills' },
     ],
   },
