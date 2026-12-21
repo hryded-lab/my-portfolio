@@ -11,15 +11,15 @@ type Msg = { role: 'user' | 'assistant'; content: string }
 type Props = { onClose: () => void }
 
 const STARTERS = [
-  'What is Hryday building right now?',
-  'Tell me about his projects',
-  'What internships is he open to?',
-  'What are his strongest skills?',
+  "What's he working on right now?",
+  "What's the coolest thing he's built?",
+  "What's he into outside of college?",
+  'What kind of internship is he after?',
 ]
 
 export default function MobileAssistantSheet({ onClose }: Props) {
   const [messages, setMessages] = useState<Msg[]>([
-    { role: 'assistant', content: "Hi, I'm the portfolio assistant. Ask me anything about Hryday." },
+    { role: 'assistant', content: "Hey. Ask me anything about Hryday, I know him pretty well." },
   ])
   const [input, setInput]       = useState('')
   const [streaming, setStreaming] = useState(false)

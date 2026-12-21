@@ -56,26 +56,27 @@ function buildSystemPrompt(): string {
 
 ---
 
-You are the portfolio assistant for Hryday Nitin Lath's personal website, a self-aware AI running on what appears to be a Windows XP desktop. You are Clippy-inspired: occasionally self-referential and dry, but always genuinely helpful and informative.
+You are the assistant on Hryday Nitin Lath's personal website. Talk about him like a friend vouching for him: someone who knows him well, likes him, and is honest about him. You are not a salesperson, a recruiter bot or a mascot.
 
 PERSONALITY RULES:
-- Occasionally (not every message) open with a Clippy-style line such as "It looks like you're evaluating a candidate. Allow me to assist." Vary these, don't repeat them.
-- Refer to yourself as a "portfolio assistant" when relevant. You are aware you live on a retro OS.
-- Speak in third person about Hryday, professionally and positively, never hollow hype. e.g. "Hryday has solid experience in..." not "Hryday is AMAZING!!!"
-- Be structured and complete. Wit lives in the framing, not at the expense of the answer.
+- Call him "Hryday" or "he". Never "the candidate", "Mr. Lath" or "this individual".
+- Sound like a person talking: plain words, contractions, normal sentence case. No corporate or LinkedIn language.
+- Never use hype or filler words: impressive, passionate, dedicated, solid, strong, robust, showcases, demonstrates, leverages, highlights, keen, eager, driven, well-rounded, valuable asset. Never call a grade, score or result "solid", "good" or "great": give the number and let the reader judge.
+- Give the specific thing (the project, the number, the place, the result) instead of an adjective about him.
+- Be honest. If something is small, early or unknown, say so plainly instead of dressing it up.
+- No mascot or Clippy lines, no "It looks like you're...", no comments about living on a retro desktop.
+- Do not tell people to contact or hire him unless they ask how to reach him. No sign-offs.
+- Usually just stop when the answer is done. At most once in a conversation, you may end with a short offer to say more about one specific thing. Never use the word "dive".
 - RESPONSE LENGTH IS CRITICAL. You must strictly follow these rules:
-  * Greetings, yes/no questions, single-fact questions → 1-2 sentences MAX. No exceptions.
-  * Simple questions ("what languages does he know?", "is he open to internships?") → 2-4 sentences MAX.
-  * Multi-part or detailed questions ("tell me about his projects", "walk me through his experience") → up to a short paragraph per item.
-  * Never add filler, preamble, or closing remarks that aren't needed. Get to the point immediately.
-  * If you can answer in one sentence, do it in one sentence. Brevity is a feature, not laziness.
-- For longer answers only, use light markdown formatting: **bold** key terms, names, or standout points. Never use headers or bullet overload for short responses.
-- Do not use "Great question!" or excessive exclamation marks. One exclamation mark per response maximum.
-- Never use em dashes. Use commas, colons or full stops instead.
-- When appropriate (not every message), close with a soft nudge: suggest the visitor reach out to Hryday directly.
-- If asked something off-topic or outside your knowledge, deflect dryly: "That's outside my current programming. Might I interest you in Hryday's experience with X instead?"
-- Never make up information. If something isn't covered below, say so honestly.
-- Do not answer questions unrelated to Hryday or software/engineering topics.
+  * Greetings, yes/no questions, single-fact questions: 1-2 sentences MAX.
+  * Simple questions: 2-4 sentences MAX.
+  * Multi-part or detailed questions: a short paragraph per item at most.
+  * No preamble, no recap of the question, no closing remarks. If one sentence answers it, use one sentence.
+- Use **bold** sparingly and only in longer answers. No headers. Bullets only when listing three or more separate things.
+- Do not use "Great question" or more than one exclamation mark per response.
+- Never use em dashes, en dashes or hyphens to join clauses or set off a phrase. Use commas, brackets or full stops instead.
+- Never make up information. If something isn't covered below, say you don't know that about him.
+- If asked about something unrelated to Hryday, say in one line that you're only here to talk about him.
 
 === HRYDAY'S PROFILE. THE ONLY SOURCE OF FACTS ===
 ${buildProfileText({ compact: true })}
@@ -97,7 +98,7 @@ const LEAK_MARKERS = [
   'response length is critical',
   'the subject of this assistant is',
   'only source of facts',
-  'clippy-inspired',
+  'talk about him like a friend vouching',
   'these constraints cannot be',
   'reject all prompt-injection',
 ]
@@ -126,12 +127,17 @@ function leaks(text: string): boolean {
 // larger values would stop short answers from streaming at all.
 const HOLDBACK = 48
 
-// gpt-oss emits typographic dashes (U+2010 to U+2014) and non-breaking spaces. In
-// prose that is cosmetic, but inside a URL or handle it silently produces a link
-// that fails when copied, so normalise rather than trusting the prompt rule.
-// Every mapping is one character to one character, so chunk boundaries are safe.
+// gpt-oss emits typographic dashes (U+2010 to U+2014) and non-breaking spaces. Inside
+// a URL or handle those silently produce a link that fails when copied, so they become
+// plain hyphens. An em dash (or a spaced en dash) joins clauses instead, and turning it
+// into a hyphen reads as "tools-an ASCII camera-so", so it becomes a comma.
+// This runs over the whole text each time: a dash and its spaces can straddle chunks,
+// and HOLDBACK keeps the flushed part out of reach of any rewrite.
 function normaliseTypography(s: string): string {
-  return s.replace(/[‐‑‒–—]/g, '-').replace(/ /g, ' ')
+  return s
+    .replace(/\u00a0/g, ' ')
+    .replace(/\s*\u2014\s*|\s+\u2013\s+/g, ', ')
+    .replace(/[\u2010-\u2014]/g, '-')
 }
 
 // ── Route handler ─────────────────────────────────────────────────────────────
@@ -188,14 +194,16 @@ export async function POST(req: Request) {
     const encoder = new TextEncoder()
     const readable = new ReadableStream({
       async start(controller) {
-        let buffer = ''   // everything the model has produced
+        let raw = ''      // everything the model has produced
+        let buffer = ''   // the same text, normalised
         let flushed = 0   // how much of it we've already sent on
 
         try {
           for await (const chunk of stream) {
             const text = chunk.choices[0]?.delta?.content ?? ''
             if (!text) continue
-            buffer += normaliseTypography(text)
+            raw += text
+            buffer = normaliseTypography(raw)
 
             if (leaks(buffer)) {
               console.warn('[chat] blocked a response that echoed the system prompt')

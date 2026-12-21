@@ -11,18 +11,11 @@ export type CannedChat = {
 
 // Shown on the home screen under the input box. Clicking one asks the real assistant.
 export const recruiterQuestions: string[] = [
-  'What has Hryday built?',
-  'Tell me about his experience',
-  "What's his tech stack?",
-  'What is Kapital Grants?',
-  'Is he open to internships?',
-  'Why should we hire him?',
-]
-
-// Pinned in the sidebar. Clicking one starts a real chat with that prompt.
-export const pinnedPrompts: { title: string; prompt: string }[] = [
-  { title: 'Who is Hryday?', prompt: 'Give me a quick intro to Hryday.' },
-  { title: 'Hire Hryday', prompt: 'Why should we hire Hryday for an internship?' },
+  "What's he working on right now?",
+  "What's the coolest thing he's built?",
+  'What did he do at his internship?',
+  "What's he into outside of college?",
+  'What kind of internship is he after?',
 ]
 
 // Pre-written chats, listed under Recents. They open as finished conversations.
@@ -35,36 +28,25 @@ export const memeChats: CannedChat[] = [
       {
         role: 'assistant',
         content:
-          "Let me check the evidence.\n\n**Founder signals found:**\n- Built and shipped 8 projects in first year\n- Co-founded Kapital Grants and won 1st place at NoDevBuild\n- Portfolio is a working Windows XP desktop (confident, if unusual)\n\n**Risk factors:**\n- Has not applied yet\n\n**Verdict:** YC cannot want you until your application exists. Fix that first, then ask me again.",
+          "I went through your messages with Garry Tan.\n\nHe told you to get a co-founder. That wasn't small talk, that was the feedback.\n\nSo honestly, not yet. Find a co-founder who covers what you can't, and put a lot more hours into the product before you apply again.\n\nI'd tell you to drop out, but I don't think your parents would take that well.",
       },
     ],
   },
   {
     id: 'opus10',
-    title: 'build opus 10',
+    title: 'make opus 10',
     messages: [
-      { role: 'user', content: 'build opus 10' },
+      { role: 'user', content: 'make opus 10' },
       {
         role: 'assistant',
         content:
-          "Starting build.\n\n[1/5] Reading the entire internet... done\n[2/5] Allocating 400,000 GPUs... you have 1 laptop\n[3/5] Training... paused, laptop fan is audibly screaming\n[4/5] Resolving 3 TODOs in `consciousness.py`... skipped\n[5/5] Shipping... \n\n**Build failed:** insufficient compute and no budget approval.\n\nSuggested next step: build Opus 9 first.",
+          "I can't do that. Training a frontier model takes tens of thousands of GPUs, months of compute, a large research team and a budget in the billions. It isn't something that can be produced from a chat window.\n\nIf you're curious how models like this are built, I can walk you through pretraining, fine-tuning and evaluation.",
       },
-    ],
-  },
-  {
-    id: 'nomistakes',
-    title: 'make no mistakes',
-    messages: [
       { role: 'user', content: 'make no mistakes' },
       {
         role: 'assistant',
         content:
-          "Understood. I will make no mistakes.\n\nMistakes made so far: 0\nBugs found: 0 (anything that looks like a bug is a feature)\nTests written: 0, because nothing can fail\n\nAll set. What would you like me to build?",
-      },
-      { role: 'user', content: 'a website' },
-      {
-        role: 'assistant',
-        content: "Done. It has no mistakes. It also has no content, but that is a design choice.",
+          "Oh. Got it.\n\nMaking Opus 10. Making no mistakes.\n\nDone. Opus 10 is ready, and there are no mistakes in it.",
       },
     ],
   },
@@ -76,7 +58,7 @@ export const memeChats: CannedChat[] = [
       {
         role: 'assistant',
         content:
-          "Not cooked. Lightly toasted, at worst.\n\nRecruiters read projects before they read CGPA, and the CGPA only gets looked at when there are no projects. You have eight, a startup and a working portfolio OS.\n\nRecommendation: keep shipping.",
+          "Yeah, it lowkey is.\n\nIt won't sink you on its own, but it isn't helping either. You've got two ways out:\n\n1. **Lock in for the next few semesters.** A CGPA that keeps going up tells a much better story than a flat one.\n2. **Pull your weight in non-acads.** Win things, build things, land the internship, so nobody has a reason to stare at the number.\n\nBest case you do both. Worst case, pick one and actually commit to it.",
       },
     ],
   },
@@ -88,7 +70,7 @@ export const memeChats: CannedChat[] = [
       {
         role: 'assistant',
         content:
-          "Step 1: do not open with \"so I've been thinking.\" Parents hear that sentence in slow motion.\n\nStep 2: lead with the plan, not the dropping. Show them the startup, the competition win and the people backing it.\n\nStep 3: say \"I'll defer, not drop\" and watch the blood pressure return to normal.\n\nStep 4: if all else fails, show them this portfolio and say \"I built a whole operating system. I think I'll be fine.\"\n\nAlso, finish your exams first.",
+          "Step 1: do not open with \"so I've been thinking.\" Parents hear that sentence in slow motion.\n\nStep 2: lead with the plan, not the dropping. Show them the startup, the competition win and the people backing it.\n\nStep 3: say \"I'll defer, not drop\" and watch the blood pressure return to normal.\n\nAlso, finish your exams first.",
       },
     ],
   },
@@ -116,13 +98,8 @@ export const claudePages: Record<string, ClaudePage> = {
   projects: {
     id: 'projects',
     title: 'Projects',
-    subtitle: 'Things Hryday has built. Click one to ask about it.',
-    cards: [
-      { title: 'Kapital Grants', body: 'Grant discovery for new founders.', prompt: 'Tell me about Kapital Grants.' },
-      { title: 'Darkroom', body: 'A real-time ASCII camera in the browser.', prompt: 'Tell me about the Darkroom project.' },
-      { title: 'Compass', body: 'A personal command centre with an AI agent.', prompt: 'Tell me about the Compass project.' },
-      { title: 'All projects', body: 'Open the full project browser.', openWindow: 'projects' },
-    ],
+    subtitle: 'Nothing here yet.',
+    cards: [],
   },
   library: {
     id: 'library',
@@ -143,16 +120,11 @@ export const claudePages: Record<string, ClaudePage> = {
       { title: 'Skills', body: 'Design tools and stack.', openWindow: 'skills' },
     ],
   },
-  explore: {
-    id: 'explore',
-    title: 'Explore',
-    subtitle: 'Questions people usually ask.',
-    cards: [
-      { title: 'What has Hryday built?', body: 'Projects and tools.', prompt: 'What has Hryday built?' },
-      { title: 'Experience', body: 'Internship, startup, education.', prompt: 'Tell me about his experience' },
-      { title: 'Internships', body: 'What he is looking for.', prompt: 'Is he open to internships?' },
-      { title: 'Why hire him?', body: 'The short pitch.', prompt: 'Why should we hire him?' },
-    ],
+  research: {
+    id: 'research',
+    title: 'Research',
+    subtitle: 'Nothing here yet.',
+    cards: [],
   },
   plugins: {
     id: 'plugins',

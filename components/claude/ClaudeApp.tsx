@@ -7,7 +7,7 @@ import { playSend, playReceive } from '@/lib/sounds'
 import Markdown from '@/components/log/Markdown'
 import { ClaudeMark } from '@/components/claude/ClaudeIcon'
 import {
-  claudePages, memeChats, pinnedPrompts, recruiterQuestions,
+  claudePages, memeChats, recruiterQuestions,
   type CannedChat, type ClaudePageCard,
 } from '@/content/claude'
 
@@ -41,7 +41,7 @@ const ICONS = {
   projects: 'M5 9h14v10H5zM7 6h10M9 3.5h6',
   library: 'M5 4v16M10 4v16M14.5 5.5l4 14',
   design: 'M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-5-4-11-8-11zM7.5 11.5h.01M10 7.5h.01M14.5 7.5h.01',
-  explore: 'M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z',
+  research: 'M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3M7.5 15h9',
   plugins: 'M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3',
   panel: 'M4 5h16v14H4zM9 5v14',
   chevron: 'M6 9l6 6 6-6',
@@ -65,6 +65,16 @@ function Icon({ name, size = 18, stroke = 1.8 }: { name: keyof typeof ICONS; siz
 type Msg = { role: 'user' | 'assistant'; content: string; canned?: boolean }
 type Session = { id: string; title: string; messages: Msg[] }
 type View = { kind: 'home' } | { kind: 'chat'; id: string } | { kind: 'page'; id: string } | { kind: 'search' }
+
+function nextMonthStart() {
+  const d = new Date()
+  return new Date(d.getFullYear(), d.getMonth() + 1, 1).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}
+
+const USAGE = [
+  { label: 'Current session', used: 87, reset: 'Resets in 2 hr 14 min' },
+  { label: 'Monthly usage', used: 98, reset: `Resets ${nextMonthStart()}` },
+]
 
 function greeting() {
   const h = new Date().getHours()
@@ -153,12 +163,11 @@ export default function ClaudeApp() {
   const [sideOpen, setSideOpen] = useState(true)
   const [view, setView] = useState<View>({ kind: 'home' })
   const [sessions, setSessions] = useState<Session[]>([])
-  const [pinnedOpen, setPinnedOpen] = useState(true)
   const [recentsOpen, setRecentsOpen] = useState(true)
   const [model, setModel] = useState(MODELS[0].name)
   const [mode, setMode] = useState(MODES[0])
   const [project, setProject] = useState('Project')
-  const [menu, setMenu] = useState<null | 'model' | 'project' | 'plus'>(null)
+  const [menu, setMenu] = useState<null | 'model' | 'project' | 'plus' | 'usage'>(null)
   const [toast, setToast] = useState('')
   const [input, setInput] = useState('')
   const [query, setQuery] = useState('')
@@ -384,13 +393,8 @@ export default function ClaudeApp() {
         <NavItem p={p} icon="projects" label="Projects" isActive={view.kind === 'page' && view.id === 'projects'} onClick={() => go({ kind: 'page', id: 'projects' })} />
         <NavItem p={p} icon="library" label="Your library" isActive={view.kind === 'page' && view.id === 'library'} onClick={() => go({ kind: 'page', id: 'library' })} />
         <NavItem p={p} icon="design" label="Design" isActive={view.kind === 'page' && view.id === 'design'} onClick={() => go({ kind: 'page', id: 'design' })} />
-        <NavItem p={p} icon="explore" label="Explore" badge="Beta" isActive={view.kind === 'page' && view.id === 'explore'} onClick={() => go({ kind: 'page', id: 'explore' })} />
+        <NavItem p={p} icon="research" label="Research" badge="Beta" isActive={view.kind === 'page' && view.id === 'research'} onClick={() => go({ kind: 'page', id: 'research' })} />
         <NavItem p={p} icon="plugins" label="Plugins" isActive={view.kind === 'page' && view.id === 'plugins'} onClick={() => go({ kind: 'page', id: 'plugins' })} />
-
-        <SectionLabel p={p} label="Pinned" open={pinnedOpen} onToggle={() => setPinnedOpen(o => !o)} />
-        {pinnedOpen && pinnedPrompts.map(pp => (
-          <NavItem p={p} key={pp.title} icon="projects" label={pp.title} onClick={() => ask(pp.prompt)} />
-        ))}
 
         <SectionLabel p={p} label="Recents" open={recentsOpen} onToggle={() => setRecentsOpen(o => !o)} />
         {recentsOpen && recents.map(c => (
@@ -399,9 +403,35 @@ export default function ClaudeApp() {
         <div style={{ height: 12 }} />
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', borderTop: `1px solid ${p.border}`, color: p.text }}>
-        <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#2f6fe0', color: '#fff', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>H</div>
-        <div style={{ fontSize: 15 }}>Hryday <span style={{ color: p.mute }}>· Pro</span></div>
+      <div style={{ position: 'relative', padding: '8px', borderTop: `1px solid ${p.border}` }}>
+        <button
+          onClick={() => setMenu(menu === 'usage' ? null : 'usage')}
+          style={{ display: 'flex', alignItems: 'center', gap: 10, width: '100%', padding: '6px', border: 'none', borderRadius: 8, background: menu === 'usage' ? p.hover : 'transparent', color: p.text, cursor: 'pointer', textAlign: 'left' }}
+          onMouseEnter={e => (e.currentTarget.style.background = p.hover)}
+          onMouseLeave={e => { if (menu !== 'usage') e.currentTarget.style.background = 'transparent' }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/favicon_io/android-chrome-192x192.png" alt="" width={28} height={28} style={{ borderRadius: '50%', flexShrink: 0 }} />
+          <span style={{ fontSize: 15 }}>Hryday <span style={{ color: p.mute }}>· Pro</span></span>
+        </button>
+        <Dropdown p={p} menu={menu} id="usage" onClose={() => setMenu(null)}>
+          <div style={{ padding: '8px 10px 6px', width: 236 }}>
+            <div style={{ fontSize: 14.5, fontWeight: 600, marginBottom: 12 }}>Plan usage limits</div>
+            {USAGE.map(u => (
+              <div key={u.label} style={{ marginBottom: 14 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5 }}>
+                  <span>{u.label}</span><span style={{ color: p.mute }}>{u.used}% used</span>
+                </div>
+                <div style={{ height: 6, borderRadius: 3, background: p.hover, margin: '6px 0 4px', overflow: 'hidden' }}>
+                  <div style={{ width: `${u.used}%`, height: '100%', borderRadius: 3, background: u.used >= 95 ? ACCENT : '#4d8dff' }} />
+                </div>
+                <div style={{ fontSize: 12, color: p.mute }}>{u.reset}</div>
+              </div>
+            ))}
+            <div style={{ fontSize: 12.5, color: ACCENT, marginBottom: 8 }}>You&apos;re almost out of usage for this month.</div>
+          </div>
+          <MenuRow p={p} label="Upgrade plan" onClick={() => { setMenu(null); show('Upgrades are not part of this demo.') }} />
+        </Dropdown>
       </div>
     </aside>
   )
@@ -472,7 +502,7 @@ export default function ClaudeApp() {
     <div style={{ maxWidth: 780, margin: '0 auto', padding: compact ? '30px 20px' : '70px 32px' }}>
       <div className="claude-serif" role="heading" aria-level={1} style={{ fontSize: 38, color: p.text, marginBottom: 6 }}>{pageView.title}</div>
       <div style={{ color: p.mute, fontSize: 16, marginBottom: 26 }}>{pageView.subtitle}</div>
-      <div style={{ display: 'grid', gridTemplateColumns: compact ? '1fr' : 'repeat(2, 1fr)', gap: 14 }}>
+      {pageView.cards.length > 0 && <div style={{ display: 'grid', gridTemplateColumns: compact ? '1fr' : 'repeat(2, 1fr)', gap: 14 }}>
         {pageView.cards.map(c => (
           <button
             key={c.title} onClick={() => runCard(c)}
@@ -484,7 +514,7 @@ export default function ClaudeApp() {
             <div style={{ fontSize: 14, color: p.mute }}>{c.body}</div>
           </button>
         ))}
-      </div>
+      </div>}
     </div>
   )
 
