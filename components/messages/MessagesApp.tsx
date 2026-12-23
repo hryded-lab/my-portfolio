@@ -38,7 +38,7 @@ function nowLabel() {
   return new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
 }
 
-export default function MessagesApp() {
+export default function MessagesApp({ titleBar = TITLE_BAR }: { titleBar?: number }) {
   const { t } = useTheme()
   const p = PALETTE[t.mode]
 
@@ -161,7 +161,7 @@ export default function MessagesApp() {
       style={{ height: '100%', display: 'flex', position: 'relative', background: p.bg, color: p.text, fontSize: 16, overflow: 'hidden' }}
     >
       {showList && (
-        <aside style={{ width: compact ? '100%' : 360, flexShrink: 0, background: p.side, borderRight: compact ? 'none' : `1px solid ${p.border}`, display: 'flex', flexDirection: 'column', paddingTop: TITLE_BAR, minHeight: 0 }}>
+        <aside style={{ width: compact ? '100%' : 360, flexShrink: 0, background: p.side, borderRight: compact ? 'none' : `1px solid ${p.border}`, display: 'flex', flexDirection: 'column', paddingTop: titleBar, minHeight: 0 }}>
           <div style={{ padding: '10px 14px 8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 42, background: p.field, borderRadius: 12, padding: '0 14px', color: p.mute }}>
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
@@ -212,7 +212,7 @@ export default function MessagesApp() {
       )}
 
       {showChat && (
-        <section style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', paddingTop: TITLE_BAR, minHeight: 0 }}>
+        <section style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', paddingTop: titleBar, minHeight: 0 }}>
           {conv && thread ? (
             <>
               <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '8px 16px', borderBottom: `1px solid ${p.border}`, fontSize: 15, position: 'relative' }}>

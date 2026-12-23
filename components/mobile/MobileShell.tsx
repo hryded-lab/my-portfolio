@@ -7,7 +7,6 @@ import MobileHome from './MobileHome'
 import MobileNavBar from './MobileNavBar'
 import MobileAppHost from './MobileAppHost'
 import MobileRecents from './MobileRecents'
-import MobileAssistantSheet from './MobileAssistantSheet'
 import type { AppId } from './mobileApps'
 import type { LogNote } from '@/lib/log'
 import { mobileTheme as t } from './mobileTheme'
@@ -20,7 +19,6 @@ export default function MobileShell({ notes }: { notes: LogNote[] }) {
   const [openApps, setOpenApps]           = useState<AppId[]>([])
   const [activeApp, setActiveApp]         = useState<AppId | null>(null)
   const [showRecents, setShowRecents]     = useState(false)
-  const [showAssistant, setShowAssistant] = useState(false)
 
   const handleUnlock    = useCallback(() => setPhase('home'), [])
 
@@ -31,26 +29,22 @@ export default function MobileShell({ notes }: { notes: LogNote[] }) {
       return
     }
     setShowRecents(false)
-    setShowAssistant(false)
     setOpenApps(prev => (prev.includes(id) ? [...prev.filter(x => x !== id), id] : [...prev, id]))
     setActiveApp(id)
   }, [])
 
   const goHome = useCallback(() => {
     setShowRecents(false)
-    setShowAssistant(false)
     setActiveApp(null)
   }, [])
 
   const goBack = useCallback(() => {
-    if (showAssistant)        setShowAssistant(false)
-    else if (showRecents)     setShowRecents(false)
+    if (showRecents)          setShowRecents(false)
     else if (activeApp)       setActiveApp(null)
-  }, [activeApp, showRecents, showAssistant])
+  }, [activeApp, showRecents])
 
   const openRecents = useCallback(() => {
     setActiveApp(null)
-    setShowAssistant(false)
     setShowRecents(true)
   }, [])
 
@@ -71,7 +65,7 @@ export default function MobileShell({ notes }: { notes: LogNote[] }) {
   }, [])
 
   const showNavBar = phase === 'home'
-  const canGoBack  = activeApp !== null || showRecents || showAssistant
+  const canGoBack  = activeApp !== null || showRecents
 
   return (
     <div
@@ -86,12 +80,12 @@ export default function MobileShell({ notes }: { notes: LogNote[] }) {
     >
       <AnimatePresence mode="wait">
         {phase === 'lock' && <MobileLock key="lock" onUnlock={handleUnlock} />}
-        {phase === 'home' && <MobileHome key="home" onOpenApp={openApp} onSearchTap={() => setShowAssistant(true)} onOpenSettings={() => openApp('settings')} />}
+        {phase === 'home' && <MobileHome key="home" onOpenApp={openApp} onSearchTap={() => openApp('claude')} onOpenSettings={() => openApp('settings')} />}
       </AnimatePresence>
 
       {/* Open apps live above the home — state preserved when hidden */}
       {phase === 'home' && (
-        <MobileAppHost openApps={openApps} activeApp={activeApp} notes={notes} />
+        <MobileAppHost openApps={openApps} activeApp={activeApp} notes={notes} onOpenApp={openApp} />
       )}
 
       {/* Recents card stack */}
@@ -105,13 +99,6 @@ export default function MobileShell({ notes }: { notes: LogNote[] }) {
             onDismiss={() => setShowRecents(false)}
             onClearAll={clearAllRecents}
           />
-        )}
-      </AnimatePresence>
-
-      {/* Assistant chat sheet */}
-      <AnimatePresence>
-        {phase === 'home' && showAssistant && (
-          <MobileAssistantSheet key="assistant" onClose={() => setShowAssistant(false)} />
         )}
       </AnimatePresence>
 

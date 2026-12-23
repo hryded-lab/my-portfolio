@@ -9,7 +9,7 @@ import { FONT, ui } from '@/components/aeroApp'
 const ACCENT = '#0067c0'
 const COMPACT_BELOW = 560
 
-type PageId = 'system' | 'profile' | 'personalization' | 'sound'
+type PageId = 'system' | 'profile' | 'personalization' | 'sound' | 'credits'
 
 const PROFILE_NAME = 'Hryday Lath'
 
@@ -30,6 +30,7 @@ const GLYPHS: Record<PageId | 'search' | 'back', string> = {
   profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7',
   personalization: 'M4 20l6-6M14 4l6 6-8 8-6-6zM4 20h4',
   sound: 'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',
+  credits: 'M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4C19 15.6 12 20 12 20z',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
   back: 'M15 5l-7 7 7 7',
 }
@@ -47,6 +48,19 @@ const NAV: { id: PageId; label: string; keywords: string; desktopOnly?: boolean 
   { id: 'profile', label: 'Your profile', keywords: 'account email links linkedin github name' },
   { id: 'personalization', label: 'Personalization', keywords: 'theme dark light mode colors', desktopOnly: true },
   { id: 'sound', label: 'Sound', keywords: 'volume audio mute' },
+  { id: 'credits', label: 'Credits', keywords: 'credits thanks attribution music icons fonts stickers wallpaper' },
+]
+
+const CREDITS: [string, ReactNode][] = [
+  ['Music', 'Every song and album cover in Spotify belongs to its artist and label. It is my playlist, shared for fun, not for sale.'],
+  ['Wallpaper & stickers', 'Found around the internet. If one of them is yours, email me and I will credit you or take it down.'],
+  ['Icons', <>Glossy app icons from a retro icon set, some of them generated with ChatGPT. Skill logos from <Ext href="https://simpleicons.org">Simple Icons</Ext>.</>],
+  ['Fonts', <><Ext href="https://fonts.google.com">Google Fonts</Ext>: Inter, DM Sans, Space Mono, VT323, Cormorant Garamond and Archivo Black.</>],
+  ['Look & feel', 'Windows XP and Frutiger Aero. The Claude, Spotify and Messages apps are fan remakes, not affiliated with Anthropic, Spotify or Apple.'],
+  ['Messages', 'The chats are parody. None of these people actually texted me (yet).'],
+  ['Journal', <>The idea of a journal with stickers came from <Ext href="https://ishaangoel.in">Ishaan Goel&apos;s site</Ext>.</>],
+  ['Assistant', 'Answers come from gpt-oss-120b, served by Groq.'],
+  ['Built with', 'Claude Code, Next.js, Tailwind CSS and Framer Motion, hosted on Vercel. Sounds are made in the browser.'],
 ]
 
 // ── Root ────────────────────────────────────────────────────────────────────
@@ -135,6 +149,7 @@ export default function SettingsApp({ showTheme = true }: { showTheme?: boolean 
           {current === 'profile' && <ProfilePage />}
           {current === 'personalization' && showTheme && <PersonalizationPage />}
           {current === 'sound' && <SoundPage />}
+          {current === 'credits' && <CreditsPage />}
         </main>
       )}
     </div>
@@ -271,6 +286,17 @@ function PersonalizationPage() {
           onChange={id => { if (id !== t.mode) toggle() }}
           options={[{ id: 'dark', label: 'Dark' }, { id: 'light', label: 'Light' }]}
         />
+      </Card>
+    </>
+  )
+}
+
+function CreditsPage() {
+  return (
+    <>
+      <PageTitle>Credits</PageTitle>
+      <Card>
+        {CREDITS.map(([k, v], i) => <Row key={k} label={k} last={i === CREDITS.length - 1}>{v}</Row>)}
       </Card>
     </>
   )

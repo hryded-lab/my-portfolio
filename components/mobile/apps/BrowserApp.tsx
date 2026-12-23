@@ -12,6 +12,7 @@ type Tool = { name: string; url: string; category: 'AI' | 'Design' | 'Engineerin
 const TOOLS: Tool[] = [
   { name: 'Gemini',       url: 'https://gemini.google.com',                                                            category: 'AI',          desc: "Google's multimodal AI assistant." },
   { name: 'ChatGPT',      url: 'https://chat.openai.com',                                                              category: 'AI',          desc: "OpenAI's conversational AI." },
+  { name: 'HeyClicky',    url: 'https://heyclicky.com',                                                                category: 'AI',          desc: 'AI buddy next to your cursor.' },
   { name: 'Figma',        url: 'https://figma.com',                                                                    category: 'Design',      desc: 'Collaborative interface and product design.' },
   { name: 'Canva',        url: 'https://canva.com',                                                                    category: 'Design',      desc: 'Visual design for marketing and collateral.' },
   { name: 'Photoshop',    url: 'https://adobe.com/products/photoshop.html',                                            category: 'Design',      desc: 'Image editing and compositing.' },

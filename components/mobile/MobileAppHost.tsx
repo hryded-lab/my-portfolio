@@ -21,8 +21,10 @@ const PaintApp       = dynamic(() => import('./apps/PaintApp'),       { ssr: fal
 const MinesweeperApp = dynamic(() => import('./apps/MinesweeperApp'), { ssr: false })
 const SolitaireApp   = dynamic(() => import('./apps/SolitaireApp'),   { ssr: false })
 const SettingsApp    = dynamic(() => import('./apps/SettingsApp'),    { ssr: false })
+const MessagesApp    = dynamic(() => import('./apps/MessagesApp'),    { ssr: false })
+const ClaudeApp      = dynamic(() => import('./apps/ClaudeApp'),      { ssr: false })
 
-function renderApp(id: AppId, notes: LogNote[]) {
+function renderApp(id: AppId, notes: LogNote[], onOpenApp: (id: AppId) => void) {
   switch (id) {
     case 'about':       return <JournalApp notes={notes} />
     case 'experience':  return <ExperienceApp />
@@ -39,6 +41,8 @@ function renderApp(id: AppId, notes: LogNote[]) {
     case 'minesweeper': return <MinesweeperApp />
     case 'solitaire':   return <SolitaireApp />
     case 'settings':    return <SettingsApp />
+    case 'messages':    return <MessagesApp />
+    case 'claude':      return <ClaudeApp onOpenApp={onOpenApp} />
     case 'restart':     return null  // intercepted in MobileShell.openApp before reaching here
   }
 }
@@ -47,9 +51,10 @@ type Props = {
   openApps: AppId[]
   activeApp: AppId | null
   notes: LogNote[]
+  onOpenApp: (id: AppId) => void
 }
 
-export default function MobileAppHost({ openApps, activeApp, notes }: Props) {
+export default function MobileAppHost({ openApps, activeApp, notes, onOpenApp }: Props) {
   if (openApps.length === 0) return null
 
   return (
@@ -82,7 +87,7 @@ export default function MobileAppHost({ openApps, activeApp, notes }: Props) {
               willChange: 'transform, opacity, filter',
             }}
           >
-            {renderApp(id, notes)}
+            {renderApp(id, notes, onOpenApp)}
           </motion.div>
         )
       })}

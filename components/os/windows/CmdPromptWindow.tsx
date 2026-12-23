@@ -107,7 +107,7 @@ export default function CmdPromptWindow() {
         '',
       )
     } else if (cmd === 'skills') {
-      const cats = ['Engineering', 'Programming', 'Design', 'Finance', 'AI'] as const
+      const cats = ['Mechanical Engineering', 'Electronics', 'Building', 'Design', 'Finance', 'AI'] as const
       const out: string[] = ['']
       for (const cat of cats) {
         const items = skills.filter(s => s.category === cat)

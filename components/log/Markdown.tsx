@@ -1,7 +1,8 @@
 import { Fragment, type ReactNode } from 'react'
 
 // Small markdown subset for Log notes: #/##/### headings, paragraphs, - lists,
-// 1. lists, > quotes, --- rules, ![alt](src) images, **bold**, *italic*, `code`, [text](url).
+// 1. lists, > quotes, --- rules, ![alt](src) images (![alt](src "right") floats one right of
+// the text), **bold**, *italic*, `code`, [text](url).
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g
 
@@ -26,6 +27,7 @@ function inline(text: string): ReactNode[] {
 }
 
 const imgStyle = { display: 'block', width: '100%', borderRadius: 14, margin: '4px 0' } as const
+const floatRightStyle = { float: 'right', width: '40%', borderRadius: 12, margin: '4px 0 10px 20px' } as const
 
 export default function Markdown({ source }: { source: string }) {
   const lines = source.replace(/\r\n/g, '\n').split('\n')
@@ -41,7 +43,7 @@ export default function Markdown({ source }: { source: string }) {
     if (heading) {
       const level = heading[1].length
       out.push(
-        <div key={key++} role="heading" aria-level={level + 1} style={{ fontSize: level === 1 ? 25 : level === 2 ? 21 : 18, fontWeight: 700, margin: '22px 0 6px', letterSpacing: '-0.01em' }}>
+        <div key={key++} role="heading" aria-level={level + 1} style={{ fontSize: level === 1 ? 25 : level === 2 ? 21 : 18, fontWeight: 700, margin: '22px 0 6px', letterSpacing: '-0.01em', clear: 'both' }}>
           {inline(heading[2])}
         </div>,
       )
@@ -53,10 +55,10 @@ export default function Markdown({ source }: { source: string }) {
       i++; continue
     }
 
-    const image = line.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/)
+    const image = line.trim().match(/^!\[([^\]]*)\]\((\S+?)(?:\s+"(right)")?\)$/)
     if (image) {
       // eslint-disable-next-line @next/next/no-img-element
-      out.push(<img key={key++} src={image[2]} alt={image[1]} style={imgStyle} />)
+      out.push(<img key={key++} src={image[2]} alt={image[1]} style={image[3] ? floatRightStyle : imgStyle} />)
       i++; continue
     }
 

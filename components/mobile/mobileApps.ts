@@ -18,6 +18,8 @@ export type AppId =
   | 'solitaire'
   | 'clock'
   | 'settings'
+  | 'messages'
+  | 'claude'
 
 export type GlyphName = AppId
 
@@ -46,15 +48,17 @@ export const APPS: AppMeta[] = [
   { id: 'paint',       label: 'Paint',          color: '#ff7ec5', page: 1 },
   { id: 'browser',     label: 'My Tools',       color: '#7cd0ff', page: 1 },
   { id: 'media',       label: 'Spotify',   color: '#4674c7', page: 1 },
+  { id: 'messages',    label: 'Messages',       color: '#3ad16b', page: 1 },
   { id: 'minesweeper', label: 'Minesweeper',    color: '#ff5e4e', page: 1 },
   { id: 'solitaire',   label: 'Solitaire',      color: '#2f7d4f', page: 1 },
   { id: 'clock',       label: 'Clock',          color: '#6cd1ff', page: 1 },
 ]
 
 // Real apps that are deliberately not on the home screen; reached from elsewhere
-// (Settings: the gear in the status bar).
+// (Settings: the gear in the status bar; Claude: the assistant bar on the home screen).
 export const HIDDEN_APPS: AppMeta[] = [
   { id: 'settings', label: 'Settings', color: '#6b7a90', page: 0 },
+  { id: 'claude',   label: 'Claude',   color: '#d97757', page: 0 },
 ]
 
 export function getApp(id: AppId): AppMeta {

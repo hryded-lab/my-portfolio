@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useTheme } from '@/lib/themeContext'
-import { useWindowManager, type WindowId } from '@/lib/windowManager'
+import { useWindowManager } from '@/lib/windowManager'
 import { playSend, playReceive } from '@/lib/sounds'
 import Markdown from '@/components/log/Markdown'
 import { ClaudeMark } from '@/components/claude/ClaudeIcon'
@@ -154,8 +154,16 @@ function MenuRow({ p, label, note, checked, onClick }: { p: Pal; label: string; 
 
 
 export default function ClaudeApp() {
-  const { t } = useTheme()
   const { openWindow } = useWindowManager()
+  return <ClaudeView onOpen={openWindow} />
+}
+
+// The phone has no window manager, so it passes its own app opener and no title bar.
+export function ClaudeView({ onOpen, titleBar = TITLE_BAR }: {
+  onOpen: (id: NonNullable<ClaudePageCard['openWindow']>) => void
+  titleBar?: number
+}) {
+  const { t } = useTheme()
   const p = PALETTE[t.mode]
 
   const rootRef = useRef<HTMLDivElement>(null)
@@ -268,7 +276,7 @@ export default function ClaudeApp() {
 
   const runCard = (c: ClaudePageCard) => {
     if (c.prompt) ask(c.prompt)
-    else if (c.openWindow) openWindow(c.openWindow as WindowId)
+    else if (c.openWindow) onOpen(c.openWindow)
     else if (c.href) window.open(c.href, '_blank', 'noopener,noreferrer')
   }
 
@@ -365,7 +373,7 @@ export default function ClaudeApp() {
       style={{
         width: compact ? '100%' : 270, flexShrink: 0, display: 'flex', flexDirection: 'column',
         background: p.side, borderRight: compact ? 'none' : `1px solid ${p.border}`,
-        paddingTop: TITLE_BAR, minHeight: 0,
+        paddingTop: titleBar, minHeight: 0,
         ...(compact ? { position: 'absolute', inset: 0, zIndex: 30 } : {}),
       }}
     >
@@ -555,7 +563,7 @@ export default function ClaudeApp() {
       style={{ height: '100%', display: 'flex', position: 'relative', background: p.bg, color: p.text, fontSize: 15, overflow: 'hidden' }}
     >
       {sideOpen && sidebar}
-      <main style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', paddingTop: TITLE_BAR, position: 'relative' }}>
+      <main style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', paddingTop: titleBar, position: 'relative' }}>
         {!sideOpen && (
           <div style={{ padding: '4px 12px', display: 'flex', alignItems: 'center', gap: 8, color: p.mute }}>
             <button aria-label="Open sidebar" onClick={() => setSideOpen(true)} style={{ border: 'none', background: 'transparent', color: p.mute, cursor: 'pointer', display: 'flex', padding: 2 }}>

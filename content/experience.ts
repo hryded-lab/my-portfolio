@@ -20,7 +20,7 @@ export function getEducation(): Experience | undefined {
 export const experiences: Experience[] = [
   {
     id: 'kapital-grants',
-    role: 'Co-Founder & CEO + CFO',
+    role: 'Co-Founder',
     company: 'Kapital Grants',
     location: 'Remote',
     type: 'Startup',
@@ -61,7 +61,7 @@ export const experiences: Experience[] = [
     endDate: 'Present',
     current: true,
     description: [
-      'Handled outreach and guest onboarding for events, bringing in founders from Metvy, ImpactD and ALTA School of Technology.',
+      'Handled outreach and guest onboarding for events, bringing in founders and VCs.',
       "Looked after founders and VCs across the four days of the first E-Summit '26.",
       'Made promotional collateral in Figma and negotiated with Pilani vendors for the first Dropshipping Event.',
     ],

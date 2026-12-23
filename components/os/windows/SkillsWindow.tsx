@@ -7,7 +7,7 @@ import {
   GroupHeading, ListRow, LevelBar, BluePanel, BlueHeading, BlueSub, ui, FONT,
 } from '@/components/aeroApp'
 
-const CATEGORIES = ['Engineering', 'Programming', 'Design', 'Finance', 'AI'] as const
+const CATEGORIES = ['Mechanical Engineering', 'Electronics', 'Building', 'Design', 'Finance', 'AI'] as const
 const LEVEL_NAMES = ['', 'Beginner', 'Familiar', 'Proficient', 'Advanced', 'Expert']
 
 export default function SkillsWindow() {
@@ -50,7 +50,7 @@ export default function SkillsWindow() {
         <BluePanel style={{ padding: '14px 18px' }}>
           <BlueHeading>Skills and tooling</BlueHeading>
           <BlueSub>
-            What I actually build with, across engineering, programming, design, finance and AI.
+            What I actually build with, across mechanical engineering, electronics, building, design, finance and AI.
           </BlueSub>
         </BluePanel>
       </div>

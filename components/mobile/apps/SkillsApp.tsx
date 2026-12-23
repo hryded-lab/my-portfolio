@@ -6,7 +6,7 @@ import { mobileTheme as t } from '../mobileTheme'
 import { aero as b } from '../aeroKit'
 
 const COLOR = '#ffb83a'
-const CATEGORIES = ['Engineering', 'Programming', 'Design', 'Finance', 'AI'] as const
+const CATEGORIES = ['Mechanical Engineering', 'Electronics', 'Building', 'Design', 'Finance', 'AI'] as const
 const LEVEL_NAMES = ['', 'Beginner', 'Familiar', 'Proficient', 'Advanced', 'Expert']
 
 export default function SkillsApp() {

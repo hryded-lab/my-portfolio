@@ -42,6 +42,8 @@ const DESKTOP_ICON: Record<string, string> = {
   settings: 'os-settings',
   restart: 'os-restart',
   clock: 'os-clock',
+  messages: 'os-messages',
+  claude: 'claude',
 }
 
 export default function MobileAppIcon({ app, onTap }: Props) {
@@ -190,6 +192,8 @@ function Glyph({ name, accent, base }: { name: GlyphName; accent: string; base: 
     case 'solitaire':   return <SolitaireGlyph />
     case 'clock':       return <ClockGlyph />
     case 'settings':    return <SettingsGlyph />
+    case 'messages':
+    case 'claude':      return null
   }
 }
 

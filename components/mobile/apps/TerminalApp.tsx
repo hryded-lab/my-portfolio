@@ -73,7 +73,7 @@ export default function TerminalApp() {
       )
     } else if (cmd === 'skills') {
       const out: string[] = ['']
-      const cats = ['Engineering', 'Programming', 'Design', 'Finance', 'AI'] as const
+      const cats = ['Mechanical Engineering', 'Electronics', 'Building', 'Design', 'Finance', 'AI'] as const
       for (const cat of cats) {
         const items = skills.filter(s => s.category === cat)
         if (!items.length) continue

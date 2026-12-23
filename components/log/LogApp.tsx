@@ -56,6 +56,10 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
   const current = notes.find(n => n.id === selectedId) ?? fallback
   const stickers = current ? pageStickers[current.id] ?? [] : []
   const currentId = current?.id
+  // A `{{cover}}` line in a note puts the cover picture there instead of above the text.
+  const split = current?.body.split(/^\{\{cover\}\}\r?$/m) ?? ['']
+  const intro = split.length > 1 ? split[0] : null
+  const rest = split.length > 1 ? split.slice(1).join('') : split[0]
 
   useEffect(() => {
     const art = articleRef.current
@@ -293,6 +297,11 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
                   {current.title}
                 </div>
               </div>
+              {intro !== null && (
+                <div style={{ fontSize: 17, lineHeight: 1.7, color: ui.text, marginBottom: 8 }}>
+                  <Markdown source={intro} />
+                </div>
+              )}
               {current.cover && (
                 <div ref={coverRef} style={{ position: 'relative', marginBottom: 22 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -303,7 +312,7 @@ export default function LogApp({ notes, titleBar = TITLE_BAR }: { notes: LogNote
                 </div>
               )}
               <div ref={bodyRef} style={{ fontSize: 17, lineHeight: 1.7, color: ui.text }}>
-                <Markdown source={current.body} />
+                <Markdown source={rest} />
               </div>
             </article>
             {renderStickers()}
